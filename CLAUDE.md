@@ -277,3 +277,7 @@ Nenhum caminho grava "aprovada" fora do comando de aprovação (teste em tests/u
 - **Higgsfield:** o Claude Code gera cenas pagas pelo conector MCP, dentro do teto de **1.000 créditos por semana** (Seção 3 do PROMPT-MESTRE). Antes de cada lote: `estimate_video_cost` e registro em `relatorios/CUSTOS-HIGGSFIELD.md`. Créditos são para a fábrica de ativos (produção audiovisual); **capas não usam crédito**. Renovação do plano Ultra: o Dr. decide em 20/12.
 - **public/ (capas, landing, páginas de eixo):** alteração autorizada **em branch + PR**, com capturas antes/depois, sem mudar URLs nem SEO. Publicação e deploy continuam com o Dr. (merge-seguro).
 - Merge e publicação continuam só do Dr. (`npm run merge-seguro -- N`).
+
+## Exceção do vigia de sessão (28/11/2026, decisão do Dr.)
+- `scripts/vigia-sessao.ps1` é ISENTO do teto de `claude -p` (3 por dia e 15 por semana, `scripts/consumoClaude.js`). Teto próprio: 16 rodadas por noite, registrado no log `relatorios/logs/vigia-AAAAMMDD.log`; ao atingir, para. Também para em 3 falhas seguidas ou com `relatorios/VIGIA-PARAR.txt`.
+- Usa `claude -c -p --permission-mode auto`, nunca `--dangerously-skip-permissions`.
