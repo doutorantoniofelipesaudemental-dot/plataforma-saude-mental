@@ -1,10 +1,13 @@
 ﻿# vigia-sessao.ps1 - mantém o Claude Code trabalhando na fila da Seção 9 do PROMPT-MESTRE até a hora de parada.
 # Uso:  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15"
-# Teste: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15" -MinutosTeste 2
+# Teste: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15" -MaxRodadas 1
 # Não usa --dangerously-skip-permissions: o modo "auto" configurado decide as permissões.
+# Travas: 2 rodadas seguidas com menos de 60 s = rodada vazia (para e registra em HANDOFF-CHAT.md);
+# limite de uso na saída = para e registra o horário de liberação; 3 falhas seguidas = para.
 param(
     [Parameter(Mandatory = $true)][string]$Ate,
     [int]$MinutosTeste = 0,
+    [int]$MaxRodadas = 0,
     [string]$ClaudeExe = 'claude'
 )
 
@@ -14,6 +17,7 @@ $pasta_logs = Join-Path $raiz 'relatorios\logs'
 $arquivo_parar = Join-Path $raiz 'relatorios\VIGIA-PARAR.txt'
 New-Item -ItemType Directory -Force -Path $pasta_logs | Out-Null
 $log = Join-Path $pasta_logs ("vigia-" + (Get-Date -Format 'yyyyMMdd') + '.log')
+$handoff = Join-Path $raiz 'relatorios\HANDOFF-CHAT.md'
 
 function Write-Vigia([string]$texto) {
     $linha = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $texto
@@ -21,18 +25,36 @@ function Write-Vigia([string]$texto) {
     Add-Content -Path $log -Value $linha -Encoding UTF8
 }
 
+function Write-Handoff([string]$texto) {
+    $linha = (Get-Date -Format 'yyyy-MM-dd HH:mm') + ' VIGIA: ' + $texto
+    Add-Content -Path $handoff -Value $linha -Encoding UTF8
+    Write-Vigia "HANDOFF: $texto"
+}
+
+# Devolve a linha que informa o horário de liberação do limite, ou $null se não houver limite.
+function Get-LimiteUso([string]$texto) {
+    if ($texto -notmatch '(?i)limite de uso|usage limit|limit reached|rate limit|reinicia|resets? (at|em)') { return $null }
+    $linha = ($texto -split "`r?`n" | Where-Object { $_ -match '(?i)limite|usage limit|limit|reinicia|resets?' } | Select-Object -First 1)
+    if (-not $linha) { $linha = 'horário não informado na saída' }
+    return $linha.Trim()
+}
+
+# Roda uma rodada, grava a resposta INTEIRA no log e devolve código, saída e duração.
 function Invoke-Claude([string]$mensagem, [string]$rotulo) {
     Write-Vigia "[$rotulo] chamando claude -c -p (modo auto)"
     Set-Location $raiz
+    $inicio = Get-Date
     $saida = & $ClaudeExe -c -p $mensagem --permission-mode auto 2>&1 | Out-String
     $codigo = $LASTEXITCODE
-    $ultimas = ($saida -split "`r?`n" | Where-Object { $_.Trim() -ne '' } | Select-Object -Last 20) -join "`n"
-    Add-Content -Path $log -Value $ultimas -Encoding UTF8
-    Write-Vigia "[$rotulo] saída de código $codigo"
-    return $codigo
+    $duracao = ((Get-Date) - $inicio).TotalSeconds
+    Add-Content -Path $log -Value "----- resposta [$rotulo] (código $codigo, $([int]$duracao) s) -----" -Encoding UTF8
+    Add-Content -Path $log -Value $saida.TrimEnd() -Encoding UTF8
+    Write-Vigia "[$rotulo] saída de código $codigo em $([int]$duracao) s"
+    return [pscustomobject]@{ Codigo = $codigo; Saida = $saida; Duracao = $duracao }
 }
 
-$msg_fila = 'Continue a fila da Seção 9 do PROMPT-MESTRE de onde parou. Aplique a AUTORIZAÇÃO PERMANENTE: não pergunte, decida e registre no PAINEL; item travado = 1 linha e próximo. Trabalhe até 25 minutos e termine com o PAINEL atualizado.'
+# Pedido fixo de todas as rodadas (exigido pelo Dr.; não alterar sem ordem dele).
+$msg_fila = 'Leia relatorios/ORDENS-DO-DR.md e a fila da secao 9 do relatorios/PROMPT-MESTRE.md. Execute a proxima tarefa pendente ate o fim. Se nao houver tarefa, escreva o motivo em relatorios/HANDOFF-CHAT.md.'
 $msg_parada = 'PARADA SEGURA: não comece nada novo. Atualize PAINEL-DIARIO.md, ESTADO-GERAL.md e HANDOFF-CHAT.md com o estado REAL (conferido nos arquivos e no banco), confirme que nenhum processo ficou rodando e termine.'
 
 $agora = Get-Date
@@ -54,21 +76,39 @@ if ($MinutosTeste -gt 0) {
 }
 
 $falhas_seguidas = 0
+$rodadas_vazias = 0
 $rodada = 0
+$chamar_parada = $true
 # Exceção do Dr. (decisão de 28/11): o vigia é isento do teto de claude -p do CLAUDE.md e tem teto próprio de 16 rodadas por noite.
 $teto_noite = 16
+if ($MaxRodadas -gt 0 -and $MaxRodadas -lt $teto_noite) { $teto_noite = $MaxRodadas }
 while ((Get-Date) -lt $limite) {
     if (Test-Path $arquivo_parar) {
         Write-Vigia 'Arquivo relatorios\VIGIA-PARAR.txt encontrado: parando novas rodadas.'
         break
     }
     if ($rodada -ge $teto_noite) {
-        Write-Vigia "Teto próprio do vigia atingido ($teto_noite rodadas): parando novas rodadas."
+        Write-Vigia "Teto do vigia atingido ($teto_noite rodadas): parando novas rodadas."
         break
     }
     $rodada++
-    $codigo = Invoke-Claude $msg_fila "rodada $rodada"
-    if ($codigo -ne 0) {
+    $r = Invoke-Claude $msg_fila "rodada $rodada"
+
+    $liberacao = Get-LimiteUso $r.Saida
+    if ($liberacao) {
+        Write-Handoff "limite de uso detectado na rodada $rodada. Libera: $liberacao. Vigia parado; retomar após o horário."
+        $chamar_parada = $false
+        break
+    }
+
+    if ($r.Duracao -lt 60) { $rodadas_vazias++ } else { $rodadas_vazias = 0 }
+    if ($rodadas_vazias -ge 2) {
+        Write-Handoff "2 rodadas seguidas abaixo de 60 s (rodadas vazias; última rodada $rodada, $([int]$r.Duracao) s). Causa provável: pedido sem tarefa ou saída de erro. Vigia parado para não gastar o teto da noite."
+        $chamar_parada = $false
+        break
+    }
+
+    if ($r.Codigo -ne 0) {
         $falhas_seguidas++
         if ($falhas_seguidas -ge 3) {
             Write-Vigia '3 falhas seguidas: parada de segurança antecipada.'
@@ -80,7 +120,11 @@ while ((Get-Date) -lt $limite) {
     Start-Sleep -Seconds 20
 }
 
-Write-Vigia 'Última chamada: parada segura.'
-$codigo_final = Invoke-Claude $msg_parada 'parada-segura'
+if ($chamar_parada) {
+    Write-Vigia 'Última chamada: parada segura.'
+    $codigo_final = (Invoke-Claude $msg_parada 'parada-segura').Codigo
+} else {
+    $codigo_final = 'sem chamada (parada por trava)'
+}
 Write-Vigia "Vigia encerrado (rodadas: $rodada, código final: $codigo_final)."
 exit 0
