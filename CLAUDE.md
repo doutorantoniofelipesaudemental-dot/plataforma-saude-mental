@@ -283,3 +283,9 @@ Nenhum caminho grava "aprovada" fora do comando de aprovação (teste em tests/u
 - Teto próprio: 16 rodadas por noite (`$teto_noite` no script). Ao atingir, para e registra no log `relatorios/logs/vigia-AAAAMMDD.log`.
 - Continua valendo: parada em 3 falhas seguidas, arquivo `relatorios/VIGIA-PARAR.txt`, modo `auto` (sem `--dangerously-skip-permissions`) e a regra de parada 15 min antes da hora informada.
 - Nenhuma outra chamada automática ganha isenção.
+
+## Pacientes e divulgação (29/11/2026, ordem do Dr.)
+- PROIBIDO usar contatos obtidos no atendimento (PAP, UBS) para divulgação: o consentimento clínico não autoriza marketing, e a LGPD exige finalidade específica (CFM 2.336/2023, CEM, LGPD).
+- O paciente chega ao conteúdo só por vontade própria: Canal público, perfil oficial e Portal.
+- Kits e canal nunca são dirigidos a pacientes; nenhum oferece consulta, agendamento ou urgência artificial.
+- Itens desta regra entram no checklist do revisor-ético.
