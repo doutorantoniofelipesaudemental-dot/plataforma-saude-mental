@@ -2,7 +2,7 @@
 # Uso:  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15"
 # Teste: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15" -MaxRodadas 1
 # Não usa --dangerously-skip-permissions: o modo "auto" configurado decide as permissões.
-# Travas: 2 rodadas seguidas com menos de 60 s = rodada vazia (para e registra em HANDOFF-CHAT.md);
+# Travas: 2 rodadas seguidas com menos de 20 s = rodada vazia (para e registra em HANDOFF-CHAT.md);
 # limite de uso na saída = para e registra o horário de liberação; 3 falhas seguidas = para.
 param(
     [Parameter(Mandatory = $true)][string]$Ate,
@@ -101,9 +101,9 @@ while ((Get-Date) -lt $limite) {
         break
     }
 
-    if ($r.Duracao -lt 60) { $rodadas_vazias++ } else { $rodadas_vazias = 0 }
+    if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 }
     if ($rodadas_vazias -ge 2) {
-        Write-Handoff "2 rodadas seguidas abaixo de 60 s (rodadas vazias; última rodada $rodada, $([int]$r.Duracao) s). Causa provável: pedido sem tarefa ou saída de erro. Vigia parado para não gastar o teto da noite."
+        Write-Handoff "2 rodadas seguidas abaixo de 20 s (rodadas vazias; última rodada $rodada, $([int]$r.Duracao) s). Causa provável: pedido sem tarefa ou saída de erro. Vigia parado para não gastar o teto da noite."
         $chamar_parada = $false
         break
     }
