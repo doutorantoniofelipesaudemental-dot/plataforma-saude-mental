@@ -55,7 +55,7 @@ function Invoke-Claude([string]$mensagem, [string]$rotulo) {
 
 # Pedido fixo de todas as rodadas (exigido pelo Dr.; não alterar sem ordem dele).
 $msg_fila = 'Leia relatorios/ORDENS-DO-DR.md e a fila da secao 9 do relatorios/PROMPT-MESTRE.md. Execute a proxima tarefa pendente ate o fim. Se nao houver tarefa, escreva o motivo em relatorios/HANDOFF-CHAT.md.'
-$msg_parada = 'PARADA SEGURA: não comece nada novo. Atualize PAINEL-DIARIO.md, ESTADO-GERAL.md e HANDOFF-CHAT.md com o estado REAL (conferido nos arquivos e no banco), confirme que nenhum processo ficou rodando e termine.'
+$msg_parada = 'PARADA SEGURA: não comece nada novo. Atualize PAINEL-DIARIO.md, ESTADO-GERAL.md e HANDOFF-CHAT.md com o estado REAL (conferido nos arquivos e no banco), confirme que nenhum processo ficou rodando e termine. NUNCA crie relatorios/VIGIA-PARAR.txt: esse arquivo é só do Dr.'
 
 $agora = Get-Date
 if ($MinutosTeste -gt 0) {
