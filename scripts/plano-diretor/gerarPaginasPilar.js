@@ -6,6 +6,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseCsv, EIXOS_OFICIAIS } = require('./pilares.js');
+const { figuraCapa, CSS_CAPA } = require('./capasEixos.js');
 
 const RAIZ = path.resolve(__dirname, '..', '..');
 const SAIDA = path.join(RAIZ, 'public', 'pilares');
@@ -82,6 +83,7 @@ function pagina(n, nome, intro, arts) {
   details { margin:.6rem 0; border-left:3px solid var(--verde); padding-left:.8rem; }
   summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
   .rodape { border-top:1px solid #0002; margin-top:2rem; font-size:.92rem; }
+${CSS_CAPA}
 </style>
 </head>
 <body>
@@ -95,6 +97,7 @@ function pagina(n, nome, intro, arts) {
     <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page"><span itemprop="name">${escapar(nome)}</span><meta itemprop="position" content="3"><meta itemprop="item" content="https://www.drantoniofelipemedico.com.br/pilares/eixo-${n}"></li>
   </ol></nav>
   <h1>Eixo ${n}: ${escapar(nome)}</h1>
+${figuraCapa(n)}
   <p>${escapar(intro)}</p>
   <h2>Comece por aqui</h2>
   ${topoHtml}

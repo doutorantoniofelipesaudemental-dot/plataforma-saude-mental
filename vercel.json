@@ -137,6 +137,10 @@
       "dest": "/public/linkedin.html"
     },
     {
+      "src": "/onde-me-acompanhar/?",
+      "dest": "/public/onde-me-acompanhar.html"
+    },
+    {
       "src": "/youtube/?",
       "dest": "/public/youtube.html"
     },
