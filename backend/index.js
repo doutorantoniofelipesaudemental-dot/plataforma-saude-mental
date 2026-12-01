@@ -210,6 +210,7 @@ app.get('/sitemap-paginas.xml', (req, res) => {
 
 app.get('/mentoria', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'mentoria.html')));
 app.get('/linkedin', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'linkedin.html')));
+app.get('/onde-me-acompanhar', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'onde-me-acompanhar.html')));
 app.get('/youtube', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'youtube.html')));
 
 app.get('/sitemap-index.xml', async (req, res) => {

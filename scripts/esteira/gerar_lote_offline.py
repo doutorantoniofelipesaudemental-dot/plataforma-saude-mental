@@ -16,7 +16,7 @@ EIXOS = ["01-infancia-familia", "02-maternidade-perinatal", "03-vida-adulta-enve
          "05-transtornos-mentais", "06-habitos-estilo-vida-sono", "07-sociedade-cultura", "08-relatos-da-pratica"]
 SIGLAS = {"CVV", "SAMU", "UBS", "SUS", "CAPS", "NR", "TOC", "TCC", "PMID", "CRAS", "PA", "RQE", "CRM", "APS", "PAP", "EMDR"}
 ARTIGO_BASE = "https://www.drantoniofelipemedico.com.br/artigo.html?slug="
-UTM = "?utm_source=youtube&utm_medium=video&utm_campaign=esteira-offline"
+UTM = "&utm_source=youtube&utm_medium=video&utm_campaign=esteira-offline"
 
 
 def ler_pauta(caminho):
