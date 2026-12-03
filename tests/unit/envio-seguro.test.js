@@ -8,7 +8,7 @@ const LEGENDA_OK = `Corpo.\n\nReferências: X.\n\nOrientação geral.\n\nEm cris
 
 test('trava de legenda: aceita a completa e recusa cada falta', () => {
   assert.equal(motivoLegenda(LEGENDA_OK), null);
-  assert.match(motivoLegenda(LEGENDA_OK.replace('Atuo em Pronto', 'Outra linha')), /identificação de 5 linhas/);
+  assert.match(motivoLegenda(LEGENDA_OK.replace('Atua em Pronto', 'Outra linha')), /identificação de 5 linhas/);
   assert.match(motivoLegenda(LEGENDA_OK.replace('SAMU 192', 'x')), /CVV 188/);
   assert.match(motivoLegenda(LEGENDA_OK.replace(AVISO_IA_UNICO, 'sem aviso')), /aviso de IA/);
   assert.match(motivoLegenda(LEGENDA_OK + 'x'.repeat(2300)), /2\.200/);

@@ -29,7 +29,7 @@ test('assinatura de 3 linhas passa, sem exigir as pós-graduações', () => {
 });
 
 test('assinatura abreviada ou fora do padrão é reprovada, e a autocorreção acrescenta o padrão', () => {
-  const abreviada = 'Dr. Antônio Felipe — CRM-BA 41322 | RQE 26638\nMédico Esp. em Medicina de Família e Comunidade\nAtuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)';
+  const abreviada = 'Dr. Antônio Felipe — CRM-BA 41322 | RQE 26638\nMédico Esp. em Medicina de Família e Comunidade\nAtua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)';
   const md = peca(abreviada);
   assert.deepEqual(codigos(md), ['assinatura']);
   const r = aud.autocorrigirTexto(md);

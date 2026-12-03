@@ -11,14 +11,14 @@ test('a arte traz a identificação de 5 linhas, na ordem do bloco oficial (CLAU
   assert.equal(ASSINATURA.join('\n'), IDENTIFICACAO_COMPLETA);
   assert.equal(ASSINATURA[0], 'Dr. Antônio Felipe — Médico — CRM-BA 41322');
   assert.equal(ASSINATURA[1], 'Especialista em Medicina de Família e Comunidade — RQE 26638');
-  assert.equal(ASSINATURA[2], 'Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)');
+  assert.equal(ASSINATURA[2], 'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)');
   assert.equal(ASSINATURA[4], 'NÃO ESPECIALISTA');
 });
 
 test('o texto alternativo descreve a identificação completa de 5 linhas', () => {
   const alt = textoAlternativo({ tipo: 'final', titulo: 'Leia o texto completo', texto: 'Link na bio.' }, 4, 5);
   assert.match(alt, /CRM-BA 41322, RQE 26638, Medicina de Família e Comunidade/);
-  assert.match(alt, /Atuo em Pronto Atendimento Psiquiátrico \(PAP\) e Atenção Primária à Saúde \(APS\)\./);
+  assert.match(alt, /Atua em Pronto Atendimento Psiquiátrico \(PAP\) e Atenção Primária à Saúde \(APS\)\./);
   assert.match(alt, /Terapia Cognitivo-Comportamental/);
   assert.match(alt, /NÃO ESPECIALISTA\.$/);
 });
@@ -30,7 +30,7 @@ test('a checagem reprova texto alternativo sem a 5ª linha da assinatura, e acei
   ];
   const { imagens } = await renderizarTelas(telas);
   const base = 'Descrição suficientemente longa da tela para passar do limite mínimo de caracteres.';
-  const semQuinta = imagens.map(() => `${base} Assinatura: Dr. Antônio Felipe, RQE 26638. Atuo em Pronto Atendimento Psiquiátrico (APS).`);
+  const semQuinta = imagens.map(() => `${base} Assinatura: Dr. Antônio Felipe, RQE 26638. Atua em Pronto Atendimento Psiquiátrico (APS).`);
   const completo = imagens.map((_, i) => textoAlternativo(telas[i], i, imagens.length));
   const comFalha = await checarPost({ legenda: 'x', telas, imagens, alts: semQuinta, glifosAusentes: [] });
   assert.ok(comFalha.falhas.some((f) => /5ª linha/.test(f.msg)));

@@ -47,7 +47,7 @@ def titulo_ajustado(draw, texto, largura, altura_max, tam_max=92, tam_min=44, fa
 def assinatura3(draw, x, y, tam, cor=BRANCO):
     f1, f2 = fonte(SEGOE_B, tam), fonte(SEGOE, int(tam * 0.86))
     linhas = [('Dr. Antônio Felipe · Médico · CRM-BA 41322', f1), ('Especialista em Medicina de Família e Comunidade · RQE 26638', f2),
-              ('Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)', f2)]
+              ('Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)', f2)]
     for t, f in linhas:
         draw.text((x, y), t, font=f, fill=cor); y += int(tam * 1.4)
     return y

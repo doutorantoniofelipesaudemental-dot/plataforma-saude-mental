@@ -16,7 +16,7 @@ test('freio LinkedIn: só "true" libera; ausente ou outro valor bloqueia', () =>
 
 test('identificação de 5 linhas é obrigatória (3 linhas reprovam)', () => {
   const base = 'Texto. Referência: X 2020. CVV 188 · SAMU 192. protocolos hospitalares. 2.454/2026. Portal de Saúde Mental Doutor Antônio Felipe Garabito.';
-  const curta = 'Dr. Antônio Felipe — Médico — CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade — RQE 26638\nAtuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)\n';
+  const curta = 'Dr. Antônio Felipe — Médico — CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade — RQE 26638\nAtua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)\n';
   assert.equal(checarPost({ tipo: 'social', texto: base + '\n' + curta }).some((f) => /5 linhas/.test(f)), true);
   assert.equal(checarPost({ tipo: 'social', texto: base + '\n' + IDENTIFICACAO_COMPLETA }).some((f) => /5 linhas/.test(f)), false);
 });

@@ -34,5 +34,5 @@ test('geradores, ferramentas e validadores não usam a frase antiga da assinatur
 
 test('gerador de imagens do LinkedIn usa a 3ª linha nova', () => {
   const src = fs.readFileSync(path.join(RAIZ, 'backend', 'tools', 'gerar-imagens-linkedin.py'), 'utf8');
-  assert.ok(src.includes('Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)'));
+  assert.ok(src.includes('Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)'));
 });
