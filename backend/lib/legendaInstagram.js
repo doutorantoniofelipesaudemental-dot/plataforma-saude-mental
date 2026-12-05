@@ -22,13 +22,13 @@ const IDENTIFICACAO = 'Dr. Antônio Felipe · Médico · CRM-BA 41322 · Medicin
 const IDENTIFICACAO_3_LINHAS = [
   'Dr. Antônio Felipe · Médico · CRM-BA 41322',
   'Especialista em Medicina de Família e Comunidade · RQE 26638',
-  'Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
+  'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
 ].join('\n');
 // Também aceita as 3 primeiras linhas da assinatura padrão completa (15/10/2026), usada em roteiros que trazem o bloco de 5 linhas.
 const IDENTIFICACAO_3_LINHAS_PADRAO_COMPLETO = [
   'Dr. Antônio Felipe — Médico — CRM-BA 41322',
   'Especialista em Medicina de Família e Comunidade — RQE 26638',
-  'Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
+  'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
 ].join('\n');
 const { IDENTIFICACAO_COMPLETA } = require('./identificacaoCfm');
 const { NOTA_FICCAO_TEXTO } = require('./relatos');

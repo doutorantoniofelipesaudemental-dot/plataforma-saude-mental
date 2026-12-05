@@ -17,7 +17,7 @@ test('cada página tem a identificação de 5 linhas exatamente uma vez', () => 
     assert.equal(html.split('CRM-BA 41322').length - 1, 1, f);
     assert.equal(html.split('RQE 26638').length - 1, 1, f);
     assert.equal(html.split('NÃO ESPECIALISTA').length - 1, 1, f);
-    assert.equal(html.split('Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)').length - 1, 1, f);
+    assert.equal(html.split('Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)').length - 1, 1, f);
   }
 });
 

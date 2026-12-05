@@ -47,7 +47,7 @@ test('autocorrigirTexto: só falta a atuação → insere a linha logo após a l
   const md = `## Stories\n\nMentoria.\n\nDr. Antônio Felipe · Médico · CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade · RQE 26638\n\n${AVISO_CFM}\n`;
   const r = aud.autocorrigirTexto(md);
   assert.deepEqual(r.inseridos, ['linha de atuação PAP/APS']);
-  assert.match(r.texto, /RQE 26638\nAtuo em Pronto Atendimento Psiquiátrico \(PAP\) e Atenção Primária à Saúde \(APS\)\n/);
+  assert.match(r.texto, /RQE 26638\nAtua em Pronto Atendimento Psiquiátrico \(PAP\) e Atenção Primária à Saúde \(APS\)\n/);
 });
 
 test('autocorrigirTexto: tema sensível sem CVV recebe a linha do CVV 188', () => {

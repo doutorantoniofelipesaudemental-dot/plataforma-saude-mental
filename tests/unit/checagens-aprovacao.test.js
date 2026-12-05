@@ -93,7 +93,7 @@ test('humanização: texto longo e seco, sem acolhimento, reprova', () => {
 
 test('CFM portal: exige as 5 linhas, CRM e RQE', () => {
   assert.deepStrictEqual(checarEticaCfm(`${TEXTO_ACOLHEDOR}\n\n${PORTAL}`).falhas, []);
-  const TRES = 'Dr. Antônio Felipe — Médico — CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade — RQE 26638\nAtuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)';
+  const TRES = 'Dr. Antônio Felipe — Médico — CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade — RQE 26638\nAtua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)';
   const r = checarEticaCfm(`${TEXTO_ACOLHEDOR}\n\n${TRES}`); // só 3 linhas (versão curta)
   assert.ok(r.falhas.some((f) => /5 linhas/.test(f)), r.falhas.join('|'));
 });

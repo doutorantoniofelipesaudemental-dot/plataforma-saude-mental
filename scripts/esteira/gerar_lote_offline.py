@@ -161,7 +161,7 @@ def CARTAO_LINHAS():
     # Cartão de 5 linhas (identificação oficial lida de backend/lib/identificacaoCfm.js, pelo montador) + linhas obrigatórias da pauta
     return ["Dr. Antônio Felipe — Médico — CRM-BA 41322",
             "Especialista em Medicina de Família e Comunidade — RQE 26638",
-            "Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)",
+            "Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)",
             "Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho",
             "NÃO ESPECIALISTA",
             "Conteúdo do Portal de Saúde Mental Doutor Antônio Felipe Garabito",

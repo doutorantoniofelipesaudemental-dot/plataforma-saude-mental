@@ -113,7 +113,7 @@ async function renderizarTelas(telas, { padrao = 'A', capa } = {}) {
 const textoAlternativo = (tela, i, total) => {
   const corpo = [tela.titulo, tela.texto].filter(Boolean).map((x) => String(x).replace(/[.\s]+$/, '')).join('. ');
   const credito = tela.tipo === 'final' ? ` ${CREDITO}.` : '';
-  return `Tela ${i + 1} de ${total}, fundo azul-marinho com detalhes dourados: ${corpo}.${credito} Assinatura: Dr. Antônio Felipe, médico, CRM-BA 41322, RQE 26638, Medicina de Família e Comunidade. Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS). Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho. NÃO ESPECIALISTA.`;
+  return `Tela ${i + 1} de ${total}, fundo azul-marinho com detalhes dourados: ${corpo}.${credito} Assinatura: Dr. Antônio Felipe, médico, CRM-BA 41322, RQE 26638, Medicina de Família e Comunidade. Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS). Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho. NÃO ESPECIALISTA.`;
 };
 
 module.exports = { renderizarTelas, textoAlternativo, glifosAusentes, ASSINATURA, COR, CREDITO };

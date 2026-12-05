@@ -24,7 +24,7 @@ const ARQUIVOS = ['legenda.txt', 'alt.txt', 'meta.json'];
 const IDENTIFICACAO = [
   'Dr. Antônio Felipe — Médico — CRM-BA 41322',
   'Especialista em Medicina de Família e Comunidade — RQE 26638',
-  'Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
+  'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
   'Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho',
   'NÃO ESPECIALISTA',
 ];

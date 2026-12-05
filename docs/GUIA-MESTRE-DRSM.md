@@ -61,7 +61,7 @@
 - Identificação padrão em **5 linhas** (constante `IDENTIFICACAO_COMPLETA` no código):
   1. Dr. Antônio Felipe — Médico — CRM-BA nº
   2. Especialista em Medicina de Família e Comunidade — RQE nº
-  3. Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)
+  3. Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)
   4. Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho
   5. NÃO ESPECIALISTA
 - O Dr. **não aparece**: nem rosto, nem voz, nem avatar. **O protagonismo é das produções.**

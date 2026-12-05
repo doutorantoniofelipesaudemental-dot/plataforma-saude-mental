@@ -26,9 +26,9 @@ const { IDENTIFICACAO_3_LINHAS, temIdentificacaoSocial } = require('../lib/legen
 const PASTA = path.join(__dirname, '..', '..', 'CONTEUDO_INSTAGRAM');
 const PASTAS_FORA = new Set(['pautas', 'arquivo-fluxo-antigo']); // arquivo-fluxo-antigo: fluxo antigo substituido (15/10/2026)
 
-const RE_ATUACAO = /(?:Atuo em|Atua no) Pronto Atendimento Psiqui[aá]trico[^\n]*Aten[cç][aã]o Prim[aá]ria/i;
+const RE_ATUACAO = /(?:Atua em|Atua no) Pronto Atendimento Psiqui[aá]trico[^\n]*Aten[cç][aã]o Prim[aá]ria/i;
 const RE_MENTORIA = /\bmentoria\b/i;
-const LINHA_ATUACAO = IDENTIFICACAO_3_LINHAS.split('\n').find((l) => /^Atuo em/.test(l));
+const LINHA_ATUACAO = IDENTIFICACAO_3_LINHAS.split('\n').find((l) => /^Atua em/.test(l));
 // Trilha: o volume combinado é -22 dB (CLAUDE.md). Lê o número que vem depois de "trilha" na mesma linha.
 const RE_TRILHA_DB = /trilha[^\n]*?(-?\s?\d+(?:[.,]\d+)?)\s?dB/gi;
 const VOLUME_TRILHA = 22;
@@ -84,7 +84,7 @@ function auditarTexto(md) {
   if (!/CRM-BA 41322/.test(t)) falhas.push({ codigo: 'crm', mensagem: 'sem CRM-BA 41322' });
   if (!/RQE 26638/.test(t)) falhas.push({ codigo: 'rqe', mensagem: 'sem RQE 26638' });
   if (!RE_ATUACAO.test(t)) falhas.push({ codigo: 'atuacao', mensagem: 'sem a atuação em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária (APS)' });
-  if (!falhas.length && !temIdentificacaoSocial(t)) falhas.push({ codigo: 'assinatura', mensagem: 'assinatura fora do padrão de 3 linhas das mídias sociais (Dr. Antônio Felipe · Médico · CRM-BA 41322 / Especialista em Medicina de Família e Comunidade · RQE 26638 / Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS))' });
+  if (!falhas.length && !temIdentificacaoSocial(t)) falhas.push({ codigo: 'assinatura', mensagem: 'assinatura fora do padrão de 3 linhas das mídias sociais (Dr. Antônio Felipe · Médico · CRM-BA 41322 / Especialista em Medicina de Família e Comunidade · RQE 26638 / Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS))' });
   for (const m of t.matchAll(RE_TRILHA_DB)) {
     const db = Math.abs(Number(m[1].replace(/\s/g, '').replace(',', '.')));
     if (db !== VOLUME_TRILHA) falhas.push({ codigo: 'trilha', mensagem: `trilha a ${m[1].replace(/\s/g, '')} dB (o padrão é -22 dB)` });

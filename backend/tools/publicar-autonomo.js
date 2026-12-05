@@ -14,7 +14,7 @@ const FILA = path.resolve(__dirname, '../../carrosseis-instagram/_fila');
 // Rascunho 1: falha de propósito (sem SUS/avisos, "frescura", dose sem trava, revisão "aprovada",
 //             slug inválido, imagem com marca d'água simulada) → exercita auto-correção e regeração.
 // Rascunho 2: sem título → não corrigível automaticamente → retirado da fila.
-const IDENT = 'Dr. Antônio Felipe · Médico · CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade · RQE 26638\nAtuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)';
+const IDENT = 'Dr. Antônio Felipe · Médico · CRM-BA 41322\nEspecialista em Medicina de Família e Comunidade · RQE 26638\nAtua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)';
 const RASCUNHOS_TESTE = [
   {
     id: 'ansiedade-noturna', tema: 'ansiedade à noite', titulo: 'Ansiedade à noite: o que ajuda', slug: 'Ansiedade Noturna!', revisaoMedica: 'aprovado',
