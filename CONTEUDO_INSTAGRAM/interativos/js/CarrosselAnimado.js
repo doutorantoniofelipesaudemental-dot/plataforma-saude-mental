@@ -19,7 +19,7 @@
   var LOTTIE_SRI = 'sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg==';
   var ASSINATURA = ['Dr. Antônio Felipe · Médico · CRM-BA 41322',
     'Especialista em Medicina de Família e Comunidade · RQE 26638',
-    'Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)'];
+    'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)'];
   var IA = 'Conteúdo produzido com apoio de ferramentas de inteligência artificial, com revisão e responsabilidade médica final do Dr. Antônio Felipe (Resolução CFM 2.454/2026).';
   var CHECK = function (d) {
     return '<svg viewBox="0 0 56 56" aria-hidden="true"><circle pathLength="1" class="draw" style="animation-delay:' + d + 's" cx="28" cy="28" r="24" fill="none" stroke="#F7C95E" stroke-width="4"/>' +
