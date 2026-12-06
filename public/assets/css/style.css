@@ -1224,12 +1224,12 @@ h1 { font-family: "Fraunces", "Fraunces Fallback Movel", "Iowan Old Style", Geor
    selo, botão e "Para entender". A faixa de crise (CVV/SAMU) mantém a cor de
    alerta. Destaque da semana, capas e títulos de tema ficam para a fase 3.
    ========================================================================== */
-
+body { background: var(--v2-fundo); color: var(--v2-texto); }
 h1, h2, h3 { color: var(--v2-marinho); }
 .hero__titulo em { color: var(--v2-dourado-texto); }
 .navegacao__link:hover, .navegacao__link[aria-current="page"] { color: var(--v2-marinho); }
 .navegacao__link::after { background: var(--v2-dourado-texto); }
-.botao--primario { background: var(--v2-dourado-claro); color: var(--v2-marinho); }
+.botao--primario { background: var(--v2-dourado); color: var(--v2-marinho); }
 .botao--primario:hover { background: var(--v2-dourado-claro); color: var(--v2-marinho-profundo); }
 .selo { background: var(--v2-superficie); color: var(--v2-marinho); box-shadow: inset 3px 0 0 var(--v2-dourado-texto); }
 .artigo-cartao { background: var(--v2-branco); }
