@@ -1217,3 +1217,23 @@ h1 { font-family: "Fraunces", "Fraunces Fallback Movel", "Iowan Old Style", Geor
 @media (min-width: 1108px) {
   h1 { font-family: "Fraunces", "Fraunces Fallback Desktop", "Iowan Old Style", Georgia, "Times New Roman", serif; }
 }
+
+/* ==========================================================================
+   PORTAL V2 · FASE 2 (parte 2) · direção B (azul-marinho + dourado da marca)
+   Ordem do Dr. de 05/12 21:45. Componentes: cabeçalho, rodapé, cartão,
+   selo, botão e "Para entender". A faixa de crise (CVV/SAMU) mantém a cor de
+   alerta. Destaque da semana, capas e títulos de tema ficam para a fase 3.
+   ========================================================================== */
+body { background: var(--v2-fundo); color: var(--v2-texto); }
+h1, h2, h3 { color: var(--v2-marinho); }
+.hero__titulo em { color: var(--v2-dourado-texto); }
+.navegacao__link:hover, .navegacao__link[aria-current="page"] { color: var(--v2-marinho); }
+.navegacao__link::after { background: var(--v2-dourado-texto); }
+.botao--primario { background: var(--v2-dourado); color: var(--v2-marinho); }
+.botao--primario:hover { background: var(--v2-dourado-claro); color: var(--v2-marinho-profundo); }
+.selo { background: var(--v2-superficie); color: var(--v2-marinho); box-shadow: inset 3px 0 0 var(--v2-dourado-texto); }
+.artigo-cartao { background: var(--v2-branco); }
+.artigo-cartao__rodape { color: var(--v2-texto-suave); }
+.rodape { background: var(--v2-marinho-profundo); color: rgba(255, 255, 255, 0.78); }
+.rodape h3, .rodape h4 { color: var(--v2-dourado-claro); }
+.rodape a:hover { color: var(--v2-dourado-claro); }
