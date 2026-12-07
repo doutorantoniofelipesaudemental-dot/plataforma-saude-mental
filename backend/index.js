@@ -140,6 +140,26 @@ app.get('/instagram', async (req, res) => {
  * qualquer erro na consulta, cai para o shell estático de sempre e o
  * client-side assume a renderização (inclusive a tela de "não encontrado").
  */
+/**
+ * Forma antiga `artigo.html?slug=X` (links dos kits e de antes): mantém a URL, mas slug inexistente ou não publicado
+ * responde 404 de verdade (antes respondia 200 com o shell estático para qualquer slug).
+ * Sem slug, sem banco ou erro de consulta: segue para o shell estático, como antes.
+ */
+app.get('/artigo.html', async (req, res) => {
+  const slug = typeof req.query.slug === 'string' ? req.query.slug.trim() : '';
+  const shellEstatico = () => res.sendFile(path.join(PUBLIC_DIR, 'artigo.html'));
+  if (!slug || !db.isConfigured()) return shellEstatico();
+  try {
+    await db.connect();
+    const existe = await Artigo.exists({ slug, publicado: true });
+    if (!existe) return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
+    return shellEstatico();
+  } catch (err) {
+    console.error('[artigo.html] falha ao conferir o slug, caindo para o shell estático:', err.message);
+    return shellEstatico();
+  }
+});
+
 app.get('/artigo/:slug', async (req, res) => {
   const shellEstatico = () => res.sendFile(path.join(PUBLIC_DIR, 'artigo.html'));
 
