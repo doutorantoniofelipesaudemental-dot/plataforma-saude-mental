@@ -86,14 +86,14 @@
   color-scheme: light;
 
   /* Cores */
-  --verde-900: #0d3330;
-  --verde-800: #114240;
-  --verde-700: #185d58;
-  --verde-600: #1f7a72;
-  --verde-500: #2b978d;
-  --verde-300: #8cc4b8;
-  --verde-100: #dbeee8;
-  --verde-50:  #eef7f4;
+  --verde-900: #112233;
+  --verde-800: #17324a;
+  --verde-700: #223344;
+  --verde-600: #2d4a63;
+  --verde-500: #3d6a8a;
+  --verde-300: #9fb6c9;
+  --verde-100: #e3e9f0;
+  --verde-50:  #eef2f6;
 
   --areia-200: #e9e0d2;
   --areia-100: #f4efe6;
@@ -103,12 +103,12 @@
   --dourado: #c9a227;
 
   --tinta: #17211f;
-  --tinta-media: #45564f;
-  --tinta-fraca: #5a6e66; /* 11/11/2026: escurecido de #5f736c (4,41:1 sobre areia-100) para 4,75:1 sobre areia-100, 4,51:1 sobre verde-100, 5,10:1 sobre areia-50: WCAG AA */
+  --tinta-media: #3a4655;
+  --tinta-fraca: #3f4b5a; /* 11/11/2026: escurecido de #5f736c (4,41:1 sobre areia-100) para 4,75:1 sobre areia-100, 4,51:1 sobre verde-100, 5,10:1 sobre areia-50: WCAG AA */
 
   --papel: #ffffff;
-  --linha: rgba(13, 51, 48, 0.12);
-  --linha-suave: rgba(13, 51, 48, 0.07);
+  --linha: rgba(17, 34, 51, 0.12);
+  --linha-suave: rgba(17, 34, 51, 0.07);
 
   /* Tipografia */
   --fonte-titulo: "Fraunces", "Fraunces Fallback", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -118,9 +118,9 @@
   --largura: 1140px;
   --raio: 14px;
   --raio-g: 24px;
-  --sombra-s: 0 1px 2px rgba(13, 51, 48, 0.06), 0 2px 8px rgba(13, 51, 48, 0.05);
-  --sombra-m: 0 4px 12px rgba(13, 51, 48, 0.07), 0 16px 40px rgba(13, 51, 48, 0.08);
-  --sombra-g: 0 8px 24px rgba(13, 51, 48, 0.10), 0 32px 64px rgba(13, 51, 48, 0.10);
+  --sombra-s: 0 1px 2px rgba(17, 34, 51, 0.06), 0 2px 8px rgba(17, 34, 51, 0.05);
+  --sombra-m: 0 4px 12px rgba(17, 34, 51, 0.07), 0 16px 40px rgba(17, 34, 51, 0.08);
+  --sombra-g: 0 8px 24px rgba(17, 34, 51, 0.10), 0 32px 64px rgba(17, 34, 51, 0.10);
   --transicao: 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -302,7 +302,7 @@ a:hover { color: var(--verde-500); }
 .botao--vazado {
   background: transparent;
   color: var(--verde-800);
-  border-color: rgba(13, 51, 48, 0.22);
+  border-color: rgba(17, 34, 51, 0.22);
 }
 .botao--vazado:hover { background: var(--verde-50); border-color: var(--verde-500); color: var(--verde-800); }
 
@@ -323,7 +323,7 @@ a:hover { color: var(--verde-500); }
 }
 .cabecalho[data-rolado="true"] {
   border-bottom-color: var(--linha-suave);
-  box-shadow: 0 1px 20px rgba(13, 51, 48, 0.05);
+  box-shadow: 0 1px 20px rgba(17, 34, 51, 0.05);
 }
 
 .cabecalho__interno {
@@ -519,13 +519,13 @@ a:hover { color: var(--verde-500); }
   width: 0.5rem; height: 0.5rem;
   border-radius: 50%;
   background: var(--verde-500);
-  box-shadow: 0 0 0 0 rgba(43, 151, 141, 0.5);
+  box-shadow: 0 0 0 0 rgba(61, 106, 138, 0.5);
   animation: pulsar 2.4s infinite;
 }
 @keyframes pulsar {
-  0%   { box-shadow: 0 0 0 0 rgba(43, 151, 141, 0.45); }
-  70%  { box-shadow: 0 0 0 10px rgba(43, 151, 141, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(43, 151, 141, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(61, 106, 138, 0.45); }
+  70%  { box-shadow: 0 0 0 10px rgba(61, 106, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 106, 138, 0); }
 }
 
 .lista-checada { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
@@ -1237,3 +1237,13 @@ h1, h2, h3 { color: var(--v2-marinho); }
 .rodape { background: var(--v2-marinho-profundo); color: rgba(255, 255, 255, 0.78); }
 .rodape h3, .rodape h4 { color: var(--v2-dourado-claro); }
 .rodape a:hover { color: var(--v2-dourado-claro); }
+
+/* Portal v2 (07/12): direção B aplicada no que faltava */
+.marca__simbolo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+@media (max-width: 480px) {
+  .marca__nome { white-space: nowrap; }
+  .marca__descricao { display: block; font-size: 0.64rem; letter-spacing: 0.04em; white-space: nowrap; }
+}
+/* botão principal da home: primeiro botão do bloco de ações, preenchido em dourado (texto marinho) */
+.acoes > a.botao:first-child:not(.botao--vazado) { background: var(--v2-dourado); color: var(--v2-marinho); border-color: transparent; }
+.acoes > a.botao:first-child:not(.botao--vazado):hover { background: var(--v2-dourado-claro); color: var(--v2-marinho-profundo); }
