@@ -117,6 +117,10 @@
       "dest": "/backend/index.js"
     },
     {
+      "src": "/artigo[.]html",
+      "dest": "/backend/index.js"
+    },
+    {
       "src": "/privacidade/?",
       "dest": "/public/privacidade.html"
     },
