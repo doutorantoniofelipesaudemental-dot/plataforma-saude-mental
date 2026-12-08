@@ -168,6 +168,14 @@ function checarHumanizacao(texto) {
 
 /* ========================== 3. Ética médica e CFM ========================== */
 
+// Oferta de consulta, agendamento ou atendimento individual: o Dr. NÃO faz consulta particular (ordem de 08/11/2026).
+const OFERTA_CONSULTA = [
+  [/\b(?:agende|agendar|agendamento de|marque|marcar)\s+(?:uma\s+|sua\s+|seu\s+|a\s+|um\s+)?(?:consultas?|atendimentos?)\b/i, 'oferta de agendamento de consulta'],
+  [/\bconsultas?\s+particular(?:es)?\b|\batendimentos?\s+particular(?:es)?\b/i, 'oferta de consulta/atendimento particular'],
+  [/\b(?:atendo|ofere[cç]\w*|fazemos|fa[cç]o)\s+(?:consultas?\s+|atendimentos?\s+)?(?:individua(?:l|is)|particular(?:es)?|online)\b/i, 'oferta de atendimento individual'],
+  [/quer conversar sobre (?:um )?atendimento|subject=Agendamento/i, 'oferta de atendimento/agendamento'],
+];
+
 // Promessa de cura, garantia de resultado e sensacionalismo (soma-se a TERMOS_CFM).
 const PROMESSA_OU_SENSACIONALISMO = [
   [/\bcura (?:garantida|definitiva|total|certa|r[aá]pida)\b/i, 'promessa de cura'],
@@ -188,7 +196,7 @@ const RE_SENSIVEL = /suic[ií]d|autoextermin|tirar (?:a )?(?:minha |a própria )
 // As linhas fixas de cada padrão (CFM): 5 no portal/blog/artigo, 3 em Instagram e mídias sociais.
 const LINHAS_PORTAL = IDENTIFICACAO_COMPLETA.split('\n');
 // Mídias sociais: assinatura curta de 3 linhas (sem pós-graduações), que NÃO coincide com as 3 primeiras do padrão completo.
-const LINHAS_SOCIAL = require('./legendaInstagram').IDENTIFICACAO_3_LINHAS.split('\n');
+const LINHAS_SOCIAL = IDENTIFICACAO_COMPLETA.split('\n'); // ordem de 02/11 e pendência 3 de 08/11: 5 linhas também no social
 
 const RE_APRESENTA_COMO_PSIQUIATRA =
   /\b(?:dr\.?|doutor)\s+ant[oô]nio\s+felipe[^.\n]{0,60}\bpsiquiatra\b|\bespecialista em (?:psiquiatria|sa[uú]de mental)\b|\bpsiquiatra (?:dr\.?|doutor)\s+ant[oô]nio/i;
@@ -205,7 +213,7 @@ function checarEticaCfm(texto, { contexto = 'portal', sensivel, exigirIdentifica
   const t = String(texto || '');
   if (!t.trim()) return resultado(['texto ausente']);
 
-  for (const [re, motivo] of [...TERMOS_CFM, ...PROMESSA_OU_SENSACIONALISMO]) {
+  for (const [re, motivo] of [...TERMOS_CFM, ...PROMESSA_OU_SENSACIONALISMO, ...OFERTA_CONSULTA]) {
     const m = t.match(re);
     if (m) falhas.push(`CFM: ${motivo} ("${m[0]}")`);
   }
@@ -221,18 +229,20 @@ function checarEticaCfm(texto, { contexto = 'portal', sensivel, exigirIdentifica
     const linhas = contexto === 'social' ? LINHAS_SOCIAL : LINHAS_PORTAL;
     const norm = (s) => s.replace(/\s+/g, ' ').trim();
     const corpo = norm(t);
-    // Conteúdo legado (social) traz a identificação de uma linha: continua válido.
-    const legado = contexto === 'social' && corpo.includes(norm(IDENTIFICACAO));
+    // Desde 10/11/2026 (ordem escrita do Dr.): o contexto social exige as 5 linhas; a identificação de 1 linha não é mais aceita.
+    const legado = false;
     // 4ª linha do padrão completo (pós-graduações) é SEM ponto final; a redação antiga com ponto é erro (15/10/2026).
     const comPontoAntigo = contexto !== 'social' && linhas.some((l) => /Medicina do Trabalho$/.test(l) && corpo.includes(`${norm(l)}.`));
     const ausentes = legado ? [] : linhas.filter((l) => !corpo.includes(norm(l)) || (comPontoAntigo && /Medicina do Trabalho$/.test(l)));
-    if (ausentes.length) falhas.push(`identificação CFM incompleta (${contexto === 'social' ? '3' : '5'} linhas): falta "${ausentes.map((l) => l.slice(0, 40)).join('", "')}…"`);
+    if (ausentes.length) falhas.push(`identificação CFM incompleta (5 linhas): falta "${ausentes.map((l) => l.slice(0, 40)).join('", "')}…"`);
     if (!/CRM-BA 41322/.test(t)) falhas.push('sem CRM-BA 41322');
     if (!/RQE 26638/.test(t)) falhas.push('sem RQE 26638');
   }
 
   const ehSensivel = sensivel ?? RE_SENSIVEL.test(t);
-  if (ehSensivel && !/CVV 188/.test(t)) falhas.push('tema sensível sem o alerta do CVV 188');
+  // Variantes equivalentes a "CVV 188" (ordem 09/11, 23:35, item 3): "ligue 188 (CVV…)" e "188 (CVV)".
+  const RE_CVV = /CVV 188|ligue 188 \(CVV|188 \(CVV\)/;
+  if (ehSensivel && !RE_CVV.test(t)) falhas.push('tema sensível sem o alerta do CVV 188');
 
   return resultado(falhas);
 }

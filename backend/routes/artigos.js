@@ -3,11 +3,15 @@ const { estadoNarracao, urlNarracaoTocavel } = require('../lib/narracao');
 const Artigo = require('../models/Artigo');
 const { exigirBanco, exigirAdmin, tratarErroValidacao, limitarTaxa } = require('../middleware');
 const { slugify } = require('../lib/texto');
-const { listarArtigos, listarCategorias, CAMPOS_LISTA } = require('../lib/listarArtigos');
+const { listarArtigos, listarCategorias, listarTemas, CAMPOS_LISTA } = require('../lib/listarArtigos');
+const { capaPublica } = require('../lib/capaLocal');
+// capaSite: capa local (public/artigos/<slug>/capa.jpg) quando existe; senão, a imagemCapa atual.
+const comCapaSite = (a) => ({ ...a, capaSite: capaPublica(a) });
 const { dispararPublicacaoAutomatica } = require('../lib/socialPublisher');
 const { ehRobo } = require('../lib/robos');
 const { log } = require('../lib/log');
 const { checarOriginalidade } = require('../lib/originalidade');
+const { htmlRelato } = require('../lib/relatosTemplate');
 
 /**
  * Dispara a esteira de publicação automática (Seção 20 do CLAUDE.md) quando
@@ -39,16 +43,26 @@ router.get('/categorias', exigirBanco, async (req, res) => {
   }
 });
 
+/** GET /api/artigos/temas — os 7 temas do Portal com contagem publicada + Relatos da Prática à parte. */
+router.get('/temas', exigirBanco, async (req, res) => {
+  try {
+    res.json(await listarTemas());
+  } catch (err) {
+    log.erro('[artigos] erro ao agregar temas:', err);
+    res.status(500).json({ erro: 'Não foi possível carregar os temas.' });
+  }
+});
+
 /**
  * GET /api/artigos
- * Query: categoria, busca, pagina, limite, destaque
+ * Query: tema, formato (relatos), categoria, busca, pagina, limite, destaque
  * Retorna apenas artigos publicados. Mesma lógica usada pelo SSR da
  * listagem do blog (ver backend/lib/renderizarBlog.js).
  */
 router.get('/', exigirBanco, async (req, res) => {
   try {
     const { itens, paginacao } = await listarArtigos(req.query);
-    res.json({ itens, paginacao });
+    res.json({ itens: itens.map(comCapaSite), paginacao });
   } catch (err) {
     log.erro('[artigos] erro ao listar:', err);
     res.status(500).json({ erro: 'Não foi possível carregar os artigos.' });
@@ -73,6 +87,8 @@ router.get('/:slug', exigirBanco, async (req, res) => {
     // O player só toca narração que corresponde ao texto atual (lib/narracao.js).
     artigo.narracaoEstado = estadoNarracao(artigo).estado;
     artigo.audioNarracaoUrl = urlNarracaoTocavel(artigo);
+    // Blocos do template dos Relatos (nota, "Para entender", CVV): o cliente só insere o HTML pronto.
+    artigo.relatoHtml = htmlRelato(artigo);
 
     const relacionados = await Artigo.find({
       _id: { $ne: artigo._id },
@@ -84,7 +100,7 @@ router.get('/:slug', exigirBanco, async (req, res) => {
       .limit(3)
       .lean();
 
-    res.json({ artigo, relacionados });
+    res.json({ artigo: comCapaSite(artigo), relacionados: relacionados.map(comCapaSite) });
   } catch (err) {
     log.erro('[artigos] erro ao buscar:', err);
     res.status(500).json({ erro: 'Não foi possível carregar o artigo.' });

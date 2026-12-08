@@ -6,13 +6,13 @@ import { ArrowRight, CheckCircle2, Stethoscope, Users, Building2, MessageCircle 
 const IDENTIFICACAO = [
   'Dr. Antônio Felipe — Médico — CRM-BA 41322',
   'Especialista em Medicina de Família e Comunidade — RQE 26638',
-  'Atua no Pronto Atendimento Psiquiátrico e na Atenção Primária à Saúde',
+  'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
   'Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho',
   'NÃO ESPECIALISTA',
 ];
 
 const AVISO_CFM =
-  'Conteúdo produzido com apoio de ferramentas de inteligência artificial, com revisão e responsabilidade médica final do Dr. Antônio Felipe (Resolução CFM 2.454/2026).';
+  'Conteúdo educativo produzido com apoio de inteligência artificial, com checagem automatizada e aprovado para publicação pelo Dr. Antônio Felipe, responsável pelo conteúdo (Resolução CFM 2.454/2026).';
 
 const PUBLICOS = [
   {

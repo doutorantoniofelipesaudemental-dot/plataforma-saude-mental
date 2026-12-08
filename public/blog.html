@@ -20,6 +20,18 @@
 
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/extras.css">
+<style>
+/* Filtros por tema (ordem de 09/11/2026): uma linha, rolagem horizontal no celular, sem quebra de texto. */
+.filtros--temas { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .4rem; }
+.filtros--temas .filtro { white-space: nowrap; min-height: 44px; }
+/* Degradê nas bordas quando há mais botões fora da tela (classes ligadas por blog.js). */
+.filtros--temas.filtros--mais-direita { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
+.filtros--temas.filtros--mais-esquerda { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent); }
+.filtros--temas.filtros--mais-direita.filtros--mais-esquerda { -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
+.filtros__divisor { flex: 0 0 1px; align-self: stretch; margin: .3rem .25rem; background: currentColor; opacity: .25; }
+.filtro__total { opacity: .6; margin-left: .35rem; }
+.blog-tema-titulo { margin: 0 0 1rem; }
+</style>
 </head>
 <body>
 
@@ -44,13 +56,9 @@
     <nav class="navegacao" id="navegacao" aria-label="Principal">
       <ul class="navegacao__lista">
         <li><a class="navegacao__link" href="/#sobre">Sobre</a></li>
-        <li><a class="navegacao__link" href="/#atendimento">Atendimento</a></li>
-        <li><a class="navegacao__link" href="/#servicos">Serviços</a></li>
-        <li><a class="navegacao__link" href="/#como-funciona">Como funciona</a></li>
         <li><a class="navegacao__link" href="/blog" aria-current="page">Artigos</a></li>
-        <li><a class="navegacao__link" href="/#perguntas">Dúvidas</a></li>
       </ul>
-      <a class="botao botao--primario botao--pequeno" href="/#agendar">Agendar consulta</a>
+      <a class="botao botao--primario botao--pequeno" href="/mentoria">Mentoria, consultoria e formação</a>
     </nav>
   </div>
 </header>
@@ -59,11 +67,10 @@
 
   <section class="hero" style="padding-bottom:clamp(2rem,5vw,3rem);">
     <div class="container" style="max-width:46rem;">
-      <p class="etiqueta">Blog</p>
-      <h1 style="font-size:clamp(2rem,4.6vw,3.1rem);">Conteúdo sobre saúde mental, sem jargão</h1>
+      <p class="etiqueta">ARTIGOS</p>
+      <h1 style="font-size:clamp(2rem,4.6vw,3.1rem);">Saúde mental em cada fase da vida, explicada com clareza e empatia</h1>
       <p class="hero__texto" style="max-width:38rem;margin-bottom:0;">
-        Textos psicoeducativos escritos no consultório: o que os sintomas significam,
-        quando procurar ajuda e como o tratamento funciona na prática.
+        Artigos com referências científicas e narração em áudio, organizados nos mesmos temas do Portal. Nos temas, psicoeducação e cuidados para o dia a dia. Em Transtornos Mentais, conceito, diagnóstico e conduta. E nos Relatos da Prática, artigos literários que mostram o lado humano do cuidado, com identidades protegidas.
       </p>
     </div>
   </section>
@@ -77,9 +84,11 @@
         <input type="search" id="campo-busca" placeholder="Buscar por assunto…" autocomplete="off">
       </div>
 
-      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria">
-        <button class="filtro" type="button" data-categoria="" aria-pressed="true">Todos</button>
+      <div class="filtros filtros--temas" id="filtros" role="group" aria-label="Filtrar por tema">
+        <button class="filtro" type="button" data-tema="" aria-pressed="true">Todos</button>
       </div>
+
+      <h2 class="blog-tema-titulo" id="blog-tema-titulo" hidden></h2>
 
       <div class="grade grade--3" id="lista-artigos" aria-busy="true" aria-live="polite">
         <div class="esqueleto esqueleto--cartao"></div>
@@ -103,10 +112,10 @@
       <h2>Reconheceu algo nestes textos?</h2>
       <p class="texto-apoio" style="margin:0 auto 2rem;">
         Ler sobre um assunto ajuda a nomear o que se sente — mas não substitui uma avaliação.
-        Se algo aqui fez sentido para você, vale conversar.
+        Para casos individuais, procure a UBS, o CAPS ou um profissional de confiança.
       </p>
-      <a class="botao botao--claro" href="/#agendar">
-        Agendar uma avaliação
+      <a class="botao botao--claro" href="/mentoria">
+        Mentoria, consultoria e formação
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -129,7 +138,7 @@
         <p>
           Dr. Antônio Felipe — Médico — CRM-BA 41322<br>
           Especialista em Medicina de Família e Comunidade — RQE 26638<br>
-          Atua no Pronto Atendimento Psiquiátrico e na Atenção Primária à Saúde<br>
+          Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)<br>
           Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho<br>
           NÃO ESPECIALISTA
         </p>
@@ -138,24 +147,22 @@
         <h3>Navegação</h3>
         <ul>
           <li><a href="/#sobre">Sobre</a></li>
-          <li><a href="/#atendimento">Atendimento</a></li>
-          <li><a href="/#como-funciona">Como funciona</a></li>
           <li><a href="/blog">Artigos</a></li>
           <li><a href="/linkedin">Para profissionais e empresas</a></li>
           <li><a href="/youtube">Canal no YouTube</a></li>
           <li><a href="/instagram">Do Instagram ao Portal</a></li>
           <li data-linkedin-perfil-item><a data-linkedin-perfil="opcional" href="https://www.linkedin.com/in/doutor-ant%C3%B4nio-felipe-70990b438" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="/#perguntas">Dúvidas</a></li>
           <li><a href="/mentoria">Mentoria e Consultoria</a></li>
         </ul>
       </div>
       <div>
         <h3>Contato</h3>
         <ul>
-          <li><a href="/#agendar">Agendar consulta</a></li>
+          <li><a href="/mentoria">Mentoria, consultoria e formação</a></li>
           <li><a href="mailto:doutor.antoniofelipe.saudemental@gmail.com">doutor.antoniofelipe.saudemental@gmail.com</a></li>
           <li><a href="https://instagram.com/doutor.antoniofelipe.smental" target="_blank" rel="noopener">@doutor.antoniofelipe.smental</a></li>
           <li><a href="/privacidade">Privacidade</a></li>
+          <li><a href="/termos">Termos de uso</a></li>
         </ul>
       </div>
       <div>
@@ -175,7 +182,7 @@
     </div>
 
     <div class="aviso-legal" id="nota-ia">
-      Conteúdo produzido com apoio de ferramentas de inteligência artificial, com revisão e responsabilidade médica final do Dr. Antônio Felipe (Resolução CFM 2.454/2026).
+      Conteúdo educativo produzido com apoio de inteligência artificial, com checagem automatizada e aprovado para publicação pelo Dr. Antônio Felipe, responsável pelo conteúdo (Resolução CFM 2.454/2026).
     </div>
 
     <div class="rodape__base">

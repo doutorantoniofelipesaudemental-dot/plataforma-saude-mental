@@ -53,3 +53,23 @@
 - **Fato (28/10, merge-seguro do #187 reprovou no e2e):** 5 falhas com `ERR_CONNECTION_REFUSED` e `ECONNRESET` na porta 3000. O servidor de teste caiu no meio da execução. Com `reuseExistingServer: true`, o Playwright reaproveitava um servidor de outra execução, que morreu quando interrompi o portão do worktree de lições. Verificado depois: porta 3000 livre, sem trava, sem navegador de teste órfão (os `chrome.exe` restantes são do usuário e do MCP, não foram tocados).
 - **Regra:** ao interromper ou terminar um portão, encerrar o servidor de teste e os navegadores do Playwright órfãos e liberar a trava. Quem faz: `scripts/lib/encerrarTesteOrfao.js` (só o que é do projeto; navegador só se o pai já morreu), chamado no início e na saída de `portao.js`. Teste em `tests/unit/encerrar-teste-orfao.test.js`.
 - **Regra:** `playwright.config.js` com `reuseExistingServer: false`. Porta ocupada vira erro claro, não reaproveitamento silencioso.
+
+## 28/10/2026 — alteração direta em arquivo rastreado (fila-manual)
+- **Fato:** 30 textos rastreados de `relatorios/linkedin/fila-manual/` foram editados direto na pasta principal, em vez de worktree + PR. A edição também trocou espaços antes de vírgula e ponto em 2 linhas do corpo, além do rótulo e das referências autorizados. Essas 2 linhas foram revertidas ao HEAD.
+- **Prova:** `git diff --ignore-cr-at-eol` com classificação por linha: 30 rótulos "Pontos práticos", 16 referências, 0 outras linhas. Backup antes da reversão: `.tmp/backup-fila-manual-20261028-antes-reverter/`.
+- **Causa do CRLF:** os 43 textos estão com CRLF no disco e LF no Git. Os 12 não tocados nesta sessão têm última gravação em 16/10 e 17/10. Nenhuma tarefa agendada reescreve esses arquivos; os únicos gravadores são `gerarConteudo.js --aplicar` e `aplicarCredito.js --aplicar`, ambos manuais.
+- **Regra:** arquivo rastreado só em worktree + PR, mesmo para correção pequena. Na pasta principal só arquivos de estado ignorados.
+- **Solução:** tratar a pasta como estado (ignorada), em PR próprio, com backup e conferência de hash no merge (ver CLAUDE.md e DECIDIDO.md).
+## Portão que cai no carregamento sem relatório (30/10/2026, ordem do Dr. Antônio)
+- **Fato:** a primeira tentativa de publicar `docs/decidido-screencast-20261030` saiu com pilha de Node ("at Module.load", "Node.js v26.8.1") e sem mensagem; a segunda passou sem mudança de código. Nenhum relatório `portao-*.md` foi gerado para a tentativa que caiu (os de 23:16 a 23:31 são todos aprovados).
+- **Causa do sintoma sem mensagem:** `publicarBranch.js` mostrava só as 6 últimas linhas da saída do portão. Num crash de Node, essas linhas são só pilha e "Node.js vX"; a linha `Error: ...` fica acima e se perdia. O erro virava "portão reprovado", sem diagnóstico.
+- **Correção:** `resumirFalhaSemRelatorio` (scripts/publicarBranch.js) extrai a mensagem da saída completa; a saída completa vai para `relatorios/logs/portao-falha-*.log`; o motivo passa a ser "portão terminou com erro antes do relatório: <mensagem>". Testes em tests/unit/publicar-branch.test.js.
+- **Causa da queda em si:** não reproduzida. Descartados: módulo ausente nos scripts do portão (todos existem e carregam, e `node --check` passa em scripts/); `sharp` ausente no worktree (existe); dependências em junção (o portão só usa `npm ci` quando falta node_modules); lock (`scripts/trava-portao.js` usa `.tmp/portao.lock` na pasta principal e o portão usa `drsaudemental-portao.lock` na pasta temporária; as duas travas são aninhadas e não se atropelam). Suspeitos, sem prova: arquivo de `scripts/` escrito por outro git no mesmo worktree no momento da carga (mesma assinatura de `SyntaxError: Unexpected token '<<'` em `C:\DRS-sync`, log `publicar-sync.log`), e `node_modules` existente mas incompleto (`prepararDependencias` só checa se a pasta existe).
+- **Regra:** antes de dar uma falha de portão como "reprovado", ler a mensagem de erro da saída completa; crash sem relatório não é reprovação de conteúdo e não é repetido sozinho.
+- **Pendente:** decidir se crash sem relatório deve repetir uma vez automaticamente (não foi feito).
+
+
+## 03/11/2026 — Confirmar regras de plataforma na documentação oficial atual
+- Uma regra de plataforma ("projeto não verificado só envia privado") foi usada como premissa, em código e em documentos, sem conferir a documentação oficial atual. Foi desmentida pelo comunicado do Google de 02/11 (informado pelo Dr.).
+- **Regra:** antes de basear decisão, freio ou código numa regra de plataforma, conferir a documentação oficial atual e registrar a fonte com a data. Se a fonte for um comunicado, guardar a cópia.
+- Teste de comportamento real (ex.: mudar a privacidade de um vídeo de demonstração) vale mais do que a documentação antiga.

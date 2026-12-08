@@ -8,6 +8,8 @@ import {
   CheckCircle2, AtSign, Wind, Moon, Users, RefreshCw,
 } from 'lucide-react';
 import CartaoArtigoAnimado from './CartaoArtigoAnimado';
+import SpotifyLink from './SpotifyLink';
+import OndeMeAcompanhar from './OndeMeAcompanhar';
 
 // Conteudo real da secao "Sobre" de public/index.html (site anterior) —
 // nao existe apresentacao institucional separada nos arquivos do usuario;
@@ -127,7 +129,7 @@ export default function LandingContent() {
         className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-6 pb-16 pt-20 sm:px-8"
       >
         <motion.p variants={item} className="text-sm font-medium text-verde">
-          Consultas online e presenciais
+          Mentoria, consultoria e formação em saúde mental
         </motion.p>
 
         <motion.h1
@@ -209,6 +211,8 @@ export default function LandingContent() {
               <AtSign className="h-3.5 w-3.5" aria-hidden="true" />
               @doutor.antoniofelipe.smental
             </a>
+
+            <SpotifyLink className="mt-3 px-4 text-xs font-semibold text-verde-escuro underline" />
           </motion.div>
 
           <motion.blockquote
@@ -328,21 +332,22 @@ export default function LandingContent() {
       >
         <div className="mx-auto flex w-full max-w-4xl flex-col items-start gap-4 px-6 py-16 sm:px-8">
           <h2 className="font-serif text-2xl font-bold text-white">
-            Pronto para agendar sua consulta?
+            Quer levar saúde mental para sua equipe, escola ou instituição?
           </h2>
           <p className="max-w-xl text-slate-300">
-            Atendimento em Atenção Primária, Pronto Atendimento Psiquiátrico e
-            saúde ocupacional — presencial ou telemedicina.
+            Mentoria para profissionais de saúde, consultoria para empresas (NR-1) e formação para escolas, famílias, cuidadores e instituições que acolhem migrantes. Contato somente por e-mail.
           </p>
           <a
-            href={`mailto:${'doutor.antoniofelipe.saudemental@gmail.com'}`}
+            href="/mentoria"
             className="inline-flex items-center gap-2 rounded-xl bg-dourado px-6 py-3.5 text-sm font-semibold text-verde-escuro transition-colors hover:bg-white"
           >
-            Agendar consulta
+            Mentoria, consultoria e formação
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </motion.section>
+
+      <OndeMeAcompanhar />
     </main>
   );
 }

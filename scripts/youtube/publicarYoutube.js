@@ -3,7 +3,7 @@
  * Os vídeos ficam no computador do consultório, por isso o agendador é local (a Vercel não enxerga esses arquivos).
  * Publica só itens "aprovado-checagem" cujo horário chegou, e só se:
  *   - YOUTUBE_PUBLICACAO_ATIVA=true no .env (freio próprio; qualquer outro valor ou ausência = NADA é publicado);
- *   - REDES_PUBLICACAO_ATIVA não está em false (freio geral, checado por backend/lib/youtube.js);
+ *   - REDES_PUBLICACAO_ATIVA=true (freio geral: sem ele, ausente ou diferente de "true" = nada publicado; checado por backend/lib/freioRedes.js e usado na linha 46 deste arquivo);
  *   - o arquivo de vídeo tem o mesmo hash registrado na checagem e a checagem de texto passa de novo agora.
  * Cota: cada upload custa ~1 600 unidades da API (padrão 10 000/dia): no máximo 2 por execução (--max até 4). Cota esgotada = para sem marcar.
  *   node --env-file=.env scripts/youtube/publicarYoutube.js [--simular] [--max=2]
@@ -23,13 +23,18 @@ const TRAVA = require('./travaDuplicidadeYoutube');
 const FILA = path.join(L.REL, 'fila.json'), LOG = path.join(L.REL, 'publicacao-log.md'), PLAYLISTS = path.join(L.REL, 'playlists.json');
 const log = (t) => { fs.mkdirSync(L.REL, { recursive: true }); fs.appendFileSync(LOG, `${fs.existsSync(LOG) ? '' : '# Log de publicação do YouTube\n'}\n- ${new Date().toISOString()} · ${t}\n`, 'utf8'); console.log(t); };
 
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function extras(token, id, item, meta, dir) {
   const notas = [];
   if (item.tipo === 'longo') {
+    // Miniatura: uma repetição após 30 s se der 403 (o YouTube pode ainda estar liberando o canal).
     try {
-      const r = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/png' }, body: fs.readFileSync(path.join(dir, meta.arquivos.capa)) });
-      notas.push(r.ok ? 'miniatura ok' : `miniatura não aplicada (HTTP ${r.status}: ative a verificação do canal / reautorize com o escopo novo)`);
-    } catch (e) { notas.push('miniatura falhou'); }
+      const enviar = () => fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/png' }, body: fs.readFileSync(path.join(dir, meta.arquivos.capa)) });
+      let r = await enviar();
+      if (r.status === 403) { await pausa(30 * 1000); r = await enviar(); }
+      notas.push(r.ok ? 'miniatura ok' : `miniatura não aplicada (HTTP ${r.status} após 2 tentativas: confirme a verificação do canal no YouTube Studio; a miniatura pode ser subida à mão)`);
+    } catch (e) { notas.push('miniatura falhou: ' + e.message.slice(0, 80)); }
   }
   try {
     const mapa = JSON.parse(fs.readFileSync(PLAYLISTS, 'utf8'))[item.playlist];
@@ -38,6 +43,18 @@ async function extras(token, id, item, meta, dir) {
       notas.push(r.ok ? `playlist "${item.playlist}" ok` : `playlist não aplicada (HTTP ${r.status})`);
     } else notas.push(`playlist "${item.playlist}" sem ID (rode criarPlaylists.js ou adicione à mão)`);
   } catch { notas.push('playlist: sem playlists.json'); }
+  if (meta.arquivos && meta.arquivos.legenda) {
+    try {
+      const srt = path.join(dir, meta.arquivos.legenda);
+      // Legenda só depois do processamento concluído; uma repetição após 30 s se der HTTP 400.
+      const pronto = await yt.aguardarProcessamento({ videoId: id, token });
+      if (pronto !== 'pronto') throw new Error('o YouTube não terminou de processar o vídeo em 10 min (legenda não enviada; suba à mão)');
+      let status;
+      try { status = await yt.enviarLegenda({ videoId: id, arquivo: srt, token }); }
+      catch (e) { if (!/HTTP 400/.test(e.message)) throw e; await pausa(30 * 1000); status = await yt.enviarLegenda({ videoId: id, arquivo: srt, token }); }
+      notas.push(`legenda enviada (HTTP ${status})`);
+    } catch (e) { notas.push('legenda falhou: ' + e.message.slice(0, 120)); }
+  }
   return notas;
 }
 
@@ -51,7 +68,7 @@ async function extras(token, id, item, meta, dir) {
   const aArg = (process.argv.find((a) => a.startsWith('--agora=')) || '').split('=')[1]; // só para simular (testes)
   const agora = aArg ? new Date(aArg).getTime() : Date.now();
   const devidos = fila.itens.filter((i) => i.status === 'aprovado-checagem' && (idArg ? i.id === idArg : new Date(i.slot).getTime() <= agora)).sort((a, b) => new Date(a.slot) - new Date(b.slot)).slice(0, max);
-  if (!devidos.length) return log('nada devido agora.');
+  if (!devidos.length) { log('nada devido agora.'); await mongoose.disconnect(); return; }
   const token = simular ? null : await yt.obterAccessToken();
   const registrados = mongoose.connection.db.collection(TRAVA.COLECAO);
   for (const it of devidos) {
@@ -67,13 +84,14 @@ async function extras(token, id, item, meta, dir) {
       bloqueios.push(...L.checarTexto(meta), ...yt.validarMetadados({ titulo: meta.titulo, descricao: meta.descricao, tags: meta.tags }));
       if (bloqueios.length) { it.status = 'bloqueado'; it.motivo = bloqueios.join(' | '); log(`BLOQUEADO ${it.id}: ${it.motivo}`); continue; }
       if (simular) { log(`SIMULAÇÃO: publicaria ${it.id} (${it.tipo}) agendado para ${it.slot}`); continue; }
-      const r = await yt.enviarVideo({ arquivo: arq, titulo: meta.titulo, descricao: meta.descricao, tags: meta.tags, privacidade: 'public', short: it.tipo === 'short' });
+      // Itens com publicarEm (ordem 15/11/2026): enviados privados com publishAt. Os demais seguem como antes (público).
+      const r = await yt.enviarVideo({ arquivo: arq, titulo: meta.titulo, descricao: meta.descricao, tags: meta.tags, privacidade: 'public', publicarEm: meta.publicarEm || null, short: it.tipo === 'short' });
       // registra no banco ANTES de qualquer outra coisa: se falhar, o vídeo já está no ar e o lote para aqui
       try { await TRAVA.registrar(registrados, { id: it.id, youtubeId: r.id, publicadoEm: new Date().toISOString() }); }
       catch (e) { log(`ATENÇÃO: ${it.id} foi enviado (${r.id}) mas NÃO registrado no banco: ${e.message.slice(0, 80)}. Parado.`); break; }
       const notas = await extras(token, r.id, it, meta, dir);
       Object.assign(it, { status: 'publicado', youtubeId: r.id, publicadoEm: new Date().toISOString(), privacidadeAplicada: r.privacidade });
-      log(`PUBLICADO ${it.id} → ${r.link} · privacidade aplicada: ${r.privacidade} · ${notas.join('; ')}${r.privacidade !== 'public' ? ' · ATENÇÃO: projeto do Google Cloud não verificado deixa o vídeo privado (ver PASSO-A-PASSO)' : ''}`);
+      log(`PUBLICADO ${it.id} → ${r.link} · privacidade aplicada: ${r.privacidade} · ${notas.join('; ')}${r.privacidade !== yt.privacidadeEsperada({ privacidade: 'public', publicarEm: meta.publicarEm || null }) ? ' · ATENÇÃO: privacidade aplicada diferente da esperada (conferir no YouTube Studio)' : ''}`);
     } catch (e) {
       const cota = /quota/i.test(e.message);
       log(`${cota ? 'COTA DA API ESGOTADA' : 'ERRO'} em ${it.id}: ${e.message.slice(0, 200)}`);

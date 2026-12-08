@@ -52,10 +52,14 @@ async function consultaPmids(pmids) {
     const lote = pmids.slice(i, i + 100);
     try {
       const r = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${lote.join(',')}&retmode=json`, { signal: AbortSignal.timeout(30000) });
+      if (!r.ok) { for (const id of lote) res[id] = { estado: 'nao-verificado', motivo: `HTTP ${r.status}` }; continue; }
       const j = await r.json();
+      // Resposta sem "result" (limite de taxa, erro da API) NÃO prova que o PMID não existe: fica "não verificado".
+      if (!j || !j.result) { for (const id of lote) res[id] = { estado: 'nao-verificado', motivo: 'resposta sem result' }; continue; }
       for (const id of lote) {
-        const x = j.result && j.result[id];
-        if (!x || x.error) res[id] = { estado: 'inexistente' };
+        const x = j.result[id];
+        if (!x) res[id] = { estado: 'nao-verificado', motivo: 'ausente na resposta' };
+        else if (x.error) res[id] = { estado: 'inexistente' };
         else res[id] = (x.pubtype || []).some((t) => /retracted publication/i.test(t)) ? { estado: 'retratado', titulo: String(x.title || '').slice(0, 120) } : { estado: 'ok' };
       }
     } catch (e) { for (const id of lote) res[id] = { estado: 'nao-verificado', motivo: e.message.slice(0, 40) }; }
@@ -72,7 +76,8 @@ async function varrer(textos, { usarCache = true } = {}) {
   }
   const cache = usarCache ? lerCache() : {};
   const agora = Date.now();
-  const pendentes = [...uso.keys()].filter((k) => !(cache[k] && agora - cache[k].em < VALIDADE_MS && cache[k].estado !== 'nao-verificado'));
+  // Só 'ok' e 'retratado' ficam em cache; 'inexistente' e 'nao-verificado' são consultados de novo (evita travar um erro antigo por 7 dias).
+  const pendentes = [...uso.keys()].filter((k) => !(cache[k] && agora - cache[k].em < VALIDADE_MS && (cache[k].estado === 'ok' || cache[k].estado === 'retratado')));
   const dois = pendentes.filter((k) => k.startsWith('doi:'));
   let i = 0;
   await Promise.all(Array.from({ length: 6 }, async () => { while (i < dois.length) { const k = dois[i++]; cache[k] = { ...(await consultaDoi(k.slice(4))), em: Date.now() }; } }));

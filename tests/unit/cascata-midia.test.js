@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { garantirConformidade, faltasConformidade, AVISO_CFM, IDENTIFICACAO, LINHA_CVV } = require('../../backend/lib/conformidadeCfm');
+const { garantirConformidade, faltasConformidade, AVISO_CFM, AVISO_IA_UNICO, IDENTIFICACAO, LINHA_CVV } = require('../../backend/lib/conformidadeCfm');
 const { calcularMatriz, marcarExecutado, IDS } = require('../../backend/lib/matrizMidia');
 const { listarTrilhas, escolherTrilha } = require('../../backend/lib/trilhas');
 const tts = require('../../backend/lib/tts');
@@ -15,7 +15,7 @@ test('conformidade: acrescenta CVV (tema sensível), identificação e aviso CFM
   const legenda = 'Gancho.\n\nParágrafo do artigo.\n\n#saudemental #burnout #aps';
   const final = garantirConformidade(legenda, { sensivel: true });
   const blocos = final.split('\n\n');
-  assert.deepEqual(blocos.slice(2, 5), [LINHA_CVV, IDENTIFICACAO, AVISO_CFM]);
+  assert.deepEqual(blocos.slice(2, 5), [LINHA_CVV, IDENTIFICACAO, AVISO_IA_UNICO]);
   assert.match(blocos.at(-1), /^#saudemental/);
   assert.equal(garantirConformidade(final, { sensivel: true }), final, 'idempotente');
   assert.deepEqual(faltasConformidade(final, { sensivel: true }), []);
@@ -36,7 +36,7 @@ test('LinkedIn: post do bot sai com identificação, aviso CFM e CVV em tema sen
   const { montarTextoLinkedin } = require('../../scripts/bot-publicar');
   const texto = montarTextoLinkedin('Post corporativo.\n\nLeia o artigo completo no site.', { titulo: 'Burnout em médicos', categoria: 'Burnout', conteudo: '' });
   assert.deepEqual(faltasConformidade(texto, { sensivel: true }), []);
-  assert.match(texto, /Dr\. Antônio Felipe · Médico · CRM-BA 41322/);
+  assert.match(texto, /Dr\. Antônio Felipe — Médico — CRM-BA 41322/); // bloco de 5 linhas (ordem de 08/11)
 });
 
 test('matriz: pacote novo tem os seis formatos pendentes', () => {
