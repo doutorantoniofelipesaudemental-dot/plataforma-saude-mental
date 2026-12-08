@@ -10,7 +10,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const mongoose = require('mongoose');
+const { connect, mongoose } = require('../lib/db');
 const Artigo = require('../models/Artigo');
 
 const RAIZ = path.resolve(__dirname, '../..');
@@ -29,8 +29,8 @@ function aplicarNoTexto(texto, s) {
 }
 
 (async () => {
-  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI ausente (defina no .env local; o script não lê o .env)');
-  await mongoose.connect(process.env.MONGODB_URI);
+  // Mesma conexão do backend (lib/db.js): dbName = MONGODB_DB || 'drsaudemental'. Sem isso a URI sem nome cai no banco 'test'.
+  await connect();
   const doc = await Artigo.findOne({ slug: SLUG });
   if (!doc) {
     // Diagnóstico sem segredos: nome do banco e slugs parecidos (a URI não é impressa).
