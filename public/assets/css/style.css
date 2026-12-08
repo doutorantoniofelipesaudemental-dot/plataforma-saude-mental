@@ -1247,3 +1247,10 @@ h1, h2, h3 { color: var(--v2-marinho); }
 /* botão principal da home: primeiro botão do bloco de ações, preenchido em dourado (texto marinho) */
 .acoes > a.botao:first-child:not(.botao--vazado) { background: var(--v2-dourado); color: var(--v2-marinho); border-color: transparent; }
 .acoes > a.botao:first-child:not(.botao--vazado):hover { background: var(--v2-dourado-claro); color: var(--v2-marinho-profundo); }
+
+/* Eixos (07/12): "Comece por aqui" em cards com capa do artigo */
+.cards-eixo { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.cards-eixo a { display: flex; flex-direction: column; height: 100%; color: #17324a; text-decoration: none; background: #fff; border: 1px solid #d5dee8; border-radius: 12px; overflow: hidden; }
+.cards-eixo a:hover { border-color: #8a6a2e; }
+.cards-eixo img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: #e3e9f0; }
+.cards-eixo span { display: block; padding: .75rem .9rem 1rem; font-family: var(--fonte-titulo); font-size: 1.02rem; line-height: 1.35; font-weight: 600; }
