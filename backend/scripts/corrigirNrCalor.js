@@ -3,6 +3,7 @@
  * Regra: calor a céu aberto = NR-9 (Anexo III) + NR-1. NR-15 Anexo 3 (item 1.1.1) não se aplica a fonte natural de calor.
  * Plano e fontes: scripts/correcoes/nr-calor-20261125.json.
  *   node --env-file-if-exists=.env backend/scripts/corrigirNrCalor.js            dry-run (mostra o antes e o depois, não grava)
+ *   (acrescente --slug=OUTRO-SLUG para apontar outro artigo; o padrão é o do Calor extremo)
  *   node --env-file-if-exists=.env backend/scripts/corrigirNrCalor.js --aplicar  grava (backup do artigo antes em backups/nr-calor-AAAAMMDD-HHMM/)
  * Só troca trechos EXATOS listados no plano; se algum trecho não for encontrado, nada é gravado.
  * A narração (hash) muda: o artigo fica com a narração pendente até nova geração. O áudio antigo NÃO é apagado.
@@ -13,7 +14,7 @@ const mongoose = require('mongoose');
 const Artigo = require('../models/Artigo');
 
 const RAIZ = path.resolve(__dirname, '../..');
-const SLUG = 'calor-extremo-trabalho-saude-mental';
+const SLUG = process.argv.find((a) => a.startsWith('--slug='))?.slice('--slug='.length) || 'calor-extremo-trabalho-saude-mental';
 const aplicar = process.argv.includes('--aplicar');
 
 const SUBSTITUICOES = [
@@ -31,7 +32,13 @@ function aplicarNoTexto(texto, s) {
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI ausente (defina no .env local; o script não lê o .env)');
   await mongoose.connect(process.env.MONGODB_URI);
   const doc = await Artigo.findOne({ slug: SLUG });
-  if (!doc) throw new Error(`artigo ${SLUG} não encontrado`);
+  if (!doc) {
+    // Diagnóstico sem segredos: nome do banco e slugs parecidos (a URI não é impressa).
+    const parecidos = await Artigo.find({ slug: /calor/i }, { slug: 1, _id: 0 }).lean();
+    console.log(`banco conectado: ${mongoose.connection.name}`);
+    console.log(`slugs com "calor" neste banco: ${parecidos.map((d) => d.slug).join(', ') || 'nenhum'}`);
+    throw new Error(`artigo ${SLUG} não encontrado`);
+  }
 
   const atual = { resumo: doc.resumo || '', conteudo: doc.conteudo || '' };
   const novo = { ...atual };
