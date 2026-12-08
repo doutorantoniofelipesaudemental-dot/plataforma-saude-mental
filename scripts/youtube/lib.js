@@ -24,7 +24,7 @@ const PY = path.join(RAIZ, 'reels_automation/.venv/Scripts/python.exe');
 const MIDIA = path.join(RAIZ, 'carrosseis-instagram', 'youtube'); // fora do Git
 const NARR = path.join(RAIZ, 'narracoes-geradas');
 const REL = path.join(RAIZ, 'relatorios', 'youtube');
-const AVISO_IA = 'Conteúdo produzido com apoio de ferramentas de inteligência artificial, com revisão e responsabilidade médica final do Dr. Antônio Felipe (Resolução CFM 2.454/2026).';
+const AVISO_IA = 'Conteúdo educativo produzido com apoio de inteligência artificial, com checagem automatizada e aprovado para publicação pelo Dr. Antônio Felipe, responsável pelo conteúdo (Resolução CFM 2.454/2026).';
 const AVISO_PROTOCOLOS = 'Conteúdo educativo, não substitui consulta. Orientação geral: respeitam-se sempre os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais.';
 const CRISE = 'Em crise: CVV 188 · SAMU 192';
 const EXCECAO_PSIQUIATRA = ['quando-encaminhar-aps', 'quando-procurar-psiquiatra-psicologo'];
@@ -133,6 +133,9 @@ function referencias(html) {
     const link = (x[1].match(/href=["']([^"']+)["']/) || [])[1] || '';
     const txt = semTags(x[1]).replace(/\s+(doi:|www\.|planalto\.gov\.br|bvsms)\S*$/i, '');
     if (txt.length > 230) return link ? `${txt.slice(0, 230).replace(/[\s,;(]+\S*$/, '')}… ${link}` : `${txt.slice(0, 230).replace(/[\s,;(]+\S*$/, '')}…`;
+    // DOI em texto puro (ordem 21/11/2026): link doi.org fica fora da descrição (só domínio oficial).
+    const doi = link.match(/^https?:\/\/doi\.org\/(\S+)$/i);
+    if (doi) return `${txt} DOI ${doi[1]}`;
     return link ? `${txt} ${link}` : txt;
   });
 }

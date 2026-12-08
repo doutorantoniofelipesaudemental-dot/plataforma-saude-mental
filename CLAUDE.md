@@ -1,4 +1,6 @@
-﻿# SYSTEM DIRECTIVE: TOKEN & CONTEXT HYPER-OPTIMIZATION
+﻿**Referência obrigatória: docs/GUIA-MESTRE-DRSM.md**
+
+# SYSTEM DIRECTIVE: TOKEN & CONTEXT HYPER-OPTIMIZATION
 
 Você está operando sob regras estritas de economia de contexto e prevenção de limite de cota.
 1. LEAN & DIRECT RESPONSES: Seja extremamente conciso. Elimine explicações teóricas e saudações. Forneça apenas o código necessário ou diffs diretos.
@@ -18,14 +20,16 @@ Sua missão é gerar código, artigos, interfaces, carrosséis e scripts de míd
 #### A. IDENTIFICAÇÃO NO PORTAL E BLOG (PADRÃO COMPLETO 5 LINHAS — ASSINATURA PADRÃO, VALE PARA TODO O SITE, SEM EXCEÇÃO; DECISÃO DE 15/10/2026)
 Dr. Antônio Felipe — Médico — CRM-BA 41322
 Especialista em Medicina de Família e Comunidade — RQE 26638
-Atua no Pronto Atendimento Psiquiátrico e na Atenção Primária à Saúde
+Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)
 Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho
 NÃO ESPECIALISTA
 
-#### B. IDENTIFICAÇÃO NO INSTAGRAM E MÍDIAS SOCIAIS (PADRÃO SINTÉTICO 3 LINHAS)
-Dr. Antônio Felipe · Médico · CRM-BA 41322
-Especialista em Medicina de Família e Comunidade · RQE 26638
-Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)
+#### B. IDENTIFICAÇÃO NO INSTAGRAM E MÍDIAS SOCIAIS (IDENTIFICAÇÃO DE 5 LINHAS — ORDEM DE 08/11/2026; o padrão sintético de 3 linhas foi substituída pela ordem de 08/11/2026)
+Dr. Antônio Felipe — Médico — CRM-BA 41322
+Especialista em Medicina de Família e Comunidade — RQE 26638
+Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)
+Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho
+NÃO ESPECIALISTA
 
 #### C. REGRAS ESTRITAS DE CONTEÚDO E AUTOMAÇÃO
 - VETO ABSOLUTO: É estritamente PROIBIDO apresentar o Dr. Antônio Felipe como "psiquiatra" ou "especialista em psiquiatria/saúde mental".
@@ -46,12 +50,12 @@ Skills de apoio (Design DNA, Genjutsu, GSAP, Motion Design, Three.js) são refer
 
 #### B. CONTATO E CONVERSÃO (SEM MENSAGERIA DE TERCEIROS)
 - PROIBIDO incluir botões, formulários, rótulos ou links de mensageria de terceiros (tipo wa.me) no portal, na /links ou nas páginas estáticas (manter apenas o rótulo "Telefone"). Única ocorrência permitida: a string técnica de robôs em `backend/lib/robos.js`.
-- Agendamento de consulta SOMENTE por e-mail do consultório: `mailto:doutor.antoniofelipe.saudemental@gmail.com?subject=Agendamento%20de%20consulta`.
+- **Ordem de 08/11/2026:** o Dr. Antônio NÃO faz consulta particular. Nenhum canal (portal, /links, redes, LinkedIn, YouTube, robôs, skills) oferece consulta, agendamento ou atendimento individual. Contato institucional (mentoria, consultoria e formação) só por e-mail: `mailto:doutor.antoniofelipe.saudemental@gmail.com?subject=Contato%20mentoria%20e%20consultoria`. A checagem CFM reprova oferta de consulta (`backend/lib/checagensAprovacao.js`, `OFERTA_CONSULTA`).
 - Instagram: SOMENTE o perfil oficial https://instagram.com/doutor.antoniofelipe.smental.
 
 #### C. DOMÍNIO E MAPEAMENTO DA /links
 - Domínio principal ÚNICO (decisão 15/10/2026): https://www.drantoniofelipemedico.com.br (canonical, og:url, sitemap, robots e links internos). O apex drantoniofelipemedico.com.br faz 308 para o www (configuração da Vercel) e drsaudemental.vercel.app redireciona 301 para o www (exceto /api/, usado por crons e scripts). /links: https://www.drantoniofelipemedico.com.br/links (HTTP 200). Publicada pelo projeto Vercel `drsaudemental` (`public/links.html` + rota em `vercel.json`). O `app/links/page.js` do app Next não tem deploy próprio.
-- Botões: 1) Agendamento de Consulta Médica -> mailto; 2) Mentoria e Consultoria em Saúde Mental -> `/mentoria` (alterado em 15/10/2026; antes `/#servicos`); 3) Portal de Saúde Mental & Narrações em Áudio -> `/`; 4) Instagram & Conteúdos Educativos -> perfil oficial. Acrescentados em 17/10/2026: 5) Para profissionais de saúde e empresas -> `/linkedin` (landing para o público do LinkedIn: `public/linkedin.html`); 6) LinkedIn · Perfil do Dr. Antônio Felipe -> variável única `LINKEDIN_PERFIL_URL` (`config/marca.json`; trocar o link = alterar a variável, `npm run marca:aplicar` e deploy). Enquanto o endereço tiver "undefined", o link do perfil só aparece na landing e na /links.
+- Botões (ordem de 08/11/2026: o botão de agendamento foi removido): 1) Contato: mentoria, consultoria e formação -> mailto; 2) Mentoria e Consultoria em Saúde Mental -> `/mentoria` (alterado em 15/10/2026; antes `/#servicos`); 3) Portal de Saúde Mental & Narrações em Áudio -> `/`; 4) Instagram & Conteúdos Educativos -> perfil oficial. Acrescentados em 17/10/2026: 5) Para profissionais de saúde e empresas -> `/linkedin` (landing para o público do LinkedIn: `public/linkedin.html`); 6) LinkedIn · Perfil do Dr. Antônio Felipe -> variável única `LINKEDIN_PERFIL_URL` (`config/marca.json`; trocar o link = alterar a variável, `npm run marca:aplicar` e deploy). Enquanto o endereço tiver "undefined", o link do perfil só aparece na landing e na /links.
 
 #### D. GRAFIA E PRESERVAÇÃO (REGRA DEFINITIVA)
 - **Exceção permanente (15/10/2026):** "Antonio Felipe Garabito Jr." (dedicatória ao filho, em `public/index.html`) — nome de outra pessoa, grafia preservada SEM acento. Nunca corrigir; a auditoria e os testes não o acusam.
@@ -67,8 +71,9 @@ Skills de apoio (Design DNA, Genjutsu, GSAP, Motion Design, Three.js) são refer
 #### F. CARROSSÉIS, PACOTE MULTIMÍDIA (G) E TRIPLA CHECAGEM PRÉ-PUBLICAÇÃO (H) — REGRAS DURAS
 - Texto integral dos procedimentos (formatos, medidas, Edge-TTS, FFmpeg, `_checagem-tripla.js`, gatilho de publicação): **[docs/procedimentos-midia-design.md](docs/procedimentos-midia-design.md)** — vale como parte deste arquivo.
 - Carrossel 4:5 (1080x1350), Reels/Stories 9:16 (1080x1920), 30 fps, trilha a -22 dB; máx. 25 palavras de arte por quadro (exceto assinatura e avisos); pastas em `carrosseis-instagram/<nome-do-post>/` (fora do Git).
-- Toda legenda/roteiro: "Dr. Antônio Felipe" com acento, bloco de 3 linhas, aviso de IA (Res. CFM 2.454/2026), orientação geral/protocolos locais e "Em crise: CVV 188 · SAMU 192"; validados por `checarEticaCfm` (contexto `social`).
-- Voz/áudio: SOMENTE Edge-TTS `pt-BR-AntonioNeural` (custo zero; módulo Python do `reels_automation/.venv`). Proibido Azure Speech, ElevenLabs, Higgsfield ou voz paga/clonada sem aval explícito.
+- Toda legenda/roteiro: "Dr. Antônio Felipe" com acento, identificação de 5 linhas (`IDENTIFICACAO_COMPLETA`, `backend/lib/conformidadeCfm.js`; ordem de 08/11/2026), aviso de IA (Res. CFM 2.454/2026), orientação geral/protocolos locais e "Em crise: CVV 188 · SAMU 192"; validados por `checarEticaCfm` (contexto `social`).
+- Voz/áudio: Edge-TTS `pt-BR-AntonioNeural` (custo zero; módulo Python do `reels_automation/.venv`) é o padrão. **Ordem de 08/11/2026:** Kokoro (Apache-2.0, local, sem custo) AUTORIZADO para VÍDEOS NOVOS (piloto de segunda em diante); narrações existentes não mudam. Proibido Azure Speech, ElevenLabs ou voz paga/clonada sem aval explícito. **Higgsfield LIBERADA (decisão do Dr., 24/11/2026):** imagem e vídeo gerados pelo Claude pela conexão Higgsfield; o Claude Code NÃO gera imagem nem vídeo pago. **Crianças podem ser protagonistas conforme o roteiro**, em cenas protegidas (sem violência, crise ou risco; sem close em sofrimento), com roteiro e quadros aprovados pelo Dr. antes da geração.
+- IA externa desativada (ordem de 08/11/2026): Gemini, Groq e OpenAI não são chamados por nenhum script (`backend/lib/llm.js` recusa com mensagem clara). Modelo local (Ollama) segue as regras de baixo risco do item "Uso do Ollama".
 - Antes de declarar pronto: `node carrosseis-instagram/_checagem-tripla.js <nome-do-post>`. Aprovação 50/50 é o gatilho de publicação (Meta Graph/script local) com log; qualquer reprovação, alteração pós-checagem ou credencial inválida bloqueia. Tokens só em variáveis de ambiente/arquivos ignorados.
 
 ## Regras permanentes do Dr. Antônio Felipe
@@ -110,7 +115,7 @@ Skills de apoio (Design DNA, Genjutsu, GSAP, Motion Design, Three.js) são refer
 
 ### Decisões do Dr. Antônio (14/10/2026)
 - **Identificação ÚNICA por página (15/10/2026):** o bloco oficial é SÓ o rodapé do template (5 linhas, com a TCC): `public/artigo.html` no site e `app/RodapeIdentificacao.jsx` no app Next. O corpo dos textos (MongoDB e .mdx) NÃO leva CRM, RQE, "NÃO ESPECIALISTA" nem a linha de pós-graduações, e os geradores de conteúdo novo não os colocam. Na página renderizada, "CRM-BA 41322", "RQE 26638" e "NÃO ESPECIALISTA" aparecem exatamente 1 vez e a TCC no rodapé (conferido por `npm run auditoria` e `tests/unit/identificacao-unica.test.js`). A linha "Responsável técnico" do rodapé traz só o rótulo e o nome (CRM/RQE já estão no bloco).
-- **Assinatura padrão (15/10/2026):** o Dr. Antônio TEM pós-graduação em Terapia Cognitivo-Comportamental. A assinatura de 5 linhas do §1.A ("—", "Atua no Pronto Atendimento Psiquiátrico e na Atenção Primária à Saúde", pós-graduações com a TCC e sem ponto final, "NÃO ESPECIALISTA" logo abaixo da linha das pós-graduações) vale em todo o site, sem exceção. A assinatura curta de 3 linhas das mídias sociais (CRM, RQE, PAP e APS) continua como está, pois não lista pós-graduações. O bloco de identificação NÃO entra na narração nem no hash da narração (`backend/lib/narracao.js`): trocar a assinatura não invalida áudios.
+- **Assinatura padrão (15/10/2026):** o Dr. Antônio TEM pós-graduação em Terapia Cognitivo-Comportamental. A assinatura de 5 linhas do §1.A ("—", "Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)", pós-graduações com a TCC e sem ponto final, "NÃO ESPECIALISTA" logo abaixo da linha das pós-graduações) vale em todo o site, sem exceção. A assinatura curta de 3 linhas das mídias sociais (CRM, RQE, PAP e APS) continua como está, pois não lista pós-graduações (substituída pela ordem de 08/11/2026 (identificação de 5 linhas)). O bloco de identificação NÃO entra na narração nem no hash da narração (`backend/lib/narracao.js`): trocar a assinatura não invalida áudios.
 - **§D (hash de narração) — liberado** para os itens do PROMPT-MESTRE e para correções aprovadas da auditoria. Nesses itens: marcar a narração como `pendente`; ocultar o player do áudio antigo até o novo ser gerado; NÃO apagar o arquivo de áudio antigo e NÃO gerar áudio agora. Para todos os outros textos, o §D continua valendo.
 - **§F ("Antonio" sem acento nas artes) — REVOGADO.** Em toda arte a assinatura é "Antônio", com acento. Se a causa for técnica (fonte sem "ô", gerador que quebra acento), corrigir a causa com fonte de suporte completo ao português. A checagem técnica confere o acento na imagem renderizada; arte com acento quebrado é reprovada e vai para `revisar/`. (Origem do §F: decisão de grafia de marca do commit `2e890da`, 08/10/2026; não há registro de limitação técnica.) ATUALIZAÇÃO de 15/10/2026: a exceção da `/links` e de `assets/marca/` também foi REVOGADA; "Antônio" leva acento em todo lugar, exceto endereços, @, e-mail e nomes técnicos.
 
@@ -150,8 +155,8 @@ Ponytail evita código desnecessário, mas NUNCA justifica pular testes, backup,
 ### Prompt mestre unificado (18/10/2026)
 - Texto integral e tabela de conflitos: **[docs/prompt-mestre-unificado.md](docs/prompt-mestre-unificado.md)** — vale como parte deste arquivo; **em conflito prevalece este `CLAUDE.md`** (assinatura por extenso, regras de segurança e freios) e, entre duas regras, a mais restritiva.
 - Resumo: não-regressão (conteúdo aprovado/publicado/agendado não muda sem ordem; o novo entra como arquivo/módulo novo); fonte única = artigo publicado; 1 artigo → pacote multicanal; públicos separados (pacientes, profissionais, gestores/RH); nada de atendimento em comentários/DM/e-mail; fatos normativos (NR-1, GRO, resoluções) só após checagem na fonte oficial; pesquisa de referência extrai só padrões, sem copiar; relatório final no formato [AUDITORIA DE EXECUÇÃO].
-- Decisões do Dr. Antônio (18/10/2026): assinatura por extenso (TCC) e PAP/APS só na versão de 3 linhas; landings e conteúdo já publicado/agendado só com plano e ordem dele; Newsletter, Podcast, Kit NR-1 e thumbnail com rosto = módulos planejados (PR próprio, sem tocar no existente; rosto só com foto aprovada).
-- **Instagram (18/10/2026, ordem do Dr. Antônio):** imagem única e carrossel pela Meta Graph (freio `REDES_PUBLICACAO_ATIVA` da Vercel). Carrossel LIBERADO em 18/10/2026 16:59 UTC após validação SEM publicar dos 7 próximos posts (`npm run redes:teste-carrossel -- --validar`); antes de cada `media_publish` o publicador reconfere o post e valida os containers (FINISHED), trava contra publicar 2 vezes, adia 1 dia e alerta se algo falhar, e confere pela API (só leitura) o post publicado e grava o ID da Meta. Reels e Stories: NÃO são produzidos por ora (sem fila manual); reavaliar em ~18/11. Conferência diária só de leitura às 09:30 (tarefa `DrSM-Conferencia-Diaria`, relatório em `relatorios/conferencias/`, alerta no topo do `ESTADO-GERAL.md`).
+- Decisões do Dr. Antônio (18/10/2026): assinatura por extenso (TCC) e PAP/APS só na versão de 3 linhas (substituída pela ordem de 08/11/2026 (identificação de 5 linhas)); landings e conteúdo já publicado/agendado só com plano e ordem dele; Newsletter, Podcast, Kit NR-1 e thumbnail com rosto = módulos planejados (PR próprio, sem tocar no existente; rosto só com foto aprovada).
+- **Instagram (18/10/2026, ordem do Dr. Antônio):** imagem única e carrossel pela Meta Graph (freio `REDES_PUBLICACAO_ATIVA` da Vercel). Carrossel LIBERADO em 18/10/2026 16:59 UTC após validação SEM publicar dos 7 próximos posts (`npm run redes:teste-carrossel -- --validar`); antes de cada `media_publish` o publicador reconfere o post e valida os containers (FINISHED), trava contra publicar 2 vezes, adia 1 dia e alerta se algo falhar, e confere pela API (só leitura) o post publicado e grava o ID da Meta. Reels e Stories: padrão novo ordenado em 30/10/2026 (ver `DECIDIDO.md`). A ativação na API continua PROIBIDA até a aprovação das amostras pelo Dr. Antônio (domingo, 01/11); depois, só por PR, com o freio `REDES_PUBLICACAO_ATIVA` respeitado. Substitui o antigo "reavaliar em ~18/11". Conferência diária só de leitura às 09:30 (tarefa `DrSM-Conferencia-Diaria`, relatório em `relatorios/conferencias/`, alerta no topo do `ESTADO-GERAL.md`).
 
 ### Agenda de plantões (19/10/2026)
 - Às QUINTAS e aos DOMINGOS o Dr. Antônio fica indisponível das 17:30 até as 10:30 do dia seguinte. O PC pode estar desligado nesse período.
@@ -165,7 +170,7 @@ Ponytail evita código desnecessário, mas NUNCA justifica pular testes, backup,
 - Clicar em "Enviar" na auditoria do YouTube.
 - Login no LinkedIn quando cair; CAPTCHA e verificação.
 - PC ligado nos horários fora dos plantões (narração 22:00 e YouTube 23:30 nas demais noites, conferências 19:30). Nas quintas e domingos, ver "Agenda de plantões".
-- Ligar `YOUTUBE_PUBLICACAO_ATIVA` somente após aprovação da auditoria.
+- Ligar `YOUTUBE_PUBLICACAO_ATIVA` somente por ordem do Dr. Antônio. A auditoria do YouTube foi encerrada pelo Google em 02/11/2026 (informado em 03/11); a API não força privado por projeto não verificado.
 - Aprovar mudança de sentido clínico, novos módulos (Newsletter, Podcast, Kit NR-1) e uso de foto de rosto.
 - Ativar crédito extra ou recarga, se necessário.
 - Push e abertura de PR quando o classificador bloquear. Nesse caso, o Claude Code deixa o commit local pronto e entrega os comandos com "!" (nunca contorna o bloqueio).
@@ -250,4 +255,37 @@ Nenhum caminho grava "aprovada" fora do comando de aprovação (teste em tests/u
 ## Arquivos rastreados e pasta principal (regra permanente, 27/10/2026, ordem do Dr. Antônio)
 - `LICOES.md`, `CLAUDE.md`, `DECIDIDO.md` e qualquer arquivo rastreado pelo Git NUNCA são editados direto na pasta principal: só em worktree curto, com PR.
 - Na pasta principal só se editam os arquivos de estado ignorados (`ESTADO-GERAL.md`, `PROMPT-ATUAL.md`, `PENDENTES.md`, filas e logs).
+- **Fila manual do LinkedIn (28/10/2026):** `relatorios/linkedin/fila-manual/` é estado fora do Git (ignorada). Protegida pelo backup diário e pelo `merge-seguro`. Textos ficam em CRLF no disco. Ver DECIDIDO.md (28/10/2026).
 - `merge-seguro` para antes de trocar de branch se houver arquivo rastreado alterado na pasta principal ou arquivo não rastreado que o PR também adiciona. Nada é copiado, movido ou apagado automaticamente.
+
+## Assinatura de 5 linhas (02/11/2026, ordem expressa do Dr. Antônio)
+- A 3ª linha da assinatura de 5 linhas é: "Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)". Vale em todo o site e nos rodapés de YouTube, LinkedIn, Instagram e podcast. Testes: `tests/unit/assinatura-cfm.test.js` e `tests/unit/identificacao-unica.test.js` (a frase aparece exatamente uma vez por página de artigo).
+
+## Temas, Blog e Relatos da Prática (ordem de 09/11/2026)
+- **Regra editorial de temas:** "Transtornos Mentais" = conceito, diagnóstico e conduta; os outros 6 temas = psicoeducação e cuidados; "Relatos da Prática" = artigos literários (independente, sem tema). Fonte dos 7 temas: `backend/lib/temas.js` (mesmos nomes e frases de `public/index.html` e `scripts/plano-diretor/pilares.js`). Ponte categoria → tema provisória até a reclassificação (`relatorios/reclassificacao-temas-20261109.md`) ser aplicada pelo Dr. Antônio.
+- **Links cruzados:** artigo de psicoeducação sobre um transtorno aponta para o artigo clínico ("Para saber mais: conceito, diagnóstico e conduta") e vice-versa.
+- **Blog:** filtros = Todos + 7 temas (nome curto visível; nome completo em `title`/`aria-label`) + divisor + "Relatos da Prática" (fora dos temas). URL: `?tema=<slug>` ou `?formato=relatos`. Proibido "consultório" no Blog.
+- **Relatos da Prática:** (a) sem lista de referências na narrativa; (b) nota de ficção obrigatória, texto exato em `backend/lib/relatos.js` (CEM art. 75); (c) informação clínica → caixa "Para entender" com 1 a 3 referências e link ao artigo do tema; (d) suicídio/autolesão conforme OMS 2023, sem método nem local, termina com CVV 188 · SAMU 192; (e) "pessoa com depressão", "pessoas com TEA", "morreu por suicídio" (nunca "cometeu").
+
+## Produção de episódios: skill, Bíblia e equipe (25/11/2026, ordem do Dr.)
+- **Skill obrigatória** para qualquer artigo → vídeo, carrossel ou post: `.claude/skills/artigo-para-video/SKILL.md`. Consultar a **BIBLIA.md** (mesma pasta) em cada etapa: personagens, cenários, câmera, atuação (3 batidas), trilha por emoção/personagem/eixo, infográfico, formatos e modelo de decupagem.
+- **Equipe:** `.claude/agents/00-showrunner.md` a `12-distribuicao.md` (13 agentes). Todo episódio começa pelo **showrunner**, que segue o pipeline até o pedido de cenas. Os agentes antigos (narrador, produtor-youtube, produtor-linkedin, agendador-linkedin, conferente, varredor, auditor) seguem válidos nas suas funções; em conflito, vale a equipe nova.
+- ~~Gerar imagem e vídeo pagos continua fora do Claude Code (teto R$ 0): o pedido de cenas vai ao Claude no chat.~~ **Substituída pela ordem de 27/11/2026 (abaixo).**
+
+## Autorizações de 27/11/2026 (ordem escrita do Dr., 21:45; registrada em PR)
+- **Ordem de trabalho vigente:** `relatorios/PROMPT-MESTRE.md` (substitui os prompts anteriores; o que estiver pendente neles está consolidado nele).
+- **Higgsfield:** o Claude Code gera cenas pagas pelo conector MCP, dentro do teto de **1.000 créditos por semana** (Seção 3 do PROMPT-MESTRE). Antes de cada lote: `estimate_video_cost` e registro em `relatorios/CUSTOS-HIGGSFIELD.md`. Créditos são para a fábrica de ativos (produção audiovisual); **capas não usam crédito**. Renovação do plano Ultra: o Dr. decide em 20/12.
+- **public/ (capas, landing, páginas de eixo):** alteração autorizada **em branch + PR**, com capturas antes/depois, sem mudar URLs nem SEO. Publicação e deploy continuam com o Dr. (merge-seguro).
+- Merge e publicação continuam só do Dr. (`npm run merge-seguro -- N`).
+
+## Exceção do vigia de sessão (28/11/2026, decisão do Dr.)
+- O `scripts/vigia-sessao.ps1` é ISENTO do teto de `claude -p` (3 por dia e 15 por semana, `scripts/consumoClaude.js`).
+- Teto próprio: 16 rodadas por noite (`$teto_noite` no script). Ao atingir, para e registra no log `relatorios/logs/vigia-AAAAMMDD.log`.
+- Continua valendo: parada em 3 falhas seguidas, arquivo `relatorios/VIGIA-PARAR.txt`, modo `auto` (sem `--dangerously-skip-permissions`) e a regra de parada 15 min antes da hora informada.
+- Nenhuma outra chamada automática ganha isenção.
+
+## Pacientes e divulgação (29/11/2026, ordem do Dr.)
+- PROIBIDO usar contatos obtidos no atendimento (PAP, UBS) para divulgação: o consentimento clínico não autoriza marketing, e a LGPD exige finalidade específica (CFM 2.336/2023, CEM, LGPD).
+- O paciente chega ao conteúdo só por vontade própria: Canal público, perfil oficial e Portal.
+- Kits e canal nunca são dirigidos a pacientes; nenhum oferece consulta, agendamento ou urgência artificial.
+- Itens desta regra entram no checklist do revisor-ético.

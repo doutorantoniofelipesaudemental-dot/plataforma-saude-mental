@@ -3,17 +3,50 @@
  * novo de redes (PROMPT-MESTRE 3.3). Determinística (sem LLM): a revisão científica profunda é do texto de origem,
  * já auditado na Parte 2; aqui só se confere que a peça não distorce, não promete e carrega os avisos obrigatórios.
  */
+const { checarArte } = require('./checagemArte');
 const crypto = require('node:crypto');
 const sharp = require('sharp');
 const { checarEticaCfm, checarImagemSemMarcaDagua } = require('../checagensAprovacao');
 const { checarTexto } = require('../auditoriaTexto');
-const { AVISO_CFM } = require('../conformidadeCfm');
+const { temAvisoIA } = require('../conformidadeCfm');
 const { MAX_PALAVRAS_TELA, palavras, ORIENTACAO, LINHA_CREDITO } = require('./conteudo');
 const { ASSINATURA } = require('./arte');
 
 const RE_INGLES = /\b(the|and|with|your|feedback|online|home office|stress|follow|link in bio|swipe)\b/i; // "burnout" é a única exceção aprovada
 const RE_MENSAGERIA = /wa\.me|whatsapp|t\.me\/|telegram/i;
+// Conector que abre fragmento sem antecedente no próprio quadro (ordem de 11/11/2026).
+const RE_CONECTOR_SOLTO = /^(Nesses casos|Nessas situações|Nesse caso|Nessa situação|Isso|Isso significa|Por isso|Assim|Dessa forma|Num |Nesse |Nessa |Esse |Essa |Ele |Ela |Eles |Elas |Também |Então )/i;
+
+/** Regras de texto por quadro (ordem de 11/11/2026): frase cortada, conector solto, parêntese aberto, "Dr." solto, título sem texto. */
+function falhasDeTexto(telas) {
+  const out = [];
+  for (const [i, t] of telas.entries()) {
+    const txt = String(t.texto || '').trim();
+    const tit = String(t.titulo || '').trim();
+    const n = i + 1;
+    if (txt && !/[.!?…"”')]$/.test(txt)) out.push(`quadro ${n}: frase sem pontuação final ("…${txt.slice(-30)}")`);
+    if (RE_CONECTOR_SOLTO.test(txt)) out.push(`quadro ${n}: fragmento iniciado por conector sem antecedente ("${txt.slice(0, 30)}…")`);
+    const abre = (txt.match(/\(/g) || []).length;
+    const fecha = (txt.match(/\)/g) || []).length;
+    if (abre !== fecha) out.push(`quadro ${n}: parêntese aberto ou fechado a mais`);
+    if (/\bDr\.?$/.test(txt) || /\bDr\.?$/.test(tit)) out.push(`quadro ${n}: termina em "Dr." solto`);
+    if (t.tipo !== 'capa' && tit && !txt) out.push(`quadro ${n}: título sem texto`);
+  }
+  return out;
+}
 const RE_PRECO_DEPOIMENTO = /\b(R\$\s?\d|reais|valor da consulta|pre[çc]o|promo[çc][ãa]o|depoimento de paciente|antes e depois)\b/i;
+
+/** Itens de lista da legenda (linhas com • ou -) terminam em ponto; nunca em ";" (ordem 13/11/2026). */
+function falhasDeListaLegenda(legenda) {
+  const out = [];
+  for (const linha of String(legenda).split('\n')) {
+    const t = linha.trim();
+    if (!/^[•-]\s/.test(t)) continue;
+    if (t.endsWith(';')) out.push(`item de lista terminando em ";": "${t.slice(0, 50)}…"`);
+    else if (!t.endsWith('.')) out.push(`item de lista sem ponto final: "${t.slice(0, 50)}…"`);
+  }
+  return out;
+}
 
 async function checarPost({ legenda, telas, imagens, alts, glifosAusentes = [] }) {
   const falhas = [];
@@ -27,9 +60,9 @@ async function checarPost({ legenda, telas, imagens, alts, glifosAusentes = [] }
   }
   if (alts.length !== imagens.length || alts.some((a) => !a || a.length < 20)) f('técnica', 'texto alternativo ausente em alguma imagem');
   if (glifosAusentes.length) f('técnica', `acento/caractere sem glifo na arte: ${glifosAusentes.join(' ')} (arte reprovada)`);
-  // A arte tem de trazer a assinatura de 3 linhas (25/10/2026: o post de 26/10 saiu com 2 e a checagem não viu).
-  if (ASSINATURA.length !== 3) f('técnica', `assinatura da arte com ${ASSINATURA.length} linhas (esperado 3)`);
-  if (alts.some((a) => !String(a).includes(ASSINATURA[2]))) f('técnica', 'texto alternativo sem a 3ª linha da assinatura');
+  // A arte tem de trazer a assinatura de 5 linhas (IDENTIFICACAO_COMPLETA; autorizado em 10/11/2026 para o contexto social).
+  if (ASSINATURA.length !== 5) f('técnica', `assinatura da arte com ${ASSINATURA.length} linhas (esperado 5)`);
+  if (alts.some((a) => !String(a).includes(ASSINATURA[4]))) f('técnica', 'texto alternativo sem a 5ª linha da assinatura');
   for (const [i, t] of telas.entries()) {
     const n = palavras(`${t.titulo || ''} ${t.texto || ''}`).length;
     if (n > MAX_PALAVRAS_TELA) f('técnica', `tela ${i + 1} com ${n} palavras (máx. ${MAX_PALAVRAS_TELA})`);
@@ -40,10 +73,12 @@ async function checarPost({ legenda, telas, imagens, alts, glifosAusentes = [] }
   const primeira = legenda.split('\n')[0];
   if (!primeira || primeira.length > 140) f('técnica', 'primeira linha da legenda sem gancho claro (vazia ou > 140 caracteres)');
   if (!telas[0] || !telas[0].texto) f('técnica', 'primeira tela sem gancho');
+  for (const msg of falhasDeTexto(telas)) f('texto', msg);
+  for (const msg of falhasDeListaLegenda(legenda)) f('texto', msg);
 
   /* ética (Res. CFM 2.336/2023 e 2.454/2026) */
   for (const x of checarEticaCfm(legenda, { contexto: 'social' }).falhas) f('ética', x);
-  if (!legenda.includes(AVISO_CFM)) f('ética', 'sem aviso de IA (Res. CFM 2.454/2026)');
+  if (!temAvisoIA(legenda)) f('ética', 'sem aviso de IA (Res. CFM 2.454/2026)');
   if (!legenda.includes(ORIENTACAO)) f('ética', 'sem aviso de orientação geral/protocolos locais');
   if (!legenda.includes(LINHA_CREDITO)) f('ética', 'sem a linha de crédito "Conteúdo do Portal de Saúde Mental Doutor Antônio Felipe Garabito"');
   if (!telas.length || telas[telas.length - 1].tipo !== 'final') f('técnica', 'último cartão (com o crédito da marca) ausente');
@@ -69,4 +104,10 @@ async function checarPost({ legenda, telas, imagens, alts, glifosAusentes = [] }
   return { ok: !falhas.length, falhas, hashes };
 }
 
-module.exports = { checarPost };
+/** Falhas da checagem AUTOMÁTICA DA ARTE (checagemArte.js) no formato do portão: grupo 'arte'. Sem medidas, nada a reportar. */
+function falhasDeArte(medidas) {
+  if (!Array.isArray(medidas)) return [];
+  return checarArte(medidas).falhas.map((x) => ({ grupo: 'arte', msg: x.msg }));
+}
+
+module.exports = { checarPost, falhasDeArte, falhasDeTexto, falhasDeListaLegenda };

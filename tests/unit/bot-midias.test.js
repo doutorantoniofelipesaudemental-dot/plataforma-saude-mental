@@ -115,7 +115,7 @@ test('cliente de LLM sem nenhuma chave explica o que falta', async () => {
   delete process.env.GROQ_API_KEY;
   delete process.env.OPENAI_API_KEY;
   const { gerarJson } = require('../../backend/lib/llm');
-  await assert.rejects(gerarJson({ sistema: 's', usuario: 'u', schema: {} }), /GEMINI_API_KEY, GROQ_API_KEY e\/ou OPENAI_API_KEY/);
+  await assert.rejects(gerarJson({ sistema: 's', usuario: 'u', schema: {} }), /desativada por ordem de 08\/11\/2026/);
   if (antes.g !== undefined) process.env.GEMINI_API_KEY = antes.g;
   if (antes.q !== undefined) process.env.GROQ_API_KEY = antes.q;
   if (antes.o !== undefined) process.env.OPENAI_API_KEY = antes.o;
@@ -140,8 +140,8 @@ test('abrir e salvar no editor (CRLF, BOM, espaço no fim) não conta como ediç
 
 test('publicador: legenda ganha identificação e aviso CFM antes das hashtags; bloqueia hashtag de marca', () => {
   const { montarLegenda, checarTexto } = require('../../scripts/bot-publicar');
-  const { IDENTIFICACAO_3_LINHAS: IDENTIFICACAO } = require('../../backend/lib/legendaInstagram');
-  const { AVISO_CFM } = require('../../scripts/bot-gemini');
+  const { IDENTIFICACAO_COMPLETA: IDENTIFICACAO } = require('../../backend/lib/identificacaoCfm');
+  const { AVISO_IA_UNICO: AVISO_CFM } = require('../../backend/lib/conformidadeCfm');
   const legenda = montarLegenda('Gancho.\n\nTexto.\n\n🔗 Artigo completo no link da bio\n\nSe precisar de apoio: CVV 188\n\n#saudemental #ansiedade #trabalho');
   assert.ok(legenda.includes(`${IDENTIFICACAO}\n\n${AVISO_CFM}\n\n#saudemental`), 'identificação e aviso logo antes das hashtags');
 

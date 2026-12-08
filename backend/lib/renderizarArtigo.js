@@ -1,9 +1,17 @@
+const { capaPublica } = require('./capaLocal');
+// og:image e JSON-LD exigem URL absoluta (https); a capa local vem como caminho relativo.
+const capaAbsoluta = (a) => {
+  const c = capaPublica(a);
+  return c && c.startsWith('/') ? BASE_URL + c : c;
+};
 const fs = require('fs');
 const { AVISO_PROTOCOLOS, precisaAviso } = require('./avisoProtocolos');
 const { CAIXA_VIOLENCIA_TITULO, CAIXA_VIOLENCIA_ITENS, precisaCaixaViolencia } = require('./caixaViolencia');
 const path = require('path');
+const { textoRevisaoPublica } = require('./revisaoMedica');
 const { escapeHtml, formatarData } = require('./texto');
 const { urlNarracaoTocavel, estadoNarracao } = require('./narracao');
+const { htmlRelato } = require('./relatosTemplate');
 
 const BASE_URL = 'https://www.drantoniofelipemedico.com.br';
 const TEMPLATE_PATH = path.join(__dirname, '..', '..', 'public', 'artigo.html');
@@ -34,9 +42,10 @@ const SKELETON_CONTEUDO = `<div class="conteudo-artigo" id="artigo-conteudo" ari
 
 /** Monta o HTML da capa (com width/height fixos, mesma proporção 1200x630 do CSS) e do player de narração. */
 function montarCapaENarracao(artigo) {
-  const capaHtml = artigo.imagemCapa
+  const capaSrc = capaPublica(artigo);
+  const capaHtml = capaSrc
     ? `<div class="artigo-capa">
-             <img src="${escapeHtml(artigo.imagemCapa)}" alt="Capa do artigo: ${escapeHtml(artigo.titulo)}" width="1200" height="630" loading="eager">
+             <img src="${escapeHtml(capaSrc)}" alt="Capa do artigo: ${escapeHtml(artigo.titulo)}" width="1200" height="630" loading="eager">
            </div>`
     : '';
 
@@ -127,6 +136,10 @@ function renderizarArtigoHtml(artigo) {
 
   let html = lerTemplate();
 
+  // Selo dinâmico (ordem de 02/11/2026): só com aprovação válida (hash igual ao do corpo). Sem ela, fica "pendente".
+  const rv = textoRevisaoPublica({ registro: artigo.revisao || null, corpo: artigo.conteudo || null, atualizadoEm: artigo.atualizadoEm });
+  html = html.split('<!--selo-revisao-->').join(rv.selo ? ' ' + rv.selo + '.' : '');
+
   html = html.replace(
     /<title>.*?<\/title>/,
     `<title>${tituloCompleto}</title>`
@@ -153,8 +166,9 @@ function renderizarArtigoHtml(artigo) {
   );
 
   const tagsExtras = [];
-  if (artigo.imagemCapa) {
-    tagsExtras.push(`<meta property="og:image" content="${escapeHtml(artigo.imagemCapa)}">`);
+  const capaSrcOg = capaAbsoluta(artigo);
+  if (capaSrcOg) {
+    tagsExtras.push(`<meta property="og:image" content="${escapeHtml(capaSrcOg)}">`);
   }
 
   const jsonLd = {
@@ -167,7 +181,7 @@ function renderizarArtigoHtml(artigo) {
     inLanguage: 'pt-BR',
     datePublished: artigo.publicadoEm,
     dateModified: artigo.atualizadoEm || artigo.publicadoEm,
-    ...(artigo.imagemCapa ? { image: artigo.imagemCapa } : {}),
+    ...(capaAbsoluta(artigo) ? { image: capaAbsoluta(artigo) } : {}),
     author: {
       '@type': 'Person',
       name: artigo.autor || 'Dr. Antônio Felipe',
@@ -195,9 +209,10 @@ function renderizarArtigoHtml(artigo) {
   if (templateCompativel) {
     html = html.replace('<article>', '<article data-ssr="1">');
     html = html.replace(SKELETON_CABECALHO, montarCabecalhoHtml(artigo));
+    const relato = htmlRelato(artigo);
     html = html.replace(
       SKELETON_CONTEUDO,
-      `<div class="conteudo-artigo" id="artigo-conteudo" aria-busy="false">${artigo.conteudo}</div>${caixaViolenciaHtml(artigo)}${avisoProtocolosHtml(artigo)}`
+      `${relato ? relato.nota : ''}<div class="conteudo-artigo" id="artigo-conteudo" aria-busy="false">${artigo.conteudo}</div>${relato ? relato.paraEntender + relato.apoio : ''}${caixaViolenciaHtml(artigo)}${avisoProtocolosHtml(artigo)}`
     );
   } else {
     console.warn('[renderizarArtigo] skeleton do template mudou — pulando SSR do corpo, so o <head> foi pre-renderizado.');

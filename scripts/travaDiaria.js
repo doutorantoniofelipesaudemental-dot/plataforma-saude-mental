@@ -9,6 +9,9 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const RAIZ = path.resolve(__dirname, '..');
+// As tarefas do Agendador rodam sem --env-file: carrega o .env aqui para o processo filho herdar as variáveis
+// (sem isso, montarFila.js caía com "uri ... got undefined" e saía com código 2). Ausente = segue sem erro.
+try { process.loadEnvFile(path.join(RAIZ, '.env')); } catch { /* sem .env: o próprio comando decide */ }
 const PASTA = path.join(RAIZ, 'relatorios/logs-agendador');
 const [tarefa, ...comando] = process.argv.slice(2);
 

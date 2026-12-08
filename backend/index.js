@@ -4,7 +4,7 @@ const express = require('express');
 const db = require('./lib/db');
 const Artigo = require('./models/Artigo');
 const { renderizarArtigoHtml } = require('./lib/renderizarArtigo');
-const { listarArtigos, listarCategorias } = require('./lib/listarArtigos');
+const { listarArtigos, listarTemas } = require('./lib/listarArtigos');
 const { renderizarBlogHtml } = require('./lib/renderizarBlog');
 const { listarPostsRecentes, renderizarInstagramHtml } = require('./lib/renderizarInstagram');
 const { gerarSitemapArtigosXml, gerarSitemapIndexXml, gerarSitemapPaginasXml } = require('./lib/sitemap');
@@ -17,6 +17,7 @@ const carrosselRouter = require('./routes/carrossel');
 const adminRouter = require('./routes/admin');
 const cronRouter = require('./routes/cron');
 const redesV2 = require('./routes/redesV2');
+const esRouter = require('./routes/es'); // piloto ES, desligado por padrão (ES_PILOTO_ATIVO)
 
 const app = express();
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
@@ -76,6 +77,7 @@ app.use('/api/carrossel', carrosselRouter);
 app.use('/api/admin', adminRouter);
 app.use('/api/cron', cronRouter);
 app.use('/api/redes-v2', redesV2.api);
+app.use('/es', esRouter);
 app.get('/redes/previa', ...redesV2.pagina);
 
 // Qualquer outra rota sob /api é 404 em JSON — nunca cai no HTML do site.
@@ -103,13 +105,13 @@ app.get('/blog', async (req, res) => {
 
   try {
     await db.connect();
-    const [{ itens, paginacao, categoria, busca }, categorias] = await Promise.all([
+    const [{ itens, paginacao, tema, formato, busca }, filtros] = await Promise.all([
       listarArtigos(req.query),
-      listarCategorias(),
+      listarTemas(),
     ]);
 
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderizarBlogHtml({ itens, paginacao, categoria, busca, categorias }));
+    res.send(renderizarBlogHtml({ itens, paginacao, tema, formato, busca, filtros }));
   } catch (err) {
     console.error('[blog] falha ao pré-renderizar, caindo para o shell estático:', err.message);
     shellEstatico();
@@ -138,6 +140,26 @@ app.get('/instagram', async (req, res) => {
  * qualquer erro na consulta, cai para o shell estático de sempre e o
  * client-side assume a renderização (inclusive a tela de "não encontrado").
  */
+/**
+ * Forma antiga `artigo.html?slug=X` (links dos kits e de antes): mantém a URL, mas slug inexistente ou não publicado
+ * responde 404 de verdade (antes respondia 200 com o shell estático para qualquer slug).
+ * Sem slug, sem banco ou erro de consulta: segue para o shell estático, como antes.
+ */
+app.get('/artigo.html', async (req, res) => {
+  const slug = typeof req.query.slug === 'string' ? req.query.slug.trim() : '';
+  const shellEstatico = () => res.sendFile(path.join(PUBLIC_DIR, 'artigo.html'));
+  if (!slug || !db.isConfigured()) return shellEstatico();
+  try {
+    await db.connect();
+    const existe = await Artigo.exists({ slug, publicado: true });
+    if (!existe) return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
+    return shellEstatico();
+  } catch (err) {
+    console.error('[artigo.html] falha ao conferir o slug, caindo para o shell estático:', err.message);
+    return shellEstatico();
+  }
+});
+
 app.get('/artigo/:slug', async (req, res) => {
   const shellEstatico = () => res.sendFile(path.join(PUBLIC_DIR, 'artigo.html'));
 
@@ -153,7 +175,14 @@ app.get('/artigo/:slug', async (req, res) => {
     if (!artigo) return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
 
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderizarArtigoHtml(artigo));
+    let revisao = null;
+    try {
+      const { COLECAO, lerRevisao } = require('./lib/revisaoRepo');
+      revisao = await lerRevisao(require('mongoose').connection.db.collection(COLECAO), artigo.slug);
+    } catch (e) {
+      console.error('[artigo] status de revisão indisponível, mantendo pendente:', e.message);
+    }
+    res.send(renderizarArtigoHtml({ ...artigo, revisao }));
   } catch (err) {
     console.error('[artigo] falha ao pré-renderizar, caindo para o shell estático:', err.message);
     shellEstatico();
@@ -201,6 +230,7 @@ app.get('/sitemap-paginas.xml', (req, res) => {
 
 app.get('/mentoria', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'mentoria.html')));
 app.get('/linkedin', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'linkedin.html')));
+app.get('/onde-me-acompanhar', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'onde-me-acompanhar.html')));
 app.get('/youtube', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'youtube.html')));
 
 app.get('/sitemap-index.xml', async (req, res) => {

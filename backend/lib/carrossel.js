@@ -261,7 +261,7 @@ function montarSlides(artigo) {
   return [
     { tipo: 'capa', titulo: artigo.titulo, categoria: artigo.categoria },
     ...conteudoSlides,
-    { tipo: 'cta', categoria: artigo.categoria },
+    { tipo: 'cta', categoria: artigo.categoria, nota: artigo.categoria === RELATOS ? NOTA_FICCAO_TEXTO : '' },
   ];
 }
 
@@ -433,10 +433,10 @@ function renderizarSlideConteudo(slide, indice, total, categoria) {
 }
 
 function renderizarSlideCta(slide, indice, total) {
-  const linhas1 = quebrarLinhas(FONTE_SERIF, 'Quer conversar sobre isso?', LARGURA_UTIL, 62, { maxLinhas: 2 });
+  const linhas1 = quebrarLinhas(FONTE_SERIF, 'Quer aprofundar o tema?', LARGURA_UTIL, 62, { maxLinhas: 2 });
   const linhas2 = quebrarLinhas(
     FONTE_SANS,
-    'Agende uma consulta ou tire suas dúvidas — link na bio.',
+    'Leia o artigo completo — link na bio.',
     LARGURA_UTIL,
     34,
     { maxLinhas: 3 }
@@ -448,8 +448,8 @@ function renderizarSlideCta(slide, indice, total) {
     ${indicadorPagina(indice, total, true)}
     ${caminhoLinhas(FONTE_SERIF, linhas1, MARGEM, 560, 74, 62, COR.branco, { negrito: true })}
     ${caminhoLinhas(FONTE_SANS, linhas2, MARGEM, 560 + linhas1.length * 74 + 50, 46, 34, 'rgba(255,255,255,0.82)')}
+    ${slide.nota ? caminhoLinhas(FONTE_SANS, quebrarLinhas(FONTE_SANS, slide.nota, LARGURA_UTIL, 26, { maxLinhas: 3 }), MARGEM, 960, 36, 26, 'rgba(255,255,255,0.78)') : ''}
     <rect x="${MARGEM}" y="${ALTURA - 260}" width="90" height="5" rx="2.5" fill="${COR.dourado}" />
-    ${caminhoTexto(FONTE_SANS, 'doutor.antoniofelipe.saudemental@gmail.com', MARGEM, ALTURA - 210, 28, 'rgba(255,255,255,0.75)')}
     ${rodapeMarca(true)}`;
 }
 
@@ -464,6 +464,9 @@ function renderizarSlideSVG(slide, indice, total, categoria) {
 
 /* -------------------------------- Legenda ---------------------------------- */
 
+const { IDENTIFICACAO_COMPLETA } = require('./identificacaoCfm');
+const { NOTA_FICCAO_TEXTO } = require('./relatos');
+const { RELATOS } = require('./temas');
 function montarLegenda(artigo, slides) {
   const emoji = EMOJI_CATEGORIA[artigo.categoria] || '🧠';
   const topicos = slides
@@ -480,7 +483,8 @@ function montarLegenda(artigo, slides) {
     linhas.push('', 'Neste carrossel:', ...topicos);
   }
 
-  linhas.push('', 'Quer conversar sobre isso? Agende uma consulta — link na bio.');
+  linhas.push('', 'Leia o artigo completo — link na bio.');
+  linhas.push('', IDENTIFICACAO_COMPLETA);
 
   const nomesHashtag = [
     ...HASHTAGS_BASE,

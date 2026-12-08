@@ -22,15 +22,17 @@ const IDENTIFICACAO = 'Dr. Antônio Felipe · Médico · CRM-BA 41322 · Medicin
 const IDENTIFICACAO_3_LINHAS = [
   'Dr. Antônio Felipe · Médico · CRM-BA 41322',
   'Especialista em Medicina de Família e Comunidade · RQE 26638',
-  'Atuo em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
+  'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
 ].join('\n');
 // Também aceita as 3 primeiras linhas da assinatura padrão completa (15/10/2026), usada em roteiros que trazem o bloco de 5 linhas.
 const IDENTIFICACAO_3_LINHAS_PADRAO_COMPLETO = [
   'Dr. Antônio Felipe — Médico — CRM-BA 41322',
   'Especialista em Medicina de Família e Comunidade — RQE 26638',
-  'Atua no Pronto Atendimento Psiquiátrico e na Atenção Primária à Saúde',
+  'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)',
 ].join('\n');
-const temIdentificacaoSocial = (t) => String(t).includes(IDENTIFICACAO_3_LINHAS) || String(t).includes(IDENTIFICACAO_3_LINHAS_PADRAO_COMPLETO) || String(t).includes(IDENTIFICACAO);
+const { IDENTIFICACAO_COMPLETA } = require('./identificacaoCfm');
+const { NOTA_FICCAO_TEXTO } = require('./relatos');
+const temIdentificacaoSocial = (t) => String(t).includes(IDENTIFICACAO_COMPLETA) || String(t).includes(IDENTIFICACAO_3_LINHAS) || String(t).includes(IDENTIFICACAO_3_LINHAS_PADRAO_COMPLETO) || String(t).includes(IDENTIFICACAO);
 const LINHA_BIO = '🔗 Artigo completo no link da bio';
 const LINHA_CVV = 'Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192';
 const CHAMADA_SALVAR = 'Salve para ler depois.';
@@ -193,9 +195,11 @@ function montarLegendaInstagram(artigo, { legado = false } = {}) {
   const chamada = sensivel ? CHAMADA_COMPARTILHAR : CHAMADA_SALVAR;
   const hashtags = hashtagsDoArtigo(artigo);
 
-  const blocos = [gancho, paragrafo1, paragrafo2, avisoComposta, chamada, LINHA_BIO];
+  // Relatos da Prática: nota de ficção exata (ordem de 09/11/2026), antes da chamada.
+  const nota = artigo.categoria === 'Relatos da Prática' ? NOTA_FICCAO_TEXTO : '';
+  const blocos = [gancho, paragrafo1, paragrafo2, avisoComposta, nota, chamada, LINHA_BIO];
   if (sensivel) blocos.push(LINHA_CVV);
-  blocos.push(legado ? IDENTIFICACAO : IDENTIFICACAO_3_LINHAS, hashtags.join(' '));
+  blocos.push(legado ? IDENTIFICACAO : IDENTIFICACAO_COMPLETA, hashtags.join(' '));
 
   return {
     texto: blocos.filter(Boolean).join('\n\n'),
