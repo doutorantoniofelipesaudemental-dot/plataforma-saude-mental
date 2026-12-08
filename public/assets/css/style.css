@@ -1254,3 +1254,13 @@ h1, h2, h3 { color: var(--v2-marinho); }
 .cards-eixo a:hover { border-color: #8a6a2e; }
 .cards-eixo img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: #e3e9f0; }
 .cards-eixo span { display: block; padding: .75rem .9rem 1rem; font-family: var(--fonte-titulo); font-size: 1.02rem; line-height: 1.35; font-weight: 600; }
+
+/* Eixos (08/12): menu mobile só com HTML/CSS (checkbox + label), sem script */
+.menu-marca { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.menu-rotulo { display: none; }
+@media (max-width: 880px) {
+  .menu-rotulo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .5rem .9rem; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); color: var(--verde-900); font-weight: 600; cursor: pointer; }
+  .menu-marca:focus-visible + .menu-rotulo { outline: 3px solid #8a6a2e; outline-offset: 2px; }
+  .cabecalho .navegacao { display: none; }
+  .cabecalho .menu-marca:checked ~ .navegacao { display: flex; }
+}

@@ -19,18 +19,19 @@ const { FONTE_SERIF, FONTE_SANS, quebrarLinhas, caminhoLinhas, caminhoTexto } = 
 const { temaEfetivo, temaPorSlug, RELATOS } = require('./temas');
 
 const PASTA_ICONES = path.join(__dirname, '..', 'assets', 'icones-cc0');
-const CORPO = '#1B1B1B';
+const CORPO_ESCURO = '#1B1B1B';
+const CORPO_CLARO = '#FAF8F3';
 const PAPEL_RELATO = '#faf7f2';
 
-/** 7 tons claros, um por tema (paleta do DESIGN.md). */
+/** 7 tons de azul-marinho, um por tema (ordem do Dr., 08/12/2026: capa em azul-marinho, texto claro AAA). */
 const PALETA_TEMA = Object.freeze({
-  'infancia-familia': '#F7F1E3',
-  'maternidade-perinatal': '#FBE0CF',
-  'vida-adulta-envelhecimento': '#ECEEF0',
-  'cuidar-de-quem-cuida': '#DDEFD9',
-  'transtornos-mentais': '#dbeee8',
-  'habitos-sono': '#CFF1E4',
-  'sociedade-cultura': '#f4efe6',
+  'infancia-familia': '#1B3A55',
+  'maternidade-perinatal': '#22405C',
+  'vida-adulta-envelhecimento': '#1A2F44',
+  'cuidar-de-quem-cuida': '#1E3C4F',
+  'transtornos-mentais': '#17324a',
+  'habitos-sono': '#1C3550',
+  'sociedade-cultura': '#243F58',
 });
 
 /** Um ícone CC0 distinto por tema (nenhum repetido). */
@@ -127,10 +128,10 @@ function fraseRelato(artigo) {
 /** Escolha do visual: relato, tema com dado-chave, ou tema com frase-chave. */
 function escolherVisual(artigo) {
   if (ehRelato(artigo)) {
-    return { tipo: 'relato', frase: fraseRelato(artigo), cor: PAPEL_RELATO, rotulo: 'Relato literário' };
+    return { tipo: 'relato', frase: fraseRelato(artigo), cor: PAPEL_RELATO, corTexto: CORPO_ESCURO, rotulo: 'Relato literário' };
   }
   const tema = temaDoArtigo(artigo);
-  if (!tema) return { tipo: 'sem-tema', frase: fraseChave(artigo), cor: '#ECEEF0', rotulo: '' };
+  if (!tema) return { tipo: 'sem-tema', frase: fraseChave(artigo), cor: '#ECEEF0', corTexto: CORPO_ESCURO, rotulo: '' };
   const dadoBruto = dadoChave(artigo);
   // dado-chave só entra se a frase inteira cabe em 2 linhas (sem reticências)
   const dado = dadoBruto && cabeEm(FONTE_SANS, dadoBruto.frase, LARG_BLOCO_DADO, 26, 2) ? dadoBruto : null;
@@ -139,6 +140,7 @@ function escolherVisual(artigo) {
     tema: tema.slug,
     rotulo: tema.nome.toUpperCase(),
     cor: PALETA_TEMA[tema.slug],
+    corTexto: CORPO_CLARO,
     icone: ICONE_TEMA[tema.slug],
     dado,
     frase: dado ? null : fraseChave(artigo),
@@ -173,23 +175,24 @@ function montarSvgCapaArtigo(artigo, { formato = 'og' } = {}) {
   const yFilete = yRodape - 62;
   const yLimiteBloco = yFilete - 18;
   let bloco = '';
+  const corTexto = visual.corTexto || CORPO_ESCURO;
   if (visual.tipo === 'dado') {
     const linhasDado = quebrarLinhas(FONTE_SANS, visual.dado.frase, W - M * 2 - 64, 26, { maxLinhas: 2 });
     const altBloco = 200;
     const yBlocoDado = yLimiteBloco - altBloco;
     bloco = `
     <rect x="${M}" y="${yBlocoDado}" width="${W - M * 2}" height="${altBloco}" rx="18" fill="#FFFFFF" opacity="0.92" />
-    ${caminhoTexto(FONTE_SERIF, visual.dado.numero, M + 32, yBlocoDado + 78, 60, CORPO, { negrito: true })}
-    ${caminhoLinhas(FONTE_SANS, linhasDado, M + 32, yBlocoDado + 116, 32, 26, CORPO)}
+    ${caminhoTexto(FONTE_SERIF, visual.dado.numero, M + 32, yBlocoDado + 78, 60, CORPO_ESCURO, { negrito: true })}
+    ${caminhoLinhas(FONTE_SANS, linhasDado, M + 32, yBlocoDado + 116, 32, 26, CORPO_ESCURO)}
     ${caminhoTexto(FONTE_SANS, `Fonte: ${visual.dado.fonte}`, M + 32, yBlocoDado + altBloco - 22, 20, '#45564f')}`;
   } else if (visual.frase) {
     const linhasF = quebrarLinhas(FONTE_SERIF, visual.frase, W - M * 2, 38, { maxLinhas: 3 });
     // layout original da frase-chave (inalterado: as 397 capas já aprovadas não mudam)
     const yBloco = yRodape - 36 - (formato === 'blog' ? 230 : 190);
-    bloco = caminhoLinhas(FONTE_SERIF, linhasF, M, yBloco + 40, 50, 38, CORPO);
+    bloco = caminhoLinhas(FONTE_SERIF, linhasF, M, yBloco + 40, 50, 38, corTexto);
   }
 
-  const etiqueta = caminhoLinhas(FONTE_SANS, linhasEtiqueta, M, yEtiqueta, 32, 26, CORPO, { negrito: true });
+  const etiqueta = caminhoLinhas(FONTE_SANS, linhasEtiqueta, M, yEtiqueta, 32, 26, corTexto, { negrito: true });
   const icone = visual.icone
     ? `<image href="${iconeDataUri(visual.icone)}" x="${W - M - 150}" y="50" width="150" height="150" />`
     : '';
@@ -201,11 +204,11 @@ function montarSvgCapaArtigo(artigo, { formato = 'og' } = {}) {
     <rect width="100%" height="100%" fill="${visual.cor || '#F7F1E3'}" />
     ${etiqueta}
     ${icone}
-    ${caminhoLinhas(FONTE_SERIF, linhasTitulo, M, yTitulo, altLinha, tamTitulo, CORPO, { negrito: true })}
+    ${caminhoLinhas(FONTE_SERIF, linhasTitulo, M, yTitulo, altLinha, tamTitulo, corTexto, { negrito: true })}
     ${bloco}
     <rect x="${M}" y="${yRodape - 62}" width="${W - M * 2}" height="3" fill="#C9A227" />
-    ${caminhoTexto(FONTE_SANS, selo, M, yRodape - 24, 22, CORPO, { negrito: true })}
-    ${caminhoTexto(FONTE_SANS, 'Portal de Saúde Mental Doutor Antônio Felipe Garabito', M, yRodape + 6, 20, CORPO)}
+    ${caminhoTexto(FONTE_SANS, selo, M, yRodape - 24, 22, corTexto, { negrito: true })}
+    ${caminhoTexto(FONTE_SANS, 'Portal de Saúde Mental Doutor Antônio Felipe Garabito', M, yRodape + 6, 20, corTexto)}
   </svg>`;
 }
 
