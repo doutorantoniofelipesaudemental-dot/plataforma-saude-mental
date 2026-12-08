@@ -21,7 +21,7 @@ Quem está mais vulnerável
 • pessoas que usam medicamentos que dificultam a regulação da temperatura, como **lítio**, alguns **antipsicótic**os e diuréticos;
 • trabalhadores mais velhos.
 Medidas de proteção
-• respeitar os limites de exposição ao calor previstos na NR-15;4
+• seguir as medidas de prevenção ao calor previstas na NR-9 (Anexo III) e o gerenciamento de riscos da NR-1;4
 • incluir o calor no inventário de riscos do PGR;
 • pausas em local fresco e acesso livre a água;
 • reorganizar horários das tarefas mais pesadas;
@@ -34,7 +34,7 @@ Referências
 • Charlson F, Ali S, Benmarhnia T, et al. Climate Change and Mental Health: A Scoping Review. Int J Environ Res Public Health. 2021;18(9). doi:10.3390/ijerph18094486
 • Van der Horst L, Bouaddi O, Williams S, et al. International migrant workers, heat exposure, and climate change: a systematic review of health risks and protective interventions. BMC Glob Public Health. 2025;3(1):107. doi:10.1186/s44263-025-00224-z
 • Thompson R, Hornigold R, Page L, Waite T. Associations between high ambient temperatures and heat waves with mental health outcomes: a systematic review. Public Health. 2018;161:171-191. doi:10.1016/j.puhe.2018.06.008
-• Brasil. Ministério do Trabalho e Emprego. Norma Regulamentadora nº 15 (NR-15), Anexo 3 — limites de exposição ocupacional ao calor. gov.br/trabalho-e-emprego
+• Brasil. Ministério do Trabalho e Emprego. Norma Regulamentadora nº 9 (NR-9), Anexo III — exposição ocupacional ao calor. gov.br/trabalho-e-emprego
 Conteúdo educativo para gestores e RH. Não substitui avaliação médica, jurídica ou de segurança do trabalho. Atualizado em outubro de 2026.
 
 ---
