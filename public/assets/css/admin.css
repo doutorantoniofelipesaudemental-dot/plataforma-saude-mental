@@ -45,7 +45,7 @@
 .modal-fundo {
   position: fixed;
   inset: 0;
-  background: rgba(13, 51, 48, 0.55);
+  background: rgba(17, 34, 51, 0.55);
   display: grid;
   place-items: center;
   padding: 1.5rem;
@@ -101,7 +101,7 @@
 .slide-miniatura__rotulo {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  background: rgba(13, 51, 48, 0.75);
+  background: rgba(17, 34, 51, 0.75);
   color: #fff;
   font-size: 0.72rem;
   text-align: center;

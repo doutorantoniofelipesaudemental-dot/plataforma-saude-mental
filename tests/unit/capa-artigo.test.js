@@ -7,6 +7,7 @@ const cap = require('../../backend/lib/capaArtigo');
 const { TEMAS, RELATOS } = require('../../backend/lib/temas');
 
 const CORPO = '#1B1B1B';
+const CORPO_CLARO = '#FAF8F3';
 
 function luminancia(hex) {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -27,11 +28,11 @@ const base = (extra) => ({
   ...extra,
 });
 
-test('todo tema tem tom claro com contraste AAA (>= 7:1) para o texto #1B1B1B', () => {
+test('todo tema tem azul-marinho com texto claro #FAF8F3 em contraste AAA (>= 7:1)', () => {
   for (const t of TEMAS) {
     const cor = cap.PALETA_TEMA[t.slug];
     assert.ok(cor, `sem cor para ${t.slug}`);
-    assert.ok(contraste(cor, CORPO) >= 7, `${t.slug} ${cor} abaixo de 7:1`);
+    assert.ok(/^#[0-9a-f]{6}$/i.test(cor) && contraste(cor, CORPO_CLARO) >= 7, `${t.slug} ${cor} abaixo de 7:1`);
   }
   assert.ok(contraste('#faf7f2', CORPO) >= 7, 'papel do relato abaixo de 7:1');
 });

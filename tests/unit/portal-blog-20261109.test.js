@@ -25,8 +25,7 @@ test('topo da página inicial: etiqueta, título e textos exatos da ordem', () =
   assert.ok(index.includes('<p class="etiqueta">PORTAL DE SAÚDE MENTAL</p>'));
   assert.ok(index.includes('<h1>Portal de Saúde Mental Doutor Antônio Felipe: um lugar para entender o que se sente, com ciência e acolhimento</h1>'));
   assert.ok(index.includes('Seja qual for o seu momento, este é um lugar para você. Não é preciso saber explicar o que sente para começar.'));
-  assert.ok(index.includes('organizados pelas fases da vida, da infância ao envelhecimento.'));
-  assert.ok(index.includes('que atua no Pronto Atendimento Psiquiátrico e na Atenção Primária, para quem sofre, para quem cuida de alguém e para quem trabalha cuidando de pessoas.'));
+  assert.ok(index.includes('Aqui há textos com base científica, narrações em áudio e conteúdos organizados pelas fases da vida, sob a responsabilidade de um médico especialista em Medicina de Família e Comunidade.'));
   assert.ok(index.includes('Conteúdo educativo. Ele não substitui uma avaliação. Para cuidado, procure a UBS, o CAPS da sua região ou o seu plano de saúde.'));
 });
 

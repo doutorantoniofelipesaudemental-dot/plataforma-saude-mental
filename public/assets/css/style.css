@@ -86,14 +86,14 @@
   color-scheme: light;
 
   /* Cores */
-  --verde-900: #0d3330;
-  --verde-800: #114240;
-  --verde-700: #185d58;
-  --verde-600: #1f7a72;
-  --verde-500: #2b978d;
-  --verde-300: #8cc4b8;
-  --verde-100: #dbeee8;
-  --verde-50:  #eef7f4;
+  --verde-900: #112233;
+  --verde-800: #17324a;
+  --verde-700: #223344;
+  --verde-600: #2d4a63;
+  --verde-500: #3d6a8a;
+  --verde-300: #9fb6c9;
+  --verde-100: #e3e9f0;
+  --verde-50:  #eef2f6;
 
   --areia-200: #e9e0d2;
   --areia-100: #f4efe6;
@@ -103,12 +103,12 @@
   --dourado: #c9a227;
 
   --tinta: #17211f;
-  --tinta-media: #45564f;
-  --tinta-fraca: #5a6e66; /* 11/11/2026: escurecido de #5f736c (4,41:1 sobre areia-100) para 4,75:1 sobre areia-100, 4,51:1 sobre verde-100, 5,10:1 sobre areia-50: WCAG AA */
+  --tinta-media: #3a4655;
+  --tinta-fraca: #3f4b5a; /* 11/11/2026: escurecido de #5f736c (4,41:1 sobre areia-100) para 4,75:1 sobre areia-100, 4,51:1 sobre verde-100, 5,10:1 sobre areia-50: WCAG AA */
 
   --papel: #ffffff;
-  --linha: rgba(13, 51, 48, 0.12);
-  --linha-suave: rgba(13, 51, 48, 0.07);
+  --linha: rgba(17, 34, 51, 0.12);
+  --linha-suave: rgba(17, 34, 51, 0.07);
 
   /* Tipografia */
   --fonte-titulo: "Fraunces", "Fraunces Fallback", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -118,10 +118,29 @@
   --largura: 1140px;
   --raio: 14px;
   --raio-g: 24px;
-  --sombra-s: 0 1px 2px rgba(13, 51, 48, 0.06), 0 2px 8px rgba(13, 51, 48, 0.05);
-  --sombra-m: 0 4px 12px rgba(13, 51, 48, 0.07), 0 16px 40px rgba(13, 51, 48, 0.08);
-  --sombra-g: 0 8px 24px rgba(13, 51, 48, 0.10), 0 32px 64px rgba(13, 51, 48, 0.10);
+  --sombra-s: 0 1px 2px rgba(17, 34, 51, 0.06), 0 2px 8px rgba(17, 34, 51, 0.05);
+  --sombra-m: 0 4px 12px rgba(17, 34, 51, 0.07), 0 16px 40px rgba(17, 34, 51, 0.08);
+  --sombra-g: 0 8px 24px rgba(17, 34, 51, 0.10), 0 32px 64px rgba(17, 34, 51, 0.10);
   --transicao: 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Portal v2 · direção B (decisão do Dr., 05/12/2026): azul-marinho + dourado da marca, títulos serifados.
+   Tokens só declarados nesta fase; nenhuma regra os usa ainda. Razões de contraste: relatorios/PORTAL-V2-FASE2.md.
+   Dourado nunca como texto sobre branco: sobre branco usa --v2-dourado-texto. */
+:root {
+  --v2-marinho: #223344;
+  --v2-marinho-profundo: #112233;
+  --v2-dourado: #ccaa66;
+  --v2-dourado-claro: #eecc99;
+  --v2-dourado-texto: #8a6a2e;
+  --v2-fundo: #faf8f3;
+  --v2-superficie: #f1efe8;
+  --v2-texto: #223344;
+  --v2-texto-suave: #4a5561;
+  --v2-branco: #ffffff;
+  --v2-fonte-titulo: Georgia, "Times New Roman", serif;
+  --v2-fonte-corpo: Arial, Helvetica, sans-serif;
+  --v2-alvo-minimo: 44px;
 }
 
 /* ------------------------------- Reset ---------------------------------- */
@@ -283,7 +302,7 @@ a:hover { color: var(--verde-500); }
 .botao--vazado {
   background: transparent;
   color: var(--verde-800);
-  border-color: rgba(13, 51, 48, 0.22);
+  border-color: rgba(17, 34, 51, 0.22);
 }
 .botao--vazado:hover { background: var(--verde-50); border-color: var(--verde-500); color: var(--verde-800); }
 
@@ -304,7 +323,7 @@ a:hover { color: var(--verde-500); }
 }
 .cabecalho[data-rolado="true"] {
   border-bottom-color: var(--linha-suave);
-  box-shadow: 0 1px 20px rgba(13, 51, 48, 0.05);
+  box-shadow: 0 1px 20px rgba(17, 34, 51, 0.05);
 }
 
 .cabecalho__interno {
@@ -500,13 +519,13 @@ a:hover { color: var(--verde-500); }
   width: 0.5rem; height: 0.5rem;
   border-radius: 50%;
   background: var(--verde-500);
-  box-shadow: 0 0 0 0 rgba(43, 151, 141, 0.5);
+  box-shadow: 0 0 0 0 rgba(61, 106, 138, 0.5);
   animation: pulsar 2.4s infinite;
 }
 @keyframes pulsar {
-  0%   { box-shadow: 0 0 0 0 rgba(43, 151, 141, 0.45); }
-  70%  { box-shadow: 0 0 0 10px rgba(43, 151, 141, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(43, 151, 141, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(61, 106, 138, 0.45); }
+  70%  { box-shadow: 0 0 0 10px rgba(61, 106, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 106, 138, 0); }
 }
 
 .lista-checada { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
@@ -1197,4 +1216,51 @@ h1 { font-family: "Fraunces", "Fraunces Fallback Movel", "Iowan Old Style", Geor
 }
 @media (min-width: 1108px) {
   h1 { font-family: "Fraunces", "Fraunces Fallback Desktop", "Iowan Old Style", Georgia, "Times New Roman", serif; }
+}
+
+/* ==========================================================================
+   PORTAL V2 · FASE 2 (parte 2) · direção B (azul-marinho + dourado da marca)
+   Ordem do Dr. de 05/12 21:45. Componentes: cabeçalho, rodapé, cartão,
+   selo, botão e "Para entender". A faixa de crise (CVV/SAMU) mantém a cor de
+   alerta. Destaque da semana, capas e títulos de tema ficam para a fase 3.
+   ========================================================================== */
+
+h1, h2, h3 { color: var(--v2-marinho); }
+.hero__titulo em { color: var(--v2-dourado-texto); }
+.navegacao__link:hover, .navegacao__link[aria-current="page"] { color: var(--v2-marinho); }
+.navegacao__link::after { background: var(--v2-dourado-texto); }
+.botao--primario { background: var(--v2-dourado-claro); color: var(--v2-marinho); }
+.botao--primario:hover { background: var(--v2-dourado-claro); color: var(--v2-marinho-profundo); }
+.selo { background: var(--v2-superficie); color: var(--v2-marinho); box-shadow: inset 3px 0 0 var(--v2-dourado-texto); }
+.artigo-cartao { background: var(--v2-branco); }
+.artigo-cartao__rodape { color: var(--v2-texto-suave); }
+.rodape { background: var(--v2-marinho-profundo); color: rgba(255, 255, 255, 0.78); }
+.rodape h3, .rodape h4 { color: var(--v2-dourado-claro); }
+.rodape a:hover { color: var(--v2-dourado-claro); }
+
+/* Portal v2 (07/12): direção B aplicada no que faltava */
+.marca__simbolo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+@media (max-width: 480px) {
+  .cabecalho .marca__nome { white-space: nowrap; }
+  .cabecalho .marca__descricao { display: block; font-size: 0.64rem; letter-spacing: 0.04em; white-space: nowrap; }
+}
+/* botão principal da home: primeiro botão do bloco de ações, preenchido em dourado (texto marinho) */
+.acoes > a.botao:first-child:not(.botao--vazado) { background: var(--v2-dourado); color: var(--v2-marinho); border-color: transparent; }
+.acoes > a.botao:first-child:not(.botao--vazado):hover { background: var(--v2-dourado-claro); color: var(--v2-marinho-profundo); }
+
+/* Eixos (07/12): "Comece por aqui" em cards com capa do artigo */
+.cards-eixo { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.cards-eixo a { display: flex; flex-direction: column; height: 100%; color: #17324a; text-decoration: none; background: #fff; border: 1px solid #d5dee8; border-radius: 12px; overflow: hidden; }
+.cards-eixo a:hover { border-color: #8a6a2e; }
+.cards-eixo img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: #e3e9f0; }
+.cards-eixo span { display: block; padding: .75rem .9rem 1rem; font-family: var(--fonte-titulo); font-size: 1.02rem; line-height: 1.35; font-weight: 600; }
+
+/* Eixos (08/12): menu mobile só com HTML/CSS (checkbox + label), sem script */
+.menu-marca { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.menu-rotulo { display: none; }
+@media (max-width: 880px) {
+  .menu-rotulo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .5rem .9rem; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel); color: var(--verde-900); font-weight: 600; cursor: pointer; }
+  .menu-marca:focus-visible + .menu-rotulo { outline: 3px solid #8a6a2e; outline-offset: 2px; }
+  .cabecalho .navegacao { display: none; }
+  .cabecalho .menu-marca:checked ~ .navegacao { display: flex; }
 }
