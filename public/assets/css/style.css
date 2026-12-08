@@ -1241,8 +1241,8 @@ h1, h2, h3 { color: var(--v2-marinho); }
 /* Portal v2 (07/12): direção B aplicada no que faltava */
 .marca__simbolo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 @media (max-width: 480px) {
-  .marca__nome { white-space: nowrap; }
-  .marca__descricao { display: block; font-size: 0.64rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .cabecalho .marca__nome { white-space: nowrap; }
+  .cabecalho .marca__descricao { display: block; font-size: 0.64rem; letter-spacing: 0.04em; white-space: nowrap; }
 }
 /* botão principal da home: primeiro botão do bloco de ações, preenchido em dourado (texto marinho) */
 .acoes > a.botao:first-child:not(.botao--vazado) { background: var(--v2-dourado); color: var(--v2-marinho); border-color: transparent; }
