@@ -6,6 +6,8 @@
 <title>Hábitos, Estilo de Vida &amp; Sono · Saúde Mental · Doutor Antônio Felipe Garabito</title>
 <meta name="description" content="Alimentação, atividade física, sono, telas, álcool e outras substâncias fazem parte do dia a dia e influenciam humor, ansiedade e energia. Mudar um há">
 <link rel="canonical" href="https://www.drantoniofelipemedico.com.br/pilares/eixo-6">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/extras.css">
 <style>
   :root { --texto:#17324a; --fundo:#faf8f3; --verde:#223344; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --texto:#f1efe8; --fundo:#112233; --verde:#9fb6c9; } }
@@ -19,10 +21,40 @@
   summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
   .rodape { border-top:1px solid #0002; margin-top:2rem; font-size:.92rem; }
   .capa { margin:1rem 0; } .capa img { display:block; width:100%; height:auto; border-radius:.9rem; } .capa figcaption { font-size:.8rem; opacity:.8; margin-top:.25rem; }
+  .rodape .container { max-width: 1140px; }
 </style>
 </head>
 <body>
-<main itemscope itemtype="https://schema.org/MedicalWebPage">
+<a class="pular-para-conteudo" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho" id="cabecalho">
+  <div class="container cabecalho__interno">
+    <a class="marca" href="/" aria-label="Saúde Mental · Doutor Antônio Felipe — página inicial">
+      <span class="marca__simbolo" aria-hidden="true">
+        <img src="/assets/img/marca/emblema-cerebro-256.png" width="28" height="28" alt="" decoding="async">
+      </span>
+      <span>
+        <span class="marca__nome">Saúde Mental</span>
+        <span class="marca__descricao">· Doutor Antônio Felipe</span>
+      </span>
+    </a>
+
+    <button class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="navegacao" aria-label="Abrir menu">
+      <span class="menu-botao__barras" aria-hidden="true"></span>
+    </button>
+
+    <nav class="navegacao" id="navegacao" aria-label="Principal">
+      <ul class="navegacao__lista">
+        <li><a class="navegacao__link" href="/#sobre">Sobre</a></li>
+        <li><a class="navegacao__link" href="/#temas">Temas</a></li>
+        <li><a class="navegacao__link" href="/#para-quem-e">Para quem é</a></li>
+        <li><a class="navegacao__link" href="/blog">Artigos</a></li>
+        <li><a class="navegacao__link" href="/#contato-servicos">Contato</a></li>
+      </ul>
+      <a class="botao botao--primario botao--pequeno" href="/mentoria">Mentoria, consultoria e formação</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" itemscope itemtype="https://schema.org/MedicalWebPage">
   <meta itemprop="name" content="Eixo 6: Hábitos, Estilo de Vida &amp; Sono">
   <meta itemprop="inLanguage" content="pt-BR">
   
@@ -110,17 +142,88 @@
   </details>
   <p>Para casos individuais, procure a UBS, o CAPS ou um profissional de confiança. Mentorias e consultorias são educativas e institucionais: não substituem consulta nem tratamento.</p>
 </main>
-<footer class="rodape"><div class="container">
-  <p><strong>Portal de Saúde Mental Doutor Antônio Felipe Garabito</strong></p>
-  <p>
-    Dr. Antônio Felipe — Médico — CRM-BA 41322<br>
-    Especialista em Medicina de Família e Comunidade — RQE 26638<br>
-    Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)<br>
-    Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho<br>
-    NÃO ESPECIALISTA
-  </p>
-  <p>Orientação geral. Sempre se respeitam os protocolos do hospital, do Pronto Atendimento (PA) e da rede de saúde local. Em crise: CVV 188 · SAMU 192.</p>
-  <p><a href="/">Início</a> · <a href="/blog">Artigos</a> · <a href="/mentoria">Mentoria, consultoria e formação</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos de uso</a></p>
-</div></footer>
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <a class="marca" href="/" style="color:#fff;">
+          <span class="marca__simbolo" aria-hidden="true">
+            <img src="/assets/img/marca/emblema-cerebro-256.png" width="28" height="28" alt="" decoding="async">
+          </span>
+          <span>
+            <span class="marca__nome">Portal de Saúde Mental Doutor Antônio Felipe Garabito</span>
+          </span>
+        </a>
+        <p>
+          Dr. Antônio Felipe — Médico — CRM-BA 41322<br>
+          Especialista em Medicina de Família e Comunidade — RQE 26638<br>
+          Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)<br>
+          Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho<br>
+          NÃO ESPECIALISTA
+        </p>
+      </div>
+
+      <div>
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="/#sobre">Sobre</a></li>
+          <li><a href="/#temas">Temas do Portal</a></li>
+          <li><a href="/#para-quem-e">Para quem é</a></li>
+          <li><a href="/blog">Artigos</a></li>
+          <li><a href="/linkedin">Para profissionais e empresas</a></li>
+          <li><a href="/youtube">Canal no YouTube</a></li>
+          <li><a href="/instagram">Do Instagram ao Portal</a></li>
+          <li data-linkedin-perfil-item><a data-linkedin-perfil="opcional" href="https://www.linkedin.com/in/doutor-ant%C3%B4nio-felipe-70990b438" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="/mentoria">Mentoria e Consultoria</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="/#contato-servicos">Contato por e-mail</a></li>
+          <li><a href="mailto:doutor.antoniofelipe.saudemental@gmail.com">doutor.antoniofelipe.saudemental@gmail.com</a></li>
+          <li><a href="https://instagram.com/doutor.antoniofelipe.smental" target="_blank" rel="noopener">@doutor.antoniofelipe.smental</a></li>
+          <li><a href="/privacidade">Privacidade</a></li>
+          <li><a href="/termos">Termos de uso</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Emergência</h3>
+        <ul>
+          <li><a href="tel:188">CVV — 188 (24h, gratuito)</a></li>
+          <li><a href="tel:192">SAMU — 192</a></li>
+          <li><a href="https://www.cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aviso-legal">
+      O conteúdo deste site tem caráter informativo e educativo e não substitui consulta,
+      diagnóstico ou tratamento realizados por profissional de saúde habilitado.
+      Nenhuma informação aqui publicada deve ser usada para autodiagnóstico ou automedicação.
+      Este site não realiza atendimento de urgência ou emergência.
+    </div>
+
+    <div class="aviso-legal" id="nota-ia">
+      Conteúdo educativo produzido com apoio de inteligência artificial, com checagem automatizada e aprovado para publicação pelo Dr. Antônio Felipe, responsável pelo conteúdo (Resolução CFM 2.454/2026).
+    </div>
+
+    <div class="rodape__base">
+      <span>&copy; <span id="ano">2026</span> Portal de Saúde Mental Doutor Antônio Felipe Garabito. Todos os direitos reservados.</span>
+      <span>Responsável técnico: Dr. Antônio Felipe</span>
+    </div>
+  </div>
+</footer>
+<details class="ajuda-rapida">
+  <summary aria-label="Preciso de ajuda agora: CVV 188 e SAMU 192">Preciso de ajuda agora</summary>
+  <div class="ajuda-rapida__painel">
+    <p>Se você está em sofrimento intenso ou em risco, procure ajuda agora. Ligação gratuita.</p>
+    <a href="tel:188">CVV — 188 <small>Apoio emocional, 24 h</small></a>
+    <a href="tel:192">SAMU — 192 <small>Emergência médica</small></a>
+  </div>
+</details>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>
