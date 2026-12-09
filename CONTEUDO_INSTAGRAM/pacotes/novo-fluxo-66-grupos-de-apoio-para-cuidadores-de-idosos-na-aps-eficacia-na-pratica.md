@@ -22,7 +22,7 @@ Pacote 66 do novo fluxo editorial (Linhas de Cuidado (Cuidadores & Professores))
 **Trilha de fundo:** piano suave, -22 dB.
 
 ### Slide 1: capa
-- **Texto:** "Cuidar de um familiar idoso sozinho pesa. Um grupo de apoio pode ser um bom começo."
+- **Texto:** "Cuidar de uma pessoa idosa sem apoio pesa. Um grupo de apoio pode ser um bom começo."
 - **Narração:** "Você não precisa carregar tudo."
 - **Direção visual:** (3D) duas xícaras sobre uma mesa com janela de luz suave, tons creme e âmbar, sem pessoas.
 
@@ -70,7 +70,7 @@ Pacote 66 do novo fluxo editorial (Linhas de Cuidado (Cuidadores & Professores))
 - **Visual:** assinatura oficial do Dr. Antônio Felipe, com CVV 188 e SAMU 192 no rodapé do slide.
 
 ### Legenda
-Cuidar de um familiar idoso que precisa de assistência constante é um ato de afeto que pesa no corpo e na mente, e o isolamento aumenta esse peso. Este conteúdo educativo explica, de forma geral, que um grupo de apoio na unidade de saúde é um espaço seguro de escuta e troca entre cuidadores, que falar com quem vive algo parecido costuma trazer alívio e que a equipe pode indicar apoio psicológico e avaliação médica quando o sofrimento é maior. Ideias ou planos de se machucar, surto com perda de contato com a realidade, agitação intensa ou incapacidade total de se cuidar pedem emergência: SAMU, 192, ou pronto atendimento; o CVV, 188, oferece apoio 24 horas. Orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais; não substitui a avaliação médica. Salve para ler depois e compartilhe com quem precisa. Para mentoria e consultoria em saúde mental, o link está no perfil.
+Cuidar de um familiar pessoa idosa que precisa de assistência constante é um ato de afeto que pesa no corpo e na mente, e o isolamento aumenta esse peso. Este conteúdo educativo explica, de forma geral, que um grupo de apoio na unidade de saúde é um espaço seguro de escuta e troca entre cuidadores, que falar com quem vive algo parecido costuma trazer alívio e que a equipe pode indicar apoio psicológico e avaliação médica quando o sofrimento é maior. Ideias ou planos de se machucar, surto com perda de contato com a realidade, agitação intensa ou incapacidade total de se cuidar pedem emergência: SAMU, 192, ou pronto atendimento; o CVV, 188, oferece apoio 24 horas. Orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais; não substitui a avaliação médica. Salve para ler depois e compartilhe com quem precisa. Para mentoria e consultoria em saúde mental, o link está no perfil.
 🎧 Ouça o artigo narrado no Portal: https://drsaudemental.vercel.app/artigo/grupos-de-apoio-para-cuidadores-de-idosos-na-aps-eficacia-na
 
 Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
@@ -87,7 +87,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 **Direção visual:** abertura em 2D; meio em tipografia sobre fundo calmo, sem pessoas e sem imagens de conflito; fecho em 3D com luz âmbar.
 
 ### Roteiro de narração
-- 0-3s, gancho: "Cuidar de um idoso sozinho pesa. Já pensou em um grupo de apoio?"
+- 0-3s, gancho: "Cuidar de uma pessoa idosa sem apoio pesa. Já pensou em um grupo de apoio?"
 - 4-12s: "Conteúdo educativo. Na unidade de saúde, um grupo de apoio para cuidadores é um espaço seguro de escuta e de troca com quem vive algo parecido."
 - 13-22s: "Pergunte à equipe se há grupo na sua unidade. Falar alivia, e pausas são necessidade, não egoísmo."
 - 23-27s: "Ideias de se machucar, surto ou agitação intensa: SAMU, 192. Apoio emocional: CVV, 188."
@@ -140,7 +140,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 ### Roteiro de narração
 - 0:00-0:20, vinheta e abertura: "Você está ouvindo uma conversa sobre os grupos de apoio para cuidadores de idosos. O conteúdo é educativo, não faz diagnóstico e não substitui a avaliação médica individualizada. Em emergência, ligue para o SAMU, no 192. O CVV oferece apoio no 188, 24 horas."
-- 0:20-1:00, abertura: "Cuidar de um familiar idoso que precisa de ajuda constante é um ato profundo de afeto, mas traz uma carga física e emocional muito pesada, e o isolamento aumenta esse peso. Os grupos de apoio na atenção primária oferecem um espaço seguro de escuta e de troca."
+- 0:20-1:00, abertura: "Cuidar de um familiar pessoa idosa que precisa de ajuda constante é um ato profundo de afeto, mas traz uma carga física e emocional muito pesada, e o isolamento aumenta esse peso. Os grupos de apoio na atenção primária oferecem um espaço seguro de escuta e de troca."
 - 1:00-1:50, desenvolvimento: "Pergunte na sua unidade de saúde se há grupo para cuidadores de idosos. Permita-se falar: compartilhar angústias com quem vive algo parecido traz alívio. Ouça as dicas dos outros e respeite os seus limites: pausas são necessidade, não egoísmo."
 - 1:50-2:30, papéis: "Quando o sofrimento é maior do que o grupo consegue acolher, a equipe pode indicar apoio psicológico individual e avaliação médica. A conduta é definida pelo médico de forma individualizada. Siga sempre o protocolo do seu serviço. Nenhuma medicação deve ser iniciada, trocada ou suspensa sem orientação médica."
 - 2:30-2:50, sinais de gravidade: "Ideias ou planos de se machucar, surto com perda de contato com a realidade, agitação intensa ou incapacidade total de se cuidar são sinais de gravidade. Nesses casos, ligue para o SAMU, no 192, ou vá ao pronto atendimento. O CVV atende no 188, 24 horas."
@@ -152,7 +152,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 **Short 1 (vertical 9:16, até 60 s)**
 - **Título:** Grupo de apoio para quem cuida de idosos
-- **Gancho:** Cuidar de um idoso sozinho pesa. Já pensou em um grupo de apoio?
+- **Gancho:** Cuidar de uma pessoa idosa sem apoio pesa. Já pensou em um grupo de apoio?
 - **Desenvolvimento:** Espaço seguro de escuta e troca com quem vive algo parecido. Pergunte à equipe da sua unidade. Conteúdo educativo.
 - **CTA:** Emergência: SAMU 192. Apoio: CVV 188.
 - **Movimento (3 s iniciais):** microanimação Lottie de duas xícaras que se aproximam devagar em luz suave, sem sustos nem piscadas.
@@ -176,7 +176,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 | Tempo | Bloco | Fala | B-roll | Texto na tela |
 |---|---|---|---|---|
-| 0:00-0:30 | Gancho | Cuidar de um familiar idoso com ajuda constante é um ato de afeto que pesa. Conteúdo educativo. | Sala acolhedora com duas xícaras sobre a mesa e janela de luz suave, em 2D suave, sem pessoas. | Cuidar de quem cuida |
+| 0:00-0:30 | Gancho | Cuidar de um familiar pessoa idosa com ajuda constante é um ato de afeto que pesa. Conteúdo educativo. | Sala acolhedora com duas xícaras sobre a mesa e janela de luz suave, em 2D suave, sem pessoas. | Cuidar de quem cuida |
 | 0:30-1:30 | Promessa honesta | Neste vídeo, vamos conversar, em linguagem simples, sobre o que é um grupo de apoio, como buscar um, o valor da escuta e da troca e quando o grupo não basta. Não faz diagnóstico e não substitui a avaliação médica individualizada. | Gráficos 2D simples. | O que veremos |
 | 1:30-4:30 | O que é um grupo de apoio | Um espaço seguro de escuta e de troca entre cuidadores. Falar com quem vive algo parecido costuma trazer alívio. | Sala acolhedora com duas xícaras sobre a mesa e janela de luz suave, em 2D suave, sem pessoas. | O que é um grupo de apoio |
 | 4:30-6:30 | Como buscar e respeitar limites | Pergunte na unidade de saúde. Compartilhe angústias e ouça as dicas dos outros. Pausas são necessidade, não egoísmo. | Ícones simples, sem logotipos. | Como buscar e respeitar limites |

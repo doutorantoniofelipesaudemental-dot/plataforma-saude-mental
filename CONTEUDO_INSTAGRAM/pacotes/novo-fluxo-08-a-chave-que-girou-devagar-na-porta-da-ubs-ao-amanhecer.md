@@ -1,6 +1,6 @@
 # Pacote de redes | A chave que girou devagar na porta da UBS ao amanhecer
 
-Pacote 08 do novo fluxo editorial, montado a partir da crônica "A chave que girou devagar na porta da UBS ao amanhecer" (Relatos da Prática), seguindo `MODELO_ROTEIRO_MULTIMIDIA.md` e `pautas/PADRAO_PACOTE_MULTIMIDIA.md`. A crônica é uma narrativa composta: personagens e situações fictícios, inspirados em vivências comuns na rede pública. **Atenção: a revisão médica do artigo-fonte ainda está PENDENTE (`revisaoMedica: pendente`). Este pacote não pode ser postado antes da aprovação do Dr. Antônio Felipe.** O tema (solidão de um idoso e escuta na Atenção Primária) não é clinicamente sensível, mas fala de isolamento: o apoio (CVV 188 e SAMU 192) aparece nas peças.
+Pacote 08 do novo fluxo editorial, montado a partir da crônica "A chave que girou devagar na porta da UBS ao amanhecer" (Relatos da Prática), seguindo `MODELO_ROTEIRO_MULTIMIDIA.md` e `pautas/PADRAO_PACOTE_MULTIMIDIA.md`. A crônica é uma narrativa composta: personagens e situações fictícios, inspirados em vivências comuns na rede pública. **Atenção: a revisão médica do artigo-fonte ainda está PENDENTE (`revisaoMedica: pendente`). Este pacote não pode ser postado antes da aprovação do Dr. Antônio Felipe.** O tema (solidão de uma pessoa idosa e escuta na Atenção Primária) não é clinicamente sensível, mas fala de isolamento: o apoio (CVV 188 e SAMU 192) aparece nas peças.
 
 ## Estilo geral
 
@@ -30,7 +30,7 @@ Pacote 08 do novo fluxo editorial, montado a partir da crônica "A chave que gir
 ### Slide 3: o banco de concreto
 - **Texto:** "Antes do sol nascer, seu João já esperava sentado no banco de concreto da unidade."
 - **Narração:** "Ele não trazia exames novos, nem receitas vencidas."
-- **Direção visual (2D):** silhueta de um idoso sentado em um banco, traços simples.
+- **Direção visual (2D):** silhueta de uma pessoa idosa sentada em um banco, traços simples.
 
 ### Slide 4: o peso invisível
 - **Texto:** "Trazia o peso invisível de quem passou mais uma noite conversando com as paredes da própria sala."
@@ -113,7 +113,7 @@ Narrativa composta: personagens e situações fictícios, inspirados em vivênci
 ## LinkedIn (tom de autoridade, tokens de design do Portal)
 
 ### LinkedIn 1: para gestores e RH
-> Na Atenção Primária, o cuidado vai além da prescrição. Nesta crônica composta, um idoso procura a unidade pela conversa mais do que por remédios, e o tempo de escuta, junto ao agente comunitário, muda o dia. Leia o artigo completo no Portal.
+> Na Atenção Primária, o cuidado vai além da prescrição. Nesta crônica composta, uma pessoa idosa procura a unidade pela conversa mais do que por remédios, e o tempo de escuta, junto ao agente comunitário, muda o dia. Leia o artigo completo no Portal.
 >
 > Dr. Antônio Felipe · Médico · CRM-BA 41322 · Medicina de Família e Comunidade · RQE 26638
 > Conteúdo produzido com apoio de ferramentas de inteligência artificial, com revisão e responsabilidade médica final do Dr. Antônio Felipe (Resolução CFM 2.454/2026).
@@ -171,7 +171,7 @@ Narrativa composta: personagens e situações fictícios, inspirados em vivênci
 |---|---|---|---|---|
 | 0:00-0:30 | Gancho | O som da chave girando na porta da unidade ao amanhecer ainda carrega o silêncio fresco da madrugada. | Animação 3D suave da fachada de uma unidade ao amanhecer. | A chave na fechadura |
 | 0:30-2:00 | Promessa honesta | Neste vídeo, vamos refletir sobre a solidão urbana na rotina da Atenção Primária e sobre o valor da escuta. Narrativa composta. | Elementos 2D representando relógio e tempo de atendimento. | O tempo e a escuta |
-| 2:00-5:00 | Desenvolvimento 1 | Seu João chegou antes do sol nascer, sem exames novos, depois de mais uma noite conversando com as paredes da própria sala. | Silhueta animada de um idoso em um banco. | O peso invisível |
+| 2:00-5:00 | Desenvolvimento 1 | Seu João chegou antes do sol nascer, sem exames novos, depois de mais uma noite conversando com as paredes da própria sala. | Silhueta animada de uma pessoa idosa em um banco. | O peso invisível |
 | 5:00-8:00 | Desenvolvimento 2 | Na rede pública, hipertensão e diabetes raramente caminham sozinhas. O coração dele precisava de tempo, e não de mais um ajuste de miligramas. | Ícones de prontuário e de equipe de saúde, em 2D. | Além dos manuais |
 | 8:00-10:00 | Recapitulação e CTA | A escuta ativa não custa caro e cabe em qualquer sala de posto de saúde. Em crise: CVV 188, SAMU 192. Leia o artigo completo no Portal. | Tela final com indicação de leitura no Portal. | Leia o artigo completo |
 

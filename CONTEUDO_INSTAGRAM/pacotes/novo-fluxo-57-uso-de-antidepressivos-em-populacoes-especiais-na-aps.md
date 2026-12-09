@@ -87,7 +87,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 **Direção visual:** abertura em 2D; meio em tipografia sobre fundo calmo, sem pessoas e sem imagens de conflito; fecho em 3D com luz âmbar.
 
 ### Roteiro de narração
-- 0-3s, gancho: "Gestante, idoso ou com outras doenças: e o tratamento da depressão?"
+- 0-3s, gancho: "Gestante, pessoa idosa ou com outras doenças: e o tratamento da depressão?"
 - 4-12s: "Conteúdo educativo. Em fases especiais, a decisão sobre tratamento é conversada com a pessoa, pesando riscos e benefícios."
 - 13-22s: "Nunca inicie, troque ou suspenda por conta própria. Ideias de se machucar ou confusão: SAMU 192."
 - 23-27s: "Ideias de se machucar, surto ou agitação intensa: SAMU, 192. Apoio emocional: CVV, 188."
@@ -152,7 +152,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 **Short 1 (vertical 9:16, até 60 s)**
 - **Título:** Depressão em fases especiais da vida
-- **Gancho:** Gestante, idoso ou com outras doenças: e o tratamento?
+- **Gancho:** Gestante, pessoa idosa ou com outras doenças: e o tratamento?
 - **Desenvolvimento:** A decisão é conversada com a pessoa, pesando riscos e benefícios, e o acompanhamento é próximo. Nunca suspenda sozinho. Conteúdo educativo.
 - **CTA:** Emergência: SAMU 192. Apoio: CVV 188.
 - **Movimento (3 s iniciais):** microanimação Lottie de um calendário cujas páginas viram devagar em luz suave, sem sustos nem piscadas.
