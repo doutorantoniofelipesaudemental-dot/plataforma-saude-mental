@@ -22,7 +22,7 @@ Pacote 56 do novo fluxo editorial (Residentes & Estudantes, Lote 4), montado a p
 **Trilha de fundo:** piano suave, -22 dB.
 
 ### Slide 1: capa
-- **Texto:** "Esquecimento em idosos: nem sempre é demência, e sempre merece escuta."
+- **Texto:** "Esquecimento em pessoas idosas: nem sempre é demência, e sempre merece escuta."
 - **Narração:** "Perguntar e ouvir quem convive faz diferença."
 - **Direção visual (3D):** mesa com óculos, relógio de parede e caderno, tons creme e âmbar, sem pessoas.
 
@@ -70,7 +70,7 @@ Pacote 56 do novo fluxo editorial (Residentes & Estudantes, Lote 4), montado a p
 - **Visual:** assinatura oficial do Dr. Antônio Felipe, com CVV 188 e SAMU 192 no rodapé do slide.
 
 ### Legenda
-Esquecimento em idosos nem sempre é demência e sempre merece escuta. Este conteúdo educativo explica, de forma geral, por que ouvir a pessoa idosa e quem convive com ele ajuda, como a rotina mostra o impacto do esquecimento, que testes breves rastreiam e não diagnosticam, e que mudança brusca de comportamento pode ser delirium e pede atendimento. A avaliação e a conduta são do profissional de saúde, de forma individualizada. Ideias ou planos de se machucar, surto com perda de contato com a realidade, agitação intensa ou incapacidade total de se cuidar pedem emergência: SAMU, 192, ou pronto atendimento; o CVV, 188, oferece apoio 24 horas. Orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais; não substitui a avaliação médica. Salve para ler depois e compartilhe com quem precisa. Para mentoria e consultoria em saúde mental, o link está no perfil.
+Esquecimento em pessoas idosas nem sempre é demência e sempre merece escuta. Este conteúdo educativo explica, de forma geral, por que ouvir a pessoa idosa e quem convive com ela ajuda, como a rotina mostra o impacto do esquecimento, que testes breves rastreiam e não diagnosticam, e que mudança brusca de comportamento pode ser delirium e pede atendimento. A avaliação e a conduta são do profissional de saúde, de forma individualizada. Ideias ou planos de se machucar, surto com perda de contato com a realidade, agitação intensa ou incapacidade total de se cuidar pedem emergência: SAMU, 192, ou pronto atendimento; o CVV, 188, oferece apoio 24 horas. Orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais; não substitui a avaliação médica. Salve para ler depois e compartilhe com quem precisa. Para mentoria e consultoria em saúde mental, o link está no perfil.
 🎧 Ouça o artigo narrado no Portal: https://drsaudemental.vercel.app/artigo/avaliacao-de-queixas-cognitivas-em-idosos-na-ubs-guia-pratic
 
 Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
@@ -82,18 +82,18 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 ## Reel / Vídeo (vertical 9:16, 30 s)
 
 **Trilha de fundo:** piano suave, -22 dB, com corte limpo no convite final.
-**Texto na tela (caixa mista):** "Esquecimento em idosos" → "Ouvir e investigar" → "Emergência: SAMU 192 · CVV 188"
+**Texto na tela (caixa mista):** "Esquecimento em pessoas idosas" → "Ouvir e investigar" → "Emergência: SAMU 192 · CVV 188"
 **Movimento (obrigatório):** nos 3 primeiros segundos, microanimação Lottie de um relógio de parede cujos ponteiros giram devagar em luz suave, sem sustos nem piscadas; no meio, revelação das frases com GSAP em linha do tempo, em fade calmo; no fecho, elemento 3D leve em Three.js de uma janela com luz âmbar, com alternativa estática. Respeitar `prefers-reduced-motion`.
 **Direção visual:** abertura em 2D; meio em tipografia sobre fundo calmo, sem pessoas e sem imagens de conflito; fecho em 3D com luz âmbar.
 
 ### Roteiro de narração
 - 0-3s, gancho: "Esquecimentos frequentes em uma pessoa idosa: o que fazer?"
-- 4-12s: "Conteúdo educativo. Ouça a pessoa idosa e quem convive com ele. Observe a rotina: finanças, remédios, compras."
+- 4-12s: "Conteúdo educativo. Ouça a pessoa idosa e quem convive com ela. Observe a rotina: finanças, remédios, compras."
 - 13-22s: "Testes breves rastreiam, mas não diagnosticam. Mudança brusca de comportamento pode ser delirium: SAMU 192."
 - 23-27s: "Ideias de se machucar, surto ou agitação intensa: SAMU, 192. Apoio emocional: CVV, 188."
 - 28-30s, convite: "Ouça o artigo narrado no Portal, pelo link do perfil."
 
-**Legenda:** Esquecimento em idosos: ouvir, observar a rotina e procurar avaliação. Conteúdo educativo, orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais. Emergência: SAMU 192. Apoio: CVV 188. Para mentoria, o link está no perfil.
+**Legenda:** Esquecimento em pessoas idosas: ouvir, observar a rotina e procurar avaliação. Conteúdo educativo, orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais. Emergência: SAMU 192. Apoio: CVV 188. Para mentoria, o link está no perfil.
 🎧 Ouça o artigo narrado no Portal: https://drsaudemental.vercel.app/artigo/avaliacao-de-queixas-cognitivas-em-idosos-na-ubs-guia-pratic
 **Hashtags extras:** #saudemental #residenciamedica
 
@@ -151,13 +151,13 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 ## YouTube
 
 **Short 1 (vertical 9:16, até 60 s)**
-- **Título:** Esquecimento em idosos: o que fazer
+- **Título:** Esquecimento em pessoas idosas: o que fazer
 - **Gancho:** Esquecimentos frequentes em uma pessoa idosa: o que fazer?
 - **Desenvolvimento:** Ouça a pessoa idosa e quem convive. Testes breves rastreiam, mas não diagnosticam. Mudança brusca pode ser delirium: SAMU 192. Conteúdo educativo.
 - **CTA:** Emergência: SAMU 192. Apoio: CVV 188.
 - **Movimento (3 s iniciais):** microanimação Lottie de um relógio de parede cujos ponteiros giram devagar em luz suave, sem sustos nem piscadas.
 - **Tags:** esquecimento, idosos, memória, atenção primária, demência
-- **Descrição:** Esquecimento em idosos, em conteúdo educativo. Não faz diagnóstico nem prescreve. Em crise: CVV 188 / SAMU 192.
+- **Descrição:** Esquecimento em pessoas idosas, em conteúdo educativo. Não faz diagnóstico nem prescreve. Em crise: CVV 188 / SAMU 192.
 
 **Short 2 (vertical 9:16, até 60 s)**
 - **Título:** Esquecimento, delirium ou depressão
@@ -171,12 +171,12 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 **Vídeo longo (16:9, 8 a 12 min)**
 - **Título:** Avaliação de queixas cognitivas em idosos na UBS
 - **Tags:** esquecimento, idosos, memória, demência, delirium, depressão, atenção primária, residência médica
-- **Descrição:** Esquecimento em idosos, em conteúdo educativo: escuta, funcionalidade, testes breves, diferenças entre delirium, demência e depressão e sinais de alerta. Não faz diagnóstico, não prescreve e não substitui a avaliação médica individualizada. Orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais; nenhuma medicação deve ser iniciada, trocada ou suspensa sem orientação médica. Em crise: CVV 188 / SAMU 192. Referências no artigo do Portal (PubMed: PMID 34255351, 26760674, 32096858, 29923184, 25274571).
+- **Descrição:** Esquecimento em pessoas idosas, em conteúdo educativo: escuta, funcionalidade, testes breves, diferenças entre delirium, demência e depressão e sinais de alerta. Não faz diagnóstico, não prescreve e não substitui a avaliação médica individualizada. Orientação geral, que respeita os protocolos hospitalares, do Pronto Atendimento (PA) e da rede de saúde locais; nenhuma medicação deve ser iniciada, trocada ou suspensa sem orientação médica. Em crise: CVV 188 / SAMU 192. Referências no artigo do Portal (PubMed: PMID 34255351, 26760674, 32096858, 29923184, 25274571).
 - **Capítulos:** 0:00 Introdução · 1:30 Ouvir a pessoa idosa e a família · 3:00 Funcionalidade e testes breves · 5:00 Súbito ou gradual · 6:30 Sinais de alerta · 8:00 Sinais de gravidade
 
 | Tempo | Bloco | Fala | B-roll | Texto na tela |
 |---|---|---|---|---|
-| 0:00-0:30 | Gancho | Quando uma pessoa idosa queixa esquecimento, a família se preocupa. Conteúdo educativo. Conteúdo educativo. | Mesa com óculos e relógio de parede, em 2D suave, sem pessoas. | Esquecimento em idosos |
+| 0:00-0:30 | Gancho | Quando uma pessoa idosa queixa esquecimento, a família se preocupa. Conteúdo educativo. Conteúdo educativo. | Mesa com óculos e relógio de parede, em 2D suave, sem pessoas. | Esquecimento em pessoas idosas |
 | 0:30-1:30 | Promessa honesta | Neste vídeo, vamos ver como ouvir, o que observar, como diferenciar causas e quando é urgente. Não faz diagnóstico e não substitui a avaliação médica individualizada. | Gráficos 2D simples. | O que veremos |
 | 1:30-4:30 | Ouvir a pessoa idosa e a família | Ouça a pessoa idosa e um familiar, e observe a rotina: finanças, remédios, compras. | Mesa com óculos e relógio de parede, em 2D suave, sem pessoas. | Ouvir a pessoa idosa e a família |
 | 4:30-6:30 | Súbito ou gradual | Testes breves rastreiam, mas não diagnosticam. Mudança brusca pode ser delirium; perda gradual sugere outro caminho; apatia pode ser depressão. | Ícones simples, sem logotipos. | Súbito ou gradual |
