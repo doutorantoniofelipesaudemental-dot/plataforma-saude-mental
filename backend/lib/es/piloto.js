@@ -1,19 +1,19 @@
 /**
  * Piloto de tradução para espanhol (es-419), 10 artigos. Ordem de 09/11/2026, 23:35 (item 5).
  * NADA vai ao ar enquanto ES_PILOTO_ATIVO não for 'true' (padrão: desligado). Páginas com noindex,
- * fora do sitemap, sem redirecionamento automático. Textos fixos pendentes de aprovação do Dr. Antônio Felipe.
+ * fora do sitemap, sem redirecionamento automático. Textos fixos APROVADOS pelo Dr. Antônio Felipe (ordem 09/12/2026, 21:00).
  */
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Aviso de crise em espanhol: texto PENDENTE de aprovação (ordem 09/11, item 5). Único lugar onde ele fica.
-const CRISE_ES = 'Si estás en crisis o con pensamientos de muerte, llama al número de emergencias de tu país. En Brasil: CVV 188 · SAMU 192.';
+// Aviso de crise em espanhol: APROVADO pelo Dr. (ordem 09/12/2026, 21:00). Único lugar onde ele fica.
+const CRISE_ES = 'Si estás en crisis o con pensamientos de muerte: en Brasil, llama al CVV 188 (gratuito, 24 horas) o al SAMU 192. Si estás en otro país, llama al número de emergencias local.';
 
-// Identificação de 5 linhas em espanhol: texto PENDENTE de aprovação.
+// Identificação de 5 linhas em espanhol: APROVADA pelo Dr. (ordem 09/12/2026, 21:00). Terceira pessoa.
 const IDENTIFICACAO_ES = [
   'Dr. Antônio Felipe — Médico — CRM-BA 41322',
   'Especialista en Medicina de Familia y Comunidad — RQE 26638',
-  'Ejerzo en Pronto Atendimento Psiquiátrico (PAP) y Atención Primaria de Salud (APS)',
+  'Actúa en Pronto Atendimiento Psiquiátrico (PAP) y en Atención Primaria de Salud (APS)',
   'Posgrados en Psiquiatría, Salud Mental, Atención Psicosocial, Terapia Cognitivo-Conductual, Neuropsicología y Medicina del Trabajo',
   'NO ESPECIALISTA',
 ];
