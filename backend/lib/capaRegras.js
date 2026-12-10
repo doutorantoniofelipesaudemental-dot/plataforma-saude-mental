@@ -20,6 +20,7 @@ const FUNDOS_BANIDOS = [
   '05-05-169', // tempestade, figuras e mãos no parapeito
   '04-01-169', // pessoa em primeiro plano
   '04-03-169', // escritório com pessoas ao fundo
+  '06-01-169', // cama com peixe azul de brinquedo (ordem 09/12 23:05)
 ];
 
 // Só proibidos nos temas sensíveis (objetos de criança, camas, mar).
