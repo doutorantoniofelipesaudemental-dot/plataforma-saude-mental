@@ -32,7 +32,7 @@ test('nenhum texto do piloto oferece consulta, agendamento ou mensageria', () =>
 });
 
 test('aviso de crise e identificação ES estão isolados em constantes (pendentes)', () => {
-  assert.match(CRISE_ES, /CVV 188 · SAMU 192/);
+  assert.equal(CRISE_ES, 'Si estás en crisis o con pensamientos de muerte: en Brasil, llama al CVV 188 (gratuito, 24 horas) o al SAMU 192. Si estás en otro país, llama al número de emergencias local.');
   assert.equal(IDENTIFICACAO_ES.length, 5);
   assert.equal(IDENTIFICACAO_ES[4], 'NO ESPECIALISTA');
 });
