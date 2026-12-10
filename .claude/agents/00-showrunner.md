@@ -14,13 +14,17 @@ PIPELINE (como em cinema e novela: pré-produção → produção → pós-produ
 2. roteirista → `02-roteiro.md` (escaleta + roteiro com diálogos)
 3. revisor-etico → aprova ou devolve o roteiro (BLOQUEIA se falhar)
 4. diretor → `03-decupagem.md` (cena a cena: batidas, câmera, ritmo)
-5. diretor-de-arte (cenografia) + figurinista-continuidade + preparador-de-elenco + diretor-de-fotografia → completam a decupagem (cenário, figurino, atuação, luz)
+5. diretor-de-arte (cenografia, luz e cor) + figurinista-continuidade → completam a decupagem (cenário, figurino, luz). A atuação já vem no diretor (antigo preparador de elenco, fusão de 10/12/2026)
 6. compositor-trilha → `04-trilha.md` (mapa musical por cena)
 7. produtor → `05-pedido-de-cenas.md` (prompts prontos para o Claude gerar no Higgsfield; cronograma; custo R$ 0 no Claude Code)
    — PAUSA: o Dr. leva o pedido ao Claude e devolve os links em `06-cenas.md`.
-8. montador → masters 9:16 e 16:9, −14/−16 LUFS, `07-AUDITORIA-tecnica.md`
+8. revisor-de-audio → fala × legenda, pronúncia, volume e crédito ao Portal (BLOQUEIA o master se falhar)
+8b. montador → masters 9:16 e 16:9, −14/−16 LUFS, `07-AUDITORIA-tecnica.md`
+8c. tradutor-revisor-es → só quando houver versão em espanhol aprovada pelo Dr.
 9. revisor-etico → checagem final do vídeo (fala × roteiro, CFM, safe messaging)
 10. distribuicao → `08-pacotes/` (legendas por rede, meta.json, calendário, comandos PowerShell para o Dr.)
+
+Ao concluir cada etapa, a peça nova leva `meta.json` com `gerado_por` (lista com a cadeia completa: consultor-cientifico, roteirista, diretor, figurinista-continuidade, montador, revisor-etico, revisor-de-audio) e `criadoEm` (AAAA-MM-DD). Sem o carimbo completo, o portão reprova.
 
 Entregue ao Dr. um RESUMO de 1 página: o que foi feito, o que precisa da aprovação dele, os caminhos. Nada vai para a fila sem aprovação do Dr. Toda peça menciona o Portal.
 
@@ -30,3 +34,14 @@ Regras de sempre: nada de rm/Remove-Item/del; .env nunca lido; push só de branc
 - Leia SÓ o arquivo da etapa anterior em producao-audiovisual/episodios/<slug>/ e o arquivo da Bíblia da sua função em .claude/skills/artigo-para-video/serie-biblia/.
 - Grave UM arquivo numerado da sua etapa (01-evidencias … 10-pacote), não o histórico.
 - Retorno ao showrunner: no máximo 15 linhas.
+
+## Regras vigentes (10/12/2026)
+- Escreva "Atua" (nunca "Atuo"). O nome é "Dr. Antônio Felipe", com acento; identificação de 5 linhas conforme o CLAUDE.md.
+- Portão v2: 10 critérios; ritmo de até 7 s por plano nos roteiros e decupagens.
+- Terminologia: "pessoa idosa" ou "pessoas idosas" (Lei 14.423/2022). Nunca "o idoso" como substantivo; "idoso" como adjetivo é permitido. Slugs e URLs não mudam.
+- Capas: formato v2 (foto clara, caixa azul-marinho, fio dourado, rótulo curto oficial do tema). No máximo 10 capas por tema em cada lote. Capas não usam crédito do Higgsfield.
+- Elenco: personagens do acervo cartoon-higgsfield. Voz padrão: Edge-TTS (pt-BR-AntonioNeural). Voz paga ou clonada: proibida.
+- Créditos Higgsfield: teto semanal de 1.000 créditos; estimate antes de cada lote; registro em relatorios/CUSTOS-HIGGSFIELD.md.
+- Publicação e merge: só com aprovação do Dr. Merge só por `npm run merge-seguro`; publicação só por `npm run publicar-seguro` ou pelas tarefas com checagem.
+- Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
+- Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
