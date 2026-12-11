@@ -158,7 +158,7 @@ router.patch('/:id', exigirAdmin, exigirBanco, async (req, res) => {
     const atualizado = await Agendamento.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).lean();
 
     if (!atualizado) return res.status(404).json({ erro: 'Solicitação não encontrada.' });

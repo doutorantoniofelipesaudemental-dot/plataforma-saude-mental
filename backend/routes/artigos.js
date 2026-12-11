@@ -80,7 +80,7 @@ router.get('/:slug', exigirBanco, async (req, res) => {
     // visita — as visualizações ordenam a fila de publicação (lib/robos.js).
     const artigo = ehRobo(req.get('user-agent'))
       ? await Artigo.findOne(filtro).lean()
-      : await Artigo.findOneAndUpdate(filtro, { $inc: { visualizacoes: 1 } }, { new: true }).lean();
+      : await Artigo.findOneAndUpdate(filtro, { $inc: { visualizacoes: 1 } }, { returnDocument: 'after' }).lean();
 
     if (!artigo) return res.status(404).json({ erro: 'Artigo não encontrado.' });
 
@@ -235,7 +235,7 @@ router.put('/:slug', exigirAdmin, exigirBanco, async (req, res) => {
     const antes = await Artigo.findOne({ slug: req.params.slug }).select('status').lean();
 
     const artigo = await Artigo.findOneAndUpdate({ slug: req.params.slug }, dados, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }).lean();
 
