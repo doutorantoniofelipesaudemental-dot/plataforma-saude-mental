@@ -154,7 +154,14 @@ async function triplaChecagem() {
     etapas.push({ nome: '2b. Endpoints da API do YouTube (só os do formulário)', ok: violacoes.length === 0, detalhe: violacoes.length ? violacoes.slice(0, 5).map((v) => `${v.arquivo}:${v.linha} ${v.endpoint}`).join('; ') : `${arquivos.length} arquivos, 0 fora da lista`, itens: violacoes });
     if (violacoes.length) encerrar(false);
   }
-  // 2c. Lotes de reescrita: HTML → MDX compila (pega tag quebrada antes do merge; ordem do Dr. 22/11/2026).
+  // 2d. Carimbo gerado_por nas peças novas da série (ordem 09/12/2026, 21:00 e 22:00).
+  {
+    const { verificarCarimbos } = require('./lib/carimbosGeracao');
+    const r = verificarCarimbos({ raiz: RAIZ });
+    r.falhas.slice(0, 30).forEach((x) => console.log('  ✗ carimbo: ' + x));
+    etapas.push({ nome: '2d. Carimbos gerado_por (peças novas)', ok: r.falhas.length === 0, detalhe: r.falhas.length ? `${r.falhas.length} falha(s)` : `${r.novas.length} peça(s) nova(s), 0 falhas`, itens: r.falhas });
+    if (r.falhas.length) encerrar(false);
+  }  // 2c. Lotes de reescrita: HTML → MDX compila (pega tag quebrada antes do merge; ordem do Dr. 22/11/2026).
   comando('2c. Lotes de reescrita (HTML → MDX)', process.execPath, [path.join(RAIZ, 'backend', 'tools', 'validar-lotes-reescrita.js')]);
   if (!soChecagem) {
     comando('3. Build', NPM, ['run', 'build']);
