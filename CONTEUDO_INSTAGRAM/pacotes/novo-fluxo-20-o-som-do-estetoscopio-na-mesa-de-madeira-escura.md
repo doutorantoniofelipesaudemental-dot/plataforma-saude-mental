@@ -155,12 +155,12 @@ Narrativa composta: personagens e situações fictícios, inspirados em vivênci
 - **Desenvolvimento:** Na experiência do narrador, a solidão prolongada pode vir junto de dores no corpo, e a avaliação clínica e a escuta caminham juntas. Narrativa composta.
 - **CTA:** Procure o pronto atendimento ou o SAMU, 192, se houver aperto no peito, falta de ar ou piora súbita.
 - **Movimento (3 s iniciais):** elemento 3D leve em Three.js com transição suave, com alternativa estática.
-- **Tags:** solidão, terceira idade, dor no corpo, acolhimento, atenção primária
+- **Tags:** solidão, pessoa idosa, dor no corpo, acolhimento, atenção primária
 - **Descrição:** Avaliação clínica e escuta andam juntas, em uma crônica composta sobre dores no corpo e solidão. Aperto no peito, falta de ar ou piora súbita pedem avaliação imediata. Em crise: CVV 188 / SAMU 192.
 
 **Vídeo longo (16:9, 8 a 12 min)**
 - **Título:** A escuta sensível na Atenção Primária e a dor no corpo
-- **Tags:** atenção primária, escuta sensível, saúde mental, vínculo, prática clínica, solidão, terceira idade, acolhimento
+- **Tags:** atenção primária, escuta sensível, saúde mental, vínculo, prática clínica, solidão, pessoa idosa, acolhimento
 - **Descrição:** Uma crônica composta sobre uma idosa com dores pelo corpo e solidão, a avaliação clínica e o valor da escuta na Atenção Primária. Tema sensível. A história não ensina a descartar dor no peito: aperto ou dor no peito, falta de ar ou piora súbita pedem avaliação imediata.
 - **Capítulos:** 0:00 Introdução e o som do estetoscópio · 2:30 A queixa e a avaliação · 5:00 O valor da escuta · 8:00 Considerações finais
 

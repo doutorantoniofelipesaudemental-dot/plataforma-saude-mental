@@ -87,7 +87,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 **Direção visual:** abertura em 2D; meio em tipografia sobre fundo calmo, sem pessoas e sem imagens de conflito; fecho em 3D com luz âmbar.
 
 ### Roteiro de narração
-- 0-3s, gancho: "Idoso com tonturas ou quedas? Os remédios entram na conversa."
+- 0-3s, gancho: "Pessoa idosa com tonturas ou quedas? Os remédios entram na conversa."
 - 4-12s: "Conteúdo educativo. Remédios para dormir, ansiedade e humor podem aumentar o risco de queda. Leve todas as caixas à consulta."
 - 13-22s: "Levante com calma e deixe a casa mais segura. A revisão é feita com o médico, aos poucos, nunca por conta própria."
 - 23-27s: "Ideias de se machucar, surto ou agitação intensa: SAMU, 192. Apoio emocional: CVV, 188."
@@ -152,7 +152,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 **Short 1 (vertical 9:16, até 60 s)**
 - **Título:** Quedas em idosos e remédios
-- **Gancho:** Idoso com tonturas ou quedas? Os remédios entram na conversa.
+- **Gancho:** Pessoa idosa com tonturas ou quedas? Os remédios entram na conversa.
 - **Desenvolvimento:** Leve todas as caixas à consulta, levante com calma e deixe a casa mais segura. A revisão é com o médico. Conteúdo educativo.
 - **CTA:** Emergência: SAMU 192. Apoio: CVV 188.
 - **Movimento (3 s iniciais):** microanimação Lottie de uma luz suave que se acende devagar em uma sala tranquila, sem sustos nem piscadas.
@@ -161,7 +161,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 **Short 2 (vertical 9:16, até 60 s)**
 - **Título:** Casa mais segura
-- **Gancho:** Como deixar a casa mais segura para um idoso?
+- **Gancho:** Como deixar a casa mais segura para uma pessoa idosa?
 - **Desenvolvimento:** Boa iluminação, sem tapetes soltos e com barras no banheiro. Levantar à noite com calma.
 - **CTA:** Emergência: SAMU 192. Apoio: CVV 188.
 - **Movimento (3 s iniciais):** revelação com GSAP de ícones simples, em fade calmo.

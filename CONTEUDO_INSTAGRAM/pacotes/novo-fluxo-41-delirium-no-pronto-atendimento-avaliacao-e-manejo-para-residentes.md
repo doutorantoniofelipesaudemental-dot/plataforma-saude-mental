@@ -106,7 +106,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 | # | Texto | Recurso |
 |---|---|---|
 | 1 | Conteúdo educativo, orientação geral. Tema sensível. Emergência: SAMU 192. Apoio: CVV 188. Você sabe identificar uma mudança brusca de comportamento em alguém da sua família? Não conte casos pessoais. | Enquete: Sei / Quero saber mais |
-| 2 | Verdadeiro ou falso: a confusão que surge de repente em um idoso é sempre normal da idade. | Teste: Verdadeiro / Falso (resposta: falso; mudança aguda pede avaliação, porque pode ser delirium) |
+| 2 | Verdadeiro ou falso: a confusão que surge de repente em uma pessoa idosa é sempre normal da idade. | Teste: Verdadeiro / Falso (resposta: falso; mudança aguda pede avaliação, porque pode ser delirium) |
 | 3 | Verdadeiro ou falso: o relato de quem convive com a pessoa ajuda a equipe de saúde. | Teste: Verdadeiro / Falso (resposta: verdadeiro; saber como ela estava dias antes é uma pista importante) |
 | 4 | Ideias ou planos de se machucar, surto com perda de contato com a realidade ou agitação intensa: SAMU 192 ou pronto atendimento, agora. CVV 188 atende 24 horas. | Enquete: Já sei a quem recorrer / Quero ver os telefones de apoio |
 | 5 | Qual é a sua dúvida geral sobre confusão aguda em idosos? Mande a sua pergunta. Esta caixa não atende emergências: em crise, ligue 188 ou 192. | Caixa de perguntas protegida: qual é a sua dúvida geral sobre delirium? |

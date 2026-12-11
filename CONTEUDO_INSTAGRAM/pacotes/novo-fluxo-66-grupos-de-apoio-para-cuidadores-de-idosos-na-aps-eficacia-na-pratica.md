@@ -22,7 +22,7 @@ Pacote 66 do novo fluxo editorial (Linhas de Cuidado (Cuidadores & Professores))
 **Trilha de fundo:** piano suave, -22 dB.
 
 ### Slide 1: capa
-- **Texto:** "Cuidar de um familiar idoso sozinho pesa. Um grupo de apoio pode ser um bom começo."
+- **Texto:** "Cuidar de uma pessoa idosa sem apoio pesa. Um grupo de apoio pode ser um bom começo."
 - **Narração:** "Você não precisa carregar tudo."
 - **Direção visual:** (3D) duas xícaras sobre uma mesa com janela de luz suave, tons creme e âmbar, sem pessoas.
 
@@ -87,7 +87,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 **Direção visual:** abertura em 2D; meio em tipografia sobre fundo calmo, sem pessoas e sem imagens de conflito; fecho em 3D com luz âmbar.
 
 ### Roteiro de narração
-- 0-3s, gancho: "Cuidar de um idoso sozinho pesa. Já pensou em um grupo de apoio?"
+- 0-3s, gancho: "Cuidar de uma pessoa idosa sem apoio pesa. Já pensou em um grupo de apoio?"
 - 4-12s: "Conteúdo educativo. Na unidade de saúde, um grupo de apoio para cuidadores é um espaço seguro de escuta e de troca com quem vive algo parecido."
 - 13-22s: "Pergunte à equipe se há grupo na sua unidade. Falar alivia, e pausas são necessidade, não egoísmo."
 - 23-27s: "Ideias de se machucar, surto ou agitação intensa: SAMU, 192. Apoio emocional: CVV, 188."
@@ -152,7 +152,7 @@ Se precisar de apoio: CVV 188 (ligação gratuita, 24h) · SAMU 192
 
 **Short 1 (vertical 9:16, até 60 s)**
 - **Título:** Grupo de apoio para quem cuida de idosos
-- **Gancho:** Cuidar de um idoso sozinho pesa. Já pensou em um grupo de apoio?
+- **Gancho:** Cuidar de uma pessoa idosa sem apoio pesa. Já pensou em um grupo de apoio?
 - **Desenvolvimento:** Espaço seguro de escuta e troca com quem vive algo parecido. Pergunte à equipe da sua unidade. Conteúdo educativo.
 - **CTA:** Emergência: SAMU 192. Apoio: CVV 188.
 - **Movimento (3 s iniciais):** microanimação Lottie de duas xícaras que se aproximam devagar em luz suave, sem sustos nem piscadas.
