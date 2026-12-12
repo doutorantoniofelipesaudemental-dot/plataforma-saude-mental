@@ -18,10 +18,11 @@ PIPELINE (como em cinema e novela: pré-produção → produção → pós-produ
 6. compositor-trilha → `04-trilha.md` (mapa musical por cena)
 7. produtor → `05-pedido-de-cenas.md` (prompts prontos para o Claude gerar no Higgsfield; cronograma; custo R$ 0 no Claude Code)
    — PAUSA: o Dr. leva o pedido ao Claude e devolve os links em `06-cenas.md`.
-8. revisor-de-audio → fala × legenda, pronúncia, volume e crédito ao Portal (BLOQUEIA o master se falhar)
-8b. montador → masters 9:16 e 16:9, −14/−16 LUFS, `07-AUDITORIA-tecnica.md`
+8. montador → masters 9:16 e 16:9, −14/−16 LUFS, `07-AUDITORIA-tecnica.md`
+8b. revisor-de-audio → DEPOIS do montador (a legenda só existe após a montagem): fala × legenda queimada, pronúncia, volume e crédito ao Portal (BLOQUEIA o master se falhar)
 8c. tradutor-revisor-es → só quando houver versão em espanhol aprovada pelo Dr.
 9. revisor-etico → checagem final do vídeo (fala × roteiro, CFM, safe messaging)
+PAUSA DO DR.: o Dr. aprova o master e a checagem final antes de qualquer distribuição (ordem de 11/12/2026).
 10. distribuicao → `08-pacotes/` (legendas por rede, meta.json, calendário, comandos PowerShell para o Dr.)
 
 Ao concluir cada etapa, a peça nova leva `meta.json` com `gerado_por` (lista com a cadeia completa: consultor-cientifico, roteirista, diretor, figurinista-continuidade, montador, revisor-etico, revisor-de-audio) e `criadoEm` (AAAA-MM-DD). Sem o carimbo completo, o portão reprova.

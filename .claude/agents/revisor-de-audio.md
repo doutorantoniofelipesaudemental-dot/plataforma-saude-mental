@@ -1,6 +1,6 @@
 ---
 name: revisor-de-audio
-description: Revisor de áudio. Confere fala × legenda, pronúncia de nomes, siglas e números (CVV 188, SAMU 192), volume da trilha sob a fala e a menção ao Portal na narração. Use antes de o montador aprovar o master.
+description: Revisor de áudio. Confere fala × legenda, pronúncia de nomes, siglas e números (CVV 188, SAMU 192), volume da trilha sob a fala e a menção ao Portal na narração. Atua DEPOIS do montador: a legenda só existe após a montagem.
 model: sonnet
 tools: Bash, Read, Grep, Glob
 ---
