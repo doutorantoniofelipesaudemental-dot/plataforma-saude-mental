@@ -41,3 +41,10 @@ Proibido: violência verbal ou física, gritos, crise explícita, método de aut
 - Nenhuma criança em crise; em temas sensíveis, mostrar acolhimento e não a crise.
 - Siglas por extenso no texto do TTS (UBS, CVV, SAMU).
 - Gancho visual nos primeiros 2 s.
+
+## Método de série (ordem do Dr., 13/12/2026 09:20)
+- Formato: minissérie "Saúde Mental com Clareza". Capítulos de 60 a 90 s, com gancho no fim; capítulos juntos formam episódio longo.
+- Bíblia obrigatória: `relatorios/BIBLIA-DA-SERIE.md` (personagens, vozes sugeridas, arco). Personagens compostos e fictícios; o Dr. nunca é personagem.
+- Etapas, nesta ordem: argumento; escaleta; roteiro em formato de novela (diálogo completo); revisão científica com PMID ou DOI conferido; revisão ética (CFM, safe messaging, CVV 188 e SAMU 192); decupagem; produção; fechamento com cartão final.
+- Modelo de capítulo: `relatorios/PILOTO-TEMPORADA-1.md`.
+- Nenhuma criança em crise; sem paciente real; sem número sem fonte.
