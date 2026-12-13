@@ -27,14 +27,14 @@ const ALTERACOES = [
       { de: 'muitos idosos cresceram ouvindo', para: 'muitas pessoas idosas cresceram ouvindo', n: 1 },
       { de: 'entre os idosos', para: 'entre as pessoas idosas', n: 1 },
       { de: 'se o idoso disser que a vida', para: 'se a pessoa idosa disser que a vida', n: 1 },
-      { de: 'Na terceira idade, falas sobre morrer', para: 'Na pessoa idosa, falas sobre morrer', n: 1 },
+      { de: 'Na terceira idade, falas sobre morrer', para: 'Nessa fase da vida, falas sobre morrer', n: 1 },
     ],
   },
   {
     slug: 'envelhecimento-ativo-isolamento-social',
-    // "Termômetro de Isolamento e Bem-Estar na Terceira Idade" é nome de instrumento: fica como está (decisão do Dr.).
     trechos: [
-      { de: 'isolamento social na terceira idade como algo esperado', para: 'isolamento social na pessoa idosa como algo esperado', n: 1 },
+      { de: 'isolamento social na terceira idade como algo esperado', para: 'isolamento social de pessoas idosas como algo esperado', n: 1 },
+      { de: 'Termômetro de Isolamento e Bem-Estar na Terceira Idade', para: 'Termômetro de Isolamento e Bem-Estar da Pessoa Idosa', n: 1 },
       { de: 'declínio cognitivo na terceira idade', para: 'declínio cognitivo em pessoas idosas', n: 1 },
       { de: 'a saúde emocional na terceira idade merece', para: 'a saúde emocional da pessoa idosa merece', n: 1 },
       { de: 'saúde mental e isolamento social na terceira idade', para: 'saúde mental e isolamento social em pessoas idosas', n: 1 },
