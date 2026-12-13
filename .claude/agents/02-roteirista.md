@@ -33,3 +33,13 @@ Proibido: violência verbal ou física, gritos, crise explícita, método de aut
 - Publicação e merge: só com aprovação do Dr. Merge só por `npm run merge-seguro`; publicação só por `npm run publicar-seguro` ou pelas tarefas com checagem.
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
+
+## Regras da série "Saúde Mental com Clareza" (ordem do Dr., 13/12/2026)
+- Formato: minissérie com diálogo. Capítulo de 35 a 50 s, sem encher; pausas e silêncios contam a história; fechamento curto.
+- Um personagem fala por vez. Plano e contraplano. Sincronia labial com a fala.
+- Gancho do cap. 1: Rafael pergunta "Você vai comigo?" e Clara segura a mão dele; corte.
+- Clara: técnica de enfermagem, não grávida. Não usar a folha Livia para Clara.
+- Vozes escolhidas pelo Dr.: Clara=Nadine, Rafael=Fraser, Davi=Benji, Bia=Pixie, Vó Zezé=Alden, Dona Neide=Nora, Enf. Marcos=Julian, Dra. Júlia=Soraya. Voz paga ou clonada: proibida.
+- Crise: CVV 188 · SAMU 192 em toda fala sobre risco. Sem método, sem local. Nada de oferta de consulta.
+- Criança pode ser protagonista em cena protegida: sem violência, crise ou close em sofrimento; roteiro aprovado pelo Dr. antes de gerar.
+- Dúvida reversível: escolher a opção mais razoável, registrar no HANDOFF. Publicação, merge e gasto acima do teto precisam do Dr.
