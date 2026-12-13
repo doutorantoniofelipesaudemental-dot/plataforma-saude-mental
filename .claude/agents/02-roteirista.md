@@ -33,3 +33,11 @@ Proibido: violência verbal ou física, gritos, crise explícita, método de aut
 - Publicação e merge: só com aprovação do Dr. Merge só por `npm run merge-seguro`; publicação só por `npm run publicar-seguro` ou pelas tarefas com checagem.
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
+
+## Padrão pílula v2 (ordem do Dr., 13/12/2026 08:40)
+- Diálogo de 10 a 15 s entre dois personagens da família, mostrando como agir, com a fala-modelo: "Como você está se sentindo? Pode falar comigo. Eu vou com você à UBS ou, se for urgente, ao pronto atendimento."
+- Narração de 30 a 40 s com o que fazer, sinais de alerta e fonte (referência com PMID ou DOI conferido).
+- Fechamento com convite para enviar a alguém, CVV 188 e SAMU 192 quando couber, cartão final.
+- Nenhuma criança em crise; em temas sensíveis, mostrar acolhimento e não a crise.
+- Siglas por extenso no texto do TTS (UBS, CVV, SAMU).
+- Gancho visual nos primeiros 2 s.

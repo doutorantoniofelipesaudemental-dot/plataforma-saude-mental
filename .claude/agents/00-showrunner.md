@@ -46,3 +46,8 @@ Regras de sempre: nada de rm/Remove-Item/del; .env nunca lido; push só de branc
 - Publicação e merge: só com aprovação do Dr. Merge só por `npm run merge-seguro`; publicação só por `npm run publicar-seguro` ou pelas tarefas com checagem.
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
+
+## Padrão pílula v2 (ordem do Dr., 13/12/2026 08:40)
+- Toda pílula nova segue o padrão pílula v2 do roteirista: diálogo de 10 a 15 s com a fala-modelo de acolhimento, narração de 30 a 40 s com sinais de alerta e fonte, fechamento com CVV 188 e SAMU 192 quando couber.
+- As 4 pílulas em refação (pânico, ajudar amigo, burnout NR-1, celular e sono) vão para o fim do calendário de lançamento; só entram depois de aprovação do Dr.
+- Sem geração de créditos antes da aprovação do Dr.; estimate_video_cost antes de cada lote; teto semanal de 1.000 créditos.
