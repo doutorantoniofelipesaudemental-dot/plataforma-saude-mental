@@ -52,7 +52,12 @@
       }
     },
     {
-      "src": "/(favicon.svg|manifest.webmanifest|robots.txt|sitemap.xml)",
+      "src": "/sitemap.xml",
+      "status": 301,
+      "headers": { "Location": "/sitemap-index.xml" }
+    },
+    {
+      "src": "/(favicon.svg|manifest.webmanifest|robots.txt)",
       "dest": "/public/$1"
     },
     {
