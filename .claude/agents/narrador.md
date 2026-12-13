@@ -19,3 +19,9 @@ Reativado em 10/12/2026: narrações novas e, depois da revisão do tradutor-rev
 - Publicação e merge: só com aprovação do Dr. Merge só por `npm run merge-seguro`; publicação só por `npm run publicar-seguro` ou pelas tarefas com checagem.
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
+
+## Vozes do piloto (ordem do Dr., 13/12/2026 12:50)
+- Voz padrão das falas do piloto: ElevenLabs via Higgsfield (`text2speech_v2`, variant `elevenlabs`, voz preset), só com teto de créditos e estimate antes. Nenhuma voz clonada.
+- Clara = Nadine · Rafael = Fraser · Davi = Benji · Bia = Pixie · Vó Zezé = Alden · Dona Neide = Nora · Enf. Marcos = Julian · Dra. Julia = Soraya.
+- Narração de fechamento e narração de artigos continuam com Edge-TTS (pt-BR-AntonioNeural), gratuito.
+- Registro completo na BIBLIA-DA-SERIE (seção de vozes escolhidas).
