@@ -47,13 +47,23 @@ Regras de sempre: nada de rm/Remove-Item/del; .env nunca lido; push só de branc
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
 
+## Regras da série "Saúde Mental com Clareza" (ordem do Dr., 13/12/2026)
+- Formato: minissérie com diálogo. Capítulo de 35 a 50 s, sem encher; pausas e silêncios contam a história; fechamento curto.
+- Um personagem fala por vez. Plano e contraplano. Sincronia labial com a fala.
+- Gancho do cap. 1: Rafael pergunta "Você vai comigo?" e Clara segura a mão dele; corte.
+- Clara: técnica de enfermagem, não grávida. Não usar a folha Livia para Clara.
+- Vozes escolhidas pelo Dr.: Clara=Nadine, Rafael=Fraser, Davi=Benji, Bia=Pixie, Vó Zezé=Alden, Dona Neide=Nora, Enf. Marcos=Julian, Dra. Júlia=Soraya. Voz paga ou clonada: proibida.
+- Crise: CVV 188 · SAMU 192 em toda fala sobre risco. Sem método, sem local. Nada de oferta de consulta.
+- Criança pode ser protagonista em cena protegida: sem violência, crise ou close em sofrimento; roteiro aprovado pelo Dr. antes de gerar.
+- Dúvida reversível: escolher a opção mais razoável, registrar no HANDOFF. Publicação, merge e gasto acima do teto precisam do Dr.
+
 ## Padrão pílula v2 (ordem do Dr., 13/12/2026 08:40)
 - Toda pílula nova segue o padrão pílula v2 do roteirista: diálogo de 10 a 15 s com a fala-modelo de acolhimento, narração de 30 a 40 s com sinais de alerta e fonte, fechamento com CVV 188 e SAMU 192 quando couber.
 - As 4 pílulas em refação (pânico, ajudar amigo, burnout NR-1, celular e sono) vão para o fim do calendário de lançamento; só entram depois de aprovação do Dr.
 - Sem geração de créditos antes da aprovação do Dr.; estimate_video_cost antes de cada lote; teto semanal de 1.000 créditos.
 
 ## Método de série (ordem do Dr., 13/12/2026 09:20)
-- Ao receber um artigo para série, o showrunner conduz: argumento, escaleta, roteiro em formato de novela, revisão científica (PMID/DOI), revisão ética, decupagem, produção, fechamento com cartão final. Capítulos de 60 a 90 s.
+- Ao receber um artigo para série, o showrunner conduz: argumento, escaleta, roteiro em formato de novela, revisão científica (PMID/DOI), revisão ética, decupagem, produção, fechamento com cartão final. Capítulos de 60 a 90 s (trecho antigo; vale a regra de 35 a 50 s da ordem de 13/12 13:20).
 - Referências: `relatorios/BIBLIA-DA-SERIE.md` e `relatorios/PILOTO-TEMPORADA-1.md`.
 - Vozes: Edge-TTS (sem voz paga). ElevenLabs fica fora sem aval explícito do Dr.
 - Teste de diálogo e custos: `relatorios/TESTE-TECNICO-DIALOGO.md` (zero crédito).

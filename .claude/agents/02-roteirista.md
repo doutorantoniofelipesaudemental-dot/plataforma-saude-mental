@@ -34,6 +34,16 @@ Proibido: violência verbal ou física, gritos, crise explícita, método de aut
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
 
+## Regras da série "Saúde Mental com Clareza" (ordem do Dr., 13/12/2026)
+- Formato: minissérie com diálogo. Capítulo de 35 a 50 s, sem encher; pausas e silêncios contam a história; fechamento curto.
+- Um personagem fala por vez. Plano e contraplano. Sincronia labial com a fala.
+- Gancho do cap. 1: Rafael pergunta "Você vai comigo?" e Clara segura a mão dele; corte.
+- Clara: técnica de enfermagem, não grávida. Não usar a folha Livia para Clara.
+- Vozes escolhidas pelo Dr.: Clara=Nadine, Rafael=Fraser, Davi=Benji, Bia=Pixie, Vó Zezé=Alden, Dona Neide=Nora, Enf. Marcos=Julian, Dra. Júlia=Soraya. Voz paga ou clonada: proibida.
+- Crise: CVV 188 · SAMU 192 em toda fala sobre risco. Sem método, sem local. Nada de oferta de consulta.
+- Criança pode ser protagonista em cena protegida: sem violência, crise ou close em sofrimento; roteiro aprovado pelo Dr. antes de gerar.
+- Dúvida reversível: escolher a opção mais razoável, registrar no HANDOFF. Publicação, merge e gasto acima do teto precisam do Dr.
+
 ## Padrão pílula v2 (ordem do Dr., 13/12/2026 08:40)
 - Diálogo de 10 a 15 s entre dois personagens da família, mostrando como agir, com a fala-modelo: "Como você está se sentindo? Pode falar comigo. Eu vou com você à UBS ou, se for urgente, ao pronto atendimento."
 - Narração de 30 a 40 s com o que fazer, sinais de alerta e fonte (referência com PMID ou DOI conferido).
@@ -43,7 +53,7 @@ Proibido: violência verbal ou física, gritos, crise explícita, método de aut
 - Gancho visual nos primeiros 2 s.
 
 ## Método de série (ordem do Dr., 13/12/2026 09:20)
-- Formato: minissérie "Saúde Mental com Clareza". Capítulos de 60 a 90 s, com gancho no fim; capítulos juntos formam episódio longo.
+- Formato: minissérie "Saúde Mental com Clareza". Capítulos de 60 a 90 s, com gancho no fim (trecho antigo; vale a regra de 35 a 50 s da ordem de 13/12 13:20); capítulos juntos formam episódio longo.
 - Bíblia obrigatória: `relatorios/BIBLIA-DA-SERIE.md` (personagens, vozes sugeridas, arco). Personagens compostos e fictícios; o Dr. nunca é personagem.
 - Etapas, nesta ordem: argumento; escaleta; roteiro em formato de novela (diálogo completo); revisão científica com PMID ou DOI conferido; revisão ética (CFM, safe messaging, CVV 188 e SAMU 192); decupagem; produção; fechamento com cartão final.
 - Modelo de capítulo: `relatorios/PILOTO-TEMPORADA-1.md`.
