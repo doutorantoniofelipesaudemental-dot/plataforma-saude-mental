@@ -44,6 +44,16 @@ Vale para artigos, narração em áudio e série. Cinco blocos, nesta ordem:
 Bases: efeito Papageno (Niederkrotenthaler, Lancet Public Health 2022); OMS 2023 para mídia (histórias de superação); método Sabido de telenovela educativa (modelo positivo, personagem transicional, epílogo ligado aos serviços); #chatsafe (Orygen) para conteúdo de 12 a 25 anos.
 Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou local de suicídio; número sem fonte.
 
+## Regras da série "Saúde Mental com Clareza" (ordem do Dr., 13/12/2026)
+- Formato: minissérie com diálogo. Capítulo de 35 a 50 s, sem encher; pausas e silêncios contam a história; fechamento curto.
+- Um personagem fala por vez. Plano e contraplano. Sincronia labial com a fala.
+- Gancho do cap. 1: Rafael pergunta "Você vai comigo?" e Clara segura a mão dele; corte.
+- Clara: técnica de enfermagem, não grávida. Não usar a folha Livia para Clara.
+- Vozes escolhidas pelo Dr.: Clara=Nadine, Rafael=Fraser, Davi=Benji, Bia=Pixie, Vó Zezé=Alden, Dona Neide=Nora, Enf. Marcos=Julian, Dra. Júlia=Soraya. Voz paga ou clonada: proibida.
+- Crise: CVV 188 · SAMU 192 em toda fala sobre risco. Sem método, sem local. Nada de oferta de consulta.
+- Criança pode ser protagonista em cena protegida: sem violência, crise ou close em sofrimento; roteiro aprovado pelo Dr. antes de gerar.
+- Dúvida reversível: escolher a opção mais razoável, registrar no HANDOFF. Publicação, merge e gasto acima do teto precisam do Dr.
+
 ## Padrão pílula v2 (ordem do Dr., 13/12/2026 08:40)
 - Diálogo de 10 a 15 s entre dois personagens da família, mostrando como agir, com a fala-modelo: "Como você está se sentindo? Pode falar comigo. Eu vou com você à UBS ou, se for urgente, ao pronto atendimento."
 - Narração de 30 a 40 s com o que fazer, sinais de alerta e fonte (referência com PMID ou DOI conferido).
