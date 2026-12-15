@@ -2,7 +2,7 @@
 # Uso:  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15"
 # Teste: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\vigia-sessao.ps1 -Ate "22:15" -MaxRodadas 1
 # Não usa --dangerously-skip-permissions: o modo "auto" configurado decide as permissões.
-# Travas: 2 rodadas seguidas com menos de 20 s = rodada vazia (para e registra em HANDOFF-CHAT.md);
+# Travas: 2 rodadas seguidas com menos de 20 s = rodada vazia (espera 30 min e tenta de novo, até a hora de parada; registra em HANDOFF-CHAT.md);
 # limite de uso na saída = para e registra o horário de liberação; 3 falhas seguidas = para.
 param(
     [Parameter(Mandatory = $true)][string]$Ate,
@@ -103,9 +103,12 @@ while ((Get-Date) -lt $limite) {
 
     if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 }
     if ($rodadas_vazias -ge 2) {
-        Write-Handoff "2 rodadas seguidas abaixo de 20 s (rodadas vazias; última rodada $rodada, $([int]$r.Duracao) s). Causa provável: pedido sem tarefa ou saída de erro. Vigia parado para não gastar o teto da noite."
-        $chamar_parada = $false
-        break
+        # Ordem do Dr. (13/12): em vez de encerrar, espera 30 min e tenta de novo até a hora de parada.
+        # Cada espera conta como uma rodada no teto da noite; o teto continua valendo.
+        Write-Handoff "2 rodadas seguidas abaixo de 20 s (última rodada $rodada, $([int]$r.Duracao) s). Aguardando 30 min e tentando de novo até $($limite.ToString('HH:mm'))."
+        $rodadas_vazias = 0
+        Start-Sleep -Seconds 1800
+        continue
     }
 
     if ($r.Codigo -ne 0) {
