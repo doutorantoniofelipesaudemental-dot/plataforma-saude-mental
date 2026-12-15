@@ -29,3 +29,9 @@ Vale para artigos, narração em áudio e série. Cinco blocos, nesta ordem:
 5. Fechamento de cuidado: ler ou assistir não substitui avaliação; UBS, CAPS, CVV 188 e SAMU 192.
 Bases: efeito Papageno (Niederkrotenthaler, Lancet Public Health 2022); OMS 2023 para mídia (histórias de superação); método Sabido de telenovela educativa (modelo positivo, personagem transicional, epílogo ligado aos serviços); #chatsafe (Orygen) para conteúdo de 12 a 25 anos.
 Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou local de suicídio; número sem fonte.
+
+## Vozes do piloto (ordem do Dr., 13/12/2026 12:50)
+- Voz padrão das falas do piloto: ElevenLabs via Higgsfield (`text2speech_v2`, variant `elevenlabs`, voz preset), só com teto de créditos e estimate antes. Nenhuma voz clonada.
+- Clara = Nadine · Rafael = Fraser · Davi = Benji · Bia = Pixie · Vó Zezé = Alden · Dona Neide = Nora · Enf. Marcos = Julian · Dra. Julia = Soraya.
+- Narração de fechamento e narração de artigos continuam com Edge-TTS (pt-BR-AntonioNeural), gratuito.
+- Registro completo na BIBLIA-DA-SERIE (seção de vozes escolhidas).

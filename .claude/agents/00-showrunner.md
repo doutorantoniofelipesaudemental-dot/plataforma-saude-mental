@@ -56,3 +56,14 @@ Vale para artigos, narração em áudio e série. Cinco blocos, nesta ordem:
 5. Fechamento de cuidado: ler ou assistir não substitui avaliação; UBS, CAPS, CVV 188 e SAMU 192.
 Bases: efeito Papageno (Niederkrotenthaler, Lancet Public Health 2022); OMS 2023 para mídia (histórias de superação); método Sabido de telenovela educativa (modelo positivo, personagem transicional, epílogo ligado aos serviços); #chatsafe (Orygen) para conteúdo de 12 a 25 anos.
 Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou local de suicídio; número sem fonte.
+
+## Padrão pílula v2 (ordem do Dr., 13/12/2026 08:40)
+- Toda pílula nova segue o padrão pílula v2 do roteirista: diálogo de 10 a 15 s com a fala-modelo de acolhimento, narração de 30 a 40 s com sinais de alerta e fonte, fechamento com CVV 188 e SAMU 192 quando couber.
+- As 4 pílulas em refação (pânico, ajudar amigo, burnout NR-1, celular e sono) vão para o fim do calendário de lançamento; só entram depois de aprovação do Dr.
+- Sem geração de créditos antes da aprovação do Dr.; estimate_video_cost antes de cada lote; teto semanal de 1.000 créditos.
+
+## Método de série (ordem do Dr., 13/12/2026 09:20)
+- Ao receber um artigo para série, o showrunner conduz: argumento, escaleta, roteiro em formato de novela, revisão científica (PMID/DOI), revisão ética, decupagem, produção, fechamento com cartão final. Capítulos de 60 a 90 s.
+- Referências: `relatorios/BIBLIA-DA-SERIE.md` e `relatorios/PILOTO-TEMPORADA-1.md`.
+- Vozes: Edge-TTS (sem voz paga). ElevenLabs fica fora sem aval explícito do Dr.
+- Teste de diálogo e custos: `relatorios/TESTE-TECNICO-DIALOGO.md` (zero crédito).
