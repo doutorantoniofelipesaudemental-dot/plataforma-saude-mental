@@ -20,6 +20,16 @@ Reativado em 10/12/2026: narrações novas e, depois da revisão do tradutor-rev
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
 
+## Padrão narrativo do Portal (decisão do Dr., 14/12/2026 18:15)
+Vale para artigos, narração em áudio e série. Cinco blocos, nesta ordem:
+1. Gancho pela emoção real: cena antes do conceito.
+2. Validação com esperança realista: lógica do "e", nunca do "mas"; fatores externos não são culpa do indivíduo.
+3. Virada pela narrativa, centrada em forças e vínculos, sem prometer facilidade nem cura.
+4. Microações: nomear a barreira real e dar 2 ou 3 passos pequenos com verbo de ação.
+5. Fechamento de cuidado: ler ou assistir não substitui avaliação; UBS, CAPS, CVV 188 e SAMU 192.
+Bases: efeito Papageno (Niederkrotenthaler, Lancet Public Health 2022); OMS 2023 para mídia (histórias de superação); método Sabido de telenovela educativa (modelo positivo, personagem transicional, epílogo ligado aos serviços); #chatsafe (Orygen) para conteúdo de 12 a 25 anos.
+Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou local de suicídio; número sem fonte.
+
 ## Vozes do piloto (ordem do Dr., 13/12/2026 12:50)
 - Voz padrão das falas do piloto: ElevenLabs via Higgsfield (`text2speech_v2`, variant `elevenlabs`, voz preset), só com teto de créditos e estimate antes. Nenhuma voz clonada.
 - Clara = Nadine · Rafael = Fraser · Davi = Benji · Bia = Pixie · Vó Zezé = Alden · Dona Neide = Nora · Enf. Marcos = Julian · Dra. Julia = Soraya.

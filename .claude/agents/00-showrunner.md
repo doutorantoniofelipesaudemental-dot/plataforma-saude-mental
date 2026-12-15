@@ -47,6 +47,16 @@ Regras de sempre: nada de rm/Remove-Item/del; .env nunca lido; push só de branc
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
 
+## Padrão narrativo do Portal (decisão do Dr., 14/12/2026 18:15)
+Vale para artigos, narração em áudio e série. Cinco blocos, nesta ordem:
+1. Gancho pela emoção real: cena antes do conceito.
+2. Validação com esperança realista: lógica do "e", nunca do "mas"; fatores externos não são culpa do indivíduo.
+3. Virada pela narrativa, centrada em forças e vínculos, sem prometer facilidade nem cura.
+4. Microações: nomear a barreira real e dar 2 ou 3 passos pequenos com verbo de ação.
+5. Fechamento de cuidado: ler ou assistir não substitui avaliação; UBS, CAPS, CVV 188 e SAMU 192.
+Bases: efeito Papageno (Niederkrotenthaler, Lancet Public Health 2022); OMS 2023 para mídia (histórias de superação); método Sabido de telenovela educativa (modelo positivo, personagem transicional, epílogo ligado aos serviços); #chatsafe (Orygen) para conteúdo de 12 a 25 anos.
+Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou local de suicídio; número sem fonte.
+
 ## Regras da série "Saúde Mental com Clareza" (ordem do Dr., 13/12/2026)
 - Formato: minissérie com diálogo. Capítulo de 35 a 50 s, sem encher; pausas e silêncios contam a história; fechamento curto.
 - Um personagem fala por vez. Plano e contraplano. Sincronia labial com a fala.
