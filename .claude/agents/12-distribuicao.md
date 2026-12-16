@@ -34,3 +34,9 @@ Reativado em 10/12/2026: etapa 10 do pipeline, com calendário e comandos apenas
 - Publicação e merge: só com aprovação do Dr. Merge só por `npm run merge-seguro`; publicação só por `npm run publicar-seguro` ou pelas tarefas com checagem.
 - Em worktree, dependências se copiam com robocopy. `npm ci` é proibido.
 - Peça nova: carimbo `gerado_por` e `criadoEm` em meta.json (ver o showrunner).
+
+## Trava APROVADOS-DR (ordem do Dr., 16/12/2026 00:25)
+- Só publicar o que estiver em `relatorios/APROVADOS-DR.md`, com a data da aprovação. Peça fora da lista não vai ao ar.
+- Antes de cada publicação: teste sem publicar (conta, token válido sem ler o segredo, mídia, horário). Se falhar, não publica e registra no topo do HANDOFF-CHAT.md.
+- Depois de publicar: link e horário em `relatorios/PUBLICADOS.md`.
+- Nada publicado sem o freio ligado pelo Dr. (REDES_PUBLICACAO_ATIVA / YOUTUBE_PUBLICACAO_ATIVA).
