@@ -45,6 +45,7 @@ const Artigo = require('../backend/models/Artigo');
 const RegistroPublicacao = require('../backend/models/RegistroPublicacao');
 const { lerAprovado, lerMetadadosVideo, renderizarSlides } = require('../backend/lib/carrosselAprovado');
 const { publicarCarrosselNoInstagram, publicarReelNoInstagram, publicarNoLinkedIn } = require('../backend/lib/socialPublisher');
+const { ehVideoDaRelease } = require('../backend/lib/redesV2/roteamento');
 const { inspecionarVideo, validarVideo, sha256Arquivo } = require('../backend/lib/videoRedes');
 const { enviarVideo, validarMetadados, credenciaisYoutube } = require('../backend/lib/youtube');
 const { estadoPausa, registrarTokenInvalido } = require('../backend/lib/tokenInstagram');
@@ -385,8 +386,9 @@ async function publicarVideo(slug, { tipo, peca, arquivo, confirmar, forcar = fa
   const md = fs.readFileSync(local.md, 'utf8');
 
   if (tipo === 'reel') {
-    // Decisão de 18/10/2026: Reels e Stories só na fila manual (o Dr. Antônio posta pelo celular); reavaliar após 30 dias.
-    return { slug, ok: false, motivo: 'Reels só na fila manual (decisão de 18/10/2026): use o arquivo pronto, a legenda e as instruções; nada é publicado pela Meta Graph' };
+    // Reel só automático com video_url da GitHub Release (meta.videoUrl[peca]); sem ele, fila manual (decisão de 18/10/2026).
+    const videoRelease = meta.videoUrl && meta.videoUrl[peca];
+    if (!ehVideoDaRelease(videoRelease)) return { slug, ok: false, motivo: 'Reels só na fila manual sem video_url da GitHub Release (decisão de 18/10/2026): use o arquivo pronto, a legenda e as instruções; nada é publicado pela Meta Graph' };
     // Reel também vai para o feed: mesma trava inversa da fila. YouTube não entra.
     const bloqueioFila = motivoJaPostadoPelaFila(artigo, { forcar });
     if (bloqueioFila) return { slug, ok: false, motivo: `Reel bloqueado: ${bloqueioFila}` };
@@ -400,8 +402,8 @@ async function publicarVideo(slug, { tipo, peca, arquivo, confirmar, forcar = fa
     if (pausa) return { slug, ok: false, motivo: `conta pausada: ${pausa.motivo}` };
     if (aguardar) return { slug, ok: false, motivo: `aguardando a cadência da conta: ${aguardar}` };
     try {
-      // Instagram Login (IGAA): só video_url público — o MP4 aprovado vai antes para o Blob.
-      const videoUrl = String(process.env.INSTAGRAM_ACCESS_TOKEN || '').startsWith('IGAA') ? await enviarVideoBlob(slug, peca, arquivo, hash) : null;
+      // Instagram Login (IGAA): só video_url público da GitHub Release (sem Blob).
+      const videoUrl = String(process.env.INSTAGRAM_ACCESS_TOKEN || '').startsWith('IGAA') ? videoRelease : null;
       const r = await publicarReelNoInstagram({ arquivo, videoUrl, legenda });
       meta.publicacao.videos[peca] = { rede: 'instagram', id: r.id, permalink: r.permalink, statusHttp: r.statusHttp, sha256: hash, em: new Date() };
       registrar({ rede: 'instagram', peca, status: 'publicado', statusHttp: r.statusHttp, id: r.id, permalink: r.permalink });
