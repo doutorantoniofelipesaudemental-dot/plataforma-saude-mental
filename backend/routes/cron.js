@@ -53,7 +53,8 @@ router.get('/publicar-agendados', exigirCron, exigirBanco, async (req, res) => {
 });
 
 /**
- * GET /api/cron/publicar-redes-v2 — diário (seg a sex, 08:00 de Salvador). Publica 1 post da fila NOVA de redes,
+ * GET /api/cron/publicar-redes-v2 — diário, 20:15 de Salvador (vercel.json: "15 23 * * *"; ordem do Dr., 16/12/2026).
+ * A Vercel pode disparar dentro da hora (variação do plano). Publica 1 post da fila NOVA de redes,
  * somente se a conferência completa passar (backend/lib/redesV2/fila.js). Respeita REDES_PUBLICACAO_ATIVA.
  */
 router.get('/publicar-redes-v2', exigirCron, exigirBanco, async (req, res) => {
