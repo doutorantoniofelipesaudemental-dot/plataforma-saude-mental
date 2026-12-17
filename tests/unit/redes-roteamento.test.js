@@ -58,12 +58,14 @@ test('publicador operacional: Reel e Story nunca tocam a Meta Graph; carrossel s
   } finally { global.fetch = antes; process.env.INSTAGRAM_ACCESS_TOKEN = env.t; process.env.INSTAGRAM_ACCOUNT_ID = env.c; }
 });
 
-test('o publicador automático da fila usa o roteamento e não referencia Reel nem Story', () => {
+test('o publicador automático da fila usa o roteamento; Reel só com video_url da Release; Story nunca', () => {
   const fila = ler('backend/lib/redesV2/fila.js');
   assert.match(fila, /rotaDaMidia\(post, config\)/);
   assert.match(fila, /status: 'fila-manual'/);
-  assert.doesNotMatch(fila, /publicarReelNoInstagram|STORIES|media_type: 'REELS'/);
-  // os cron jobs não chamam o publicador de Reel
+  // Reel só sai pelo caminho da Release (ordem do Dr. 16/12/2026); Story nunca
+  assert.match(fila, /publicarReelNoInstagram\(\{ arquivo: null, videoUrl: post\.videoUrl/);
+  assert.doesNotMatch(fila, /STORIES|media_type: 'REELS'/);
+  // os cron jobs não chamam o publicador de Reel diretamente
   assert.doesNotMatch(ler('backend/routes/cron.js'), /publicarReelNoInstagram/);
 });
 
