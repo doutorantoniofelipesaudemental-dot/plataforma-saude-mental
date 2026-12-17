@@ -10,8 +10,9 @@ const temCredencial = () => Boolean(process.env.INSTAGRAM_ACCESS_TOKEN && proces
 
 /** @param {{tipo:'carrossel'|'reel'|'story', legenda:string, imagensUrls?:string[], videoUrl?:string, arquivo?:string, imagemUrl?:string}} peca */
 async function publicar(peca, { simulado = true, carrosselLiberado = false } = {}) {
-  // Reel e Story NUNCA vão pela Meta Graph (decisão de 18/10/2026); carrossel só depois do teste supervisionado liberado.
-  const rota = rotaDaMidia({ tipo: peca.tipo, imagens: (peca.imagensUrls || []).length }, { carrosselLiberado });
+  // Story NUNCA vai pela Meta Graph (decisão de 18/10/2026); Reel só com video_url da GitHub Release (16/12/2026);
+  // carrossel só depois do teste supervisionado liberado.
+  const rota = rotaDaMidia({ tipo: peca.tipo, imagens: (peca.imagensUrls || []).length, videoUrl: peca.videoUrl }, { carrosselLiberado });
   if (rota.via === 'manual') return { rede: 'instagram', tipo: peca.tipo, filaManual: true, motivo: rota.motivo };
   if (simulado) return { rede: 'instagram', tipo: peca.tipo, simulado: true, id: `sim-ig-${Date.now()}` };
   if (!temCredencial()) return { rede: 'instagram', tipo: peca.tipo, bloqueado: 'sem credencial válida (INSTAGRAM_ACCESS_TOKEN/INSTAGRAM_ACCOUNT_ID)' };
