@@ -1,7 +1,7 @@
 {
   "versao": 2,
-  "lote": "1-4",
-  "data": "2026-12-15",
+  "lote": "1-8",
+  "data": "2026-12-18",
   "slugs": [
     "calor-extremo-trabalho-saude-mental",
     "depressao-infantil-sinais",
@@ -202,6 +202,25 @@
     "saude-mental-industria-chao-fabrica",
     "linguagem-inclusiva-saude-mental-empresa",
     "gestacao-maternidade-trabalho",
-    "diversidade-saude-mental-inclusao"
+    "diversidade-saude-mental-inclusao",
+    "reconciliacao-medicamentosa-idosos",
+    "nexo-causal-trabalho",
+    "manejo-paciente-violento-pa",
+    "laudo-psiquiatrico-previdenciario",
+    "estresse-ocupacional-vs-burnout",
+    "cuidado-colaborativo-psiquiatra-familia",
+    "comunicacao-mas-noticias-saude-mental",
+    "assedio-moral-identificacao",
+    "saude-mental-pilar-de-performance-liderancas",
+    "ansiedade-corporativa-sintomas-tratamento",
+    "alimentacao-consulta-medicos",
+    "redes-sociais-consulta-medicos",
+    "tempo-tela-consulta-medicos",
+    "jogos-online-consulta-medicos",
+    "jogos-online-criancas",
+    "rotina-criancas",
+    "alimentacao-criancas",
+    "redes-sociais-criancas",
+    "tempo-tela-criancas"
   ]
 }
