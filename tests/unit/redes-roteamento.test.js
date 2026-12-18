@@ -58,21 +58,24 @@ test('publicador operacional: Reel e Story nunca tocam a Meta Graph; carrossel s
   } finally { global.fetch = antes; process.env.INSTAGRAM_ACCESS_TOKEN = env.t; process.env.INSTAGRAM_ACCOUNT_ID = env.c; }
 });
 
-test('o publicador automático da fila usa o roteamento e não referencia Reel nem Story', () => {
+test('o publicador automático da fila usa o roteamento; Reel só com video_url da Release; Story nunca', () => {
   const fila = ler('backend/lib/redesV2/fila.js');
   assert.match(fila, /rotaDaMidia\(post, config\)/);
   assert.match(fila, /status: 'fila-manual'/);
-  assert.doesNotMatch(fila, /publicarReelNoInstagram|STORIES|media_type: 'REELS'/);
-  // os cron jobs não chamam o publicador de Reel
+  // Reel só sai pelo caminho da Release (ordem do Dr. 16/12/2026); Story nunca
+  assert.match(fila, /publicarReelNoInstagram\(\{ arquivo: null, videoUrl: post\.videoUrl/);
+  assert.doesNotMatch(fila, /STORIES|media_type: 'REELS'/);
+  // os cron jobs não chamam o publicador de Reel diretamente
   assert.doesNotMatch(ler('backend/routes/cron.js'), /publicarReelNoInstagram/);
 });
 
-test('bot de mídias: Reel só pela fila manual (a chamada à Meta Graph fica inalcançável)', () => {
+test('bot de mídias: Reel só com video_url da GitHub Release; sem ela, fila manual (Blob não é mais usado)', () => {
   const bot = ler('scripts/bot-publicar.js');
   const i = bot.indexOf("if (tipo === 'reel') {");
   assert.ok(i > 0);
-  assert.match(bot.slice(i, i + 700), /Reels só na fila manual \(decisão de 18\/10\/2026\)/);
-  assert.match(bot.slice(i, i + 700), /return \{ slug, ok: false/);
+  assert.match(bot.slice(i, i + 700), /if \(!ehVideoDaRelease\(videoRelease\)\) return \{ slug, ok: false/);
+  assert.match(bot.slice(i, i + 700), /Reels só na fila manual sem video_url da GitHub Release/);
+  assert.doesNotMatch(bot, /await enviarVideoBlob\(/);
 });
 
 test('teste do carrossel: só com a ordem escrita; liberar só depois do teste; nenhum freio é alterado', () => {
@@ -82,4 +85,26 @@ test('teste do carrossel: só com a ordem escrita; liberar só depois do teste; 
   assert.match(t, /sem validação aprovada em todos os posts/);
   assert.doesNotMatch(t, /process\.env\.[A-Z_]*PUBLICACAO_ATIVA\s*=[^=]/);
   assert.doesNotMatch(t, /REDES_PUBLICACAO_ATIVA\s*=\s*['"]?true/);
+});
+
+// Ordem do Dr. Antônio (16/12/2026): Reel automático SÓ com video_url da GitHub Release deste repositório.
+const URL_RELEASE = 'https://github.com/doutorantoniofelipesaudemental-dot/plataforma-saude-mental/releases/download/serie-t1-20261216/cap1-reels-9x16.mp4';
+test('Reel com video_url da GitHub Release: via Meta Graph; sem URL ou com outro host: fila manual', () => {
+  const { ehVideoDaRelease } = require('../../backend/lib/redesV2/roteamento');
+  assert.equal(rotaDaMidia({ tipo: 'reel', videoUrl: URL_RELEASE }).via, 'graph');
+  assert.equal(rotaDaMidia({ tipo: 'reel' }).via, 'manual');
+  assert.equal(rotaDaMidia({ tipo: 'reel', videoUrl: 'https://exemplo.com/v.mp4' }).via, 'manual');
+  assert.equal(rotaDaMidia({ tipo: 'reel', videoUrl: URL_RELEASE.replace('.mp4', '.mov') }).via, 'manual');
+  assert.equal(ehVideoDaRelease(URL_RELEASE), true);
+  assert.equal(ehVideoDaRelease('https://github.com/outro/repo/releases/download/t/a.mp4'), false);
+});
+
+test('Story continua SEMPRE fila manual, mesmo com video_url da Release', () => {
+  assert.equal(rotaDaMidia({ tipo: 'story', videoUrl: URL_RELEASE }).via, 'manual');
+});
+
+test('publicador operacional: Reel com video_url da Release vai para a Graph (simulado não toca a rede)', async () => {
+  const r = await publicar({ tipo: 'reel', legenda: 'x', videoUrl: URL_RELEASE }, { simulado: true });
+  assert.equal(r.filaManual, undefined);
+  assert.equal(r.simulado, true);
 });

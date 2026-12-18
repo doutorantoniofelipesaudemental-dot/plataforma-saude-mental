@@ -21,9 +21,16 @@ function tipoDeMidia(post) {
   return 'invalido';
 }
 
+/** Endereço permanente do MP4 numa GitHub Release deste repositório público (ordem do Dr. Antônio, 16/12/2026). */
+const RE_VIDEO_RELEASE = /^https:\/\/github\.com\/doutorantoniofelipesaudemental-dot\/plataforma-saude-mental\/releases\/download\/[^/\s]+\/[^/\s]+\.mp4$/;
+const ehVideoDaRelease = (url) => RE_VIDEO_RELEASE.test(String(url || ''));
+
 /** @returns {{tipo:string, via:'graph'|'manual'|'bloqueado', motivo:string}} */
 function rotaDaMidia(post, config = {}) {
   const tipo = tipoDeMidia(post);
+  if (tipo === 'reel' && ehVideoDaRelease(post.videoUrl)) {
+    return { tipo, via: 'graph', motivo: 'Reel com video_url público da GitHub Release (ordem do Dr. Antônio, 16/12/2026)' };
+  }
   if (tipo === 'reel' || tipo === 'story') return { tipo, via: 'manual', motivo: 'Reels e Stories só na fila manual (decisão de 18/10/2026; reavaliar após 30 dias)' };
   if (tipo === 'imagem-unica') return { tipo, via: 'graph', motivo: 'imagem única: publicação pela Meta Graph' };
   if (tipo === 'carrossel') {
@@ -33,4 +40,4 @@ function rotaDaMidia(post, config = {}) {
   return { tipo, via: 'bloqueado', motivo: `quantidade de imagens inválida (${post.imagens ?? post.checagem?.hashes?.length ?? 0}); o carrossel aceita de ${MIN_CARROSSEL} a ${MAX_CARROSSEL}` };
 }
 
-module.exports = { tipoDeMidia, rotaDaMidia, TIPOS_AUTOMATICOS, MIN_CARROSSEL, MAX_CARROSSEL };
+module.exports = { tipoDeMidia, rotaDaMidia, ehVideoDaRelease, TIPOS_AUTOMATICOS, MIN_CARROSSEL, MAX_CARROSSEL };
