@@ -77,3 +77,7 @@ Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou l
 - Referências: `relatorios/BIBLIA-DA-SERIE.md` e `relatorios/PILOTO-TEMPORADA-1.md`.
 - Vozes: Edge-TTS (sem voz paga). ElevenLabs fica fora sem aval explícito do Dr.
 - Teste de diálogo e custos: `relatorios/TESTE-TECNICO-DIALOGO.md` (zero crédito).
+
+## Trava APROVADOS-DR (ordem do Dr., 16/12/2026 00:25)
+- Antes de liberar qualquer peça para publicação, conferir se ela está em `relatorios/APROVADOS-DR.md` com data de aprovação. Peça fora da lista não é liberada.
+- O distribuicao faz o teste sem publicar e registra o resultado; o showrunner não publica diretamente.

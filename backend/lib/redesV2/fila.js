@@ -13,6 +13,7 @@ const { redesAtivas } = require('../freioRedes');
 const { checarTexto } = require('../auditoriaTexto');
 const { checarEticaCfm, checarImagemSemMarcaDagua } = require('../checagensAprovacao');
 const { rotaDaMidia } = require('./roteamento');
+const { problemasReel, montarEntradaReel, legendaDoPacote } = require('./reelEntrada');
 
 const RAIZ = path.resolve(__dirname, '../../..');
 const BASE_SITE = () => process.env.SITE_BASE_URL || 'https://www.drantoniofelipemedico.com.br';
@@ -33,6 +34,14 @@ async function enviarParaBanco(dirBase = path.join(RAIZ, 'conteudo/redes-v2')) {
     if (meta.status !== 'aprovado-checagem') { r.ignorados += 1; continue; }
     const existente = await col('redes_v2').findOne({ _id: meta.id }, { projection: { status: 1 } });
     if (existente && existente.status === 'publicado') { r.ignorados += 1; continue; }
+    if (meta.tipo === 'reel') {
+      // Reel: sem imagens. Confere o sha256 do MP4 local (se informado) e grava a entrada.
+      const doc = montarEntradaReel(meta, legendaDoPacote(fs.readFileSync(path.join(dir, 'legenda.txt'), 'utf8')));
+      if (meta.videoLocal && sha(fs.readFileSync(meta.videoLocal)) !== doc.checagem.videoSha256) { r.falhas.push(`${meta.id}: vídeo local diferente do checado`); continue; }
+      await col('redes_v2').replaceOne({ _id: doc._id }, { ...doc, enviadoEm: new Date() }, { upsert: true });
+      r.enviados += 1;
+      continue;
+    }
     const imagens = [];
     let divergiu = false;
     for (let i = 0; i < meta.checagem.hashes.length; i += 1) {
@@ -60,7 +69,9 @@ async function imagemPublica(id, n) {
 async function conferir(post) {
   const problemas = [];
   if (post.status !== 'aprovado-checagem') problemas.push(`status ${post.status} (esperado aprovado-checagem)`);
-  const imgs = await col('redes_v2_img').find({ postId: post._id }).sort({ n: 1 }).toArray();
+  // Reel: a checagem é do vídeo (URL da Release + sha256), não de imagens. Status e legenda já entram abaixo.
+  if (post.tipo === 'reel') problemas.push(...problemasReel(post).filter((f) => !f.startsWith('status ') && !f.startsWith('legenda:')));
+  const imgs = post.tipo === 'reel' ? [] : await col('redes_v2_img').find({ postId: post._id }).sort({ n: 1 }).toArray();
   if (imgs.length !== post.checagem.hashes.length) problemas.push('quantidade de imagens diferente da checada');
   for (const im of imgs) {
     const buf = bufferDe(im.data);
@@ -122,17 +133,20 @@ async function publicarDevidos({ agora = new Date(), simular = false, apenasId }
     let publicadoNaMeta = false;
     try {
       const sp = require('../socialPublisher');
-      const r = rota.tipo === 'imagem-unica'
-        ? await sp.publicarNoInstagram({ imagemUrl: imagensUrls[0], legenda: post.legenda })
-        : await sp.publicarCarrosselNoInstagram({ imagensUrls, legenda: post.legenda, alts: post.alts });
+      const r = rota.tipo === 'reel'
+        ? await sp.publicarReelNoInstagram({ arquivo: null, videoUrl: post.videoUrl, legenda: post.legenda })
+        : rota.tipo === 'imagem-unica'
+          ? await sp.publicarNoInstagram({ imagemUrl: imagensUrls[0], legenda: post.legenda })
+          : await sp.publicarCarrosselNoInstagram({ imagensUrls, legenda: post.legenda, alts: post.alts });
       publicadoNaMeta = true;
       await col('redes_v2').updateOne({ _id: post._id }, { $set: { status: 'publicado', publicadoEm: new Date(), instagramId: r.id || null, permalink: r.permalink || null } });
       await log('publicado', post._id, `Instagram ${r.id || ''}`);
-      // conferência pós-publicação (só leitura): o post existe, com todas as imagens?
+      // conferência pós-publicação (só leitura). Reel não tem conferência de imagens: ok fica null e a nota vai no registro.
       let verificacao = null;
-      try { verificacao = await sp.conferirPublicacaoInstagram(r.id, imagensUrls.length); } catch (e2) { verificacao = { ok: false, falhas: [e2.message] }; }
+      if (rota.tipo === 'reel') verificacao = { ok: null, nota: 'Reel: sem conferência automática de imagens; conferir o post no perfil' };
+      else { try { verificacao = await sp.conferirPublicacaoInstagram(r.id, imagensUrls.length); } catch (e2) { verificacao = { ok: false, falhas: [e2.message] }; } }
       await col('redes_v2').updateOne({ _id: post._id }, { $set: { verificacao: { ...verificacao, em: new Date() } } });
-      if (!verificacao.ok) await log('alerta', post._id, `publicado (${r.id}), mas a conferência pós-publicação falhou: ${(verificacao.falhas || []).join('; ')}`);
+      if (verificacao.ok === false) await log('alerta', post._id, `publicado (${r.id}), mas a conferência pós-publicação falhou: ${(verificacao.falhas || []).join('; ')}`);
       return { publicado: true, id: post._id, tipo: rota.tipo, instagramId: r.id || null, verificacao, bloqueados, roteados };
     } catch (e) {
       if (publicadoNaMeta) { await log('alerta', post._id, `publicado na Meta, mas falhou ao registrar: ${e.message}`); return { publicado: true, id: post._id, aviso: e.message, bloqueados, roteados }; }
