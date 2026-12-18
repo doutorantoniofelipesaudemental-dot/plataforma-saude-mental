@@ -35,3 +35,11 @@ Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou l
 - Clara = Nadine · Rafael = Fraser · Davi = Benji · Bia = Pixie · Vó Zezé = Alden · Dona Neide = Nora · Enf. Marcos = Julian · Dra. Julia = Soraya.
 - Narração de fechamento e narração de artigos continuam com Edge-TTS (pt-BR-AntonioNeural), gratuito.
 - Registro completo na BIBLIA-DA-SERIE (seção de vozes escolhidas).
+
+## Padrão final de todo vídeo da série e da campanha (ordem do Dr., 18/12/2026 20:40)
+- Ordem do bloco: diálogo → **frase motivadora** dita por um personagem no fim do diálogo, sem prometer cura (ex.: Clara segura a mão de Rafael: "A gente vai junto. Um passo de cada vez.") → **epílogo narrado** de cerca de 15 s → **cartão final**.
+- Epílogo (texto de referência, sem alterar o sentido): "Em situações como essa, conversar com alguém de confiança faz diferença. Se alguém procurar você, escute sem julgar e incentive, ou acompanhe, essa pessoa a buscar ajuda médica e psicológica na UBS ou no Pronto Atendimento Psiquiátrico. Pedir ajuda é um ato de coragem. Ninguém precisa atravessar isso sozinho."
+- Cartão final: identificação de 5 linhas, aviso de IA ("Conteúdo produzido com apoio de Inteligência Artificial."), CVV 188 e SAMU 192.
+- Campanha de dezembro já nasce neste padrão.
+- Caps. 2 e 3 da estreia seguem como aprovados (sem refazer).
+- Este padrão não substitui as regras de sentido clínico, CFM e portão.
