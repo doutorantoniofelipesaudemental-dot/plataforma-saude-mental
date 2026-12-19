@@ -1,7 +1,7 @@
 {
   "versao": 2,
-  "lote": "1-5",
-  "data": "2026-12-15",
+  "lote": "1-15",
+  "data": "2026-12-18",
   "slugs": [
     "calor-extremo-trabalho-saude-mental",
     "depressao-infantil-sinais",
@@ -247,6 +247,16 @@
     "dependencia-quimica-rastreio-aps",
     "jogo-patologico-rastreio",
     "saude-mental-idoso-consulta",
-    "saude-mental-perinatal-consulta"
+    "saude-mental-perinatal-consulta",
+    "o-lenco-esquecido-na-cadeira-do-consultorio",
+    "o-idioma-do-afeto-acolhendo-quem-chegou-de-longe-na-ubs",
+    "relato-paliativo-tecnica-enfermagem",
+    "a-sala-de-espera-que-respirava-em-silencio",
+    "relato-paliativo-uti-filha",
+    "a-carta-que-nunca-foi-enviada-ao-psiquiatra",
+    "o-relogio-na-parede-do-pronto-atendimento",
+    "o-corredor-que-parecia-nao-ter-fim",
+    "a-planta-que-sobreviveu-na-janela-do-posto",
+    "relato-emagreceu-quarenta-quilos"
   ]
 }
