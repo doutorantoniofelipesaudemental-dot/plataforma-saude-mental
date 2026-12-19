@@ -85,7 +85,10 @@ async function extras(token, id, item, meta, dir) {
       if (bloqueios.length) { it.status = 'bloqueado'; it.motivo = bloqueios.join(' | '); log(`BLOQUEADO ${it.id}: ${it.motivo}`); continue; }
       if (simular) { log(`SIMULAÇÃO: publicaria ${it.id} (${it.tipo}) agendado para ${it.slot}`); continue; }
       // Itens com publicarEm (ordem 15/11/2026): enviados privados com publishAt. Os demais seguem como antes (público).
-      const r = await yt.enviarVideo({ arquivo: arq, titulo: meta.titulo, descricao: meta.descricao, tags: meta.tags, privacidade: 'public', publicarEm: meta.publicarEm || null, short: it.tipo === 'short' });
+      // publishAt sempre no futuro (slot vencido: agora + 5 min); sem isso o YouTube mantém o vídeo privado.
+      const publicarEmEf = yt.publicarEmEfetivo(meta.publicarEm || null);
+      const r = await yt.enviarVideo({ arquivo: arq, titulo: meta.titulo, descricao: meta.descricao, tags: meta.tags, privacidade: 'public', publicarEm: publicarEmEf, short: it.tipo === 'short' });
+      if (publicarEmEf && publicarEmEf !== meta.publicarEm) log(`PUBLISHAT AJUSTADO ${it.id}: slot ${meta.publicarEm} já vencido; agendado para ${publicarEmEf}`);
       // registra no banco ANTES de qualquer outra coisa: se falhar, o vídeo já está no ar e o lote para aqui
       try { await TRAVA.registrar(registrados, { id: it.id, youtubeId: r.id, publicadoEm: new Date().toISOString() }); }
       catch (e) { log(`ATENÇÃO: ${it.id} foi enviado (${r.id}) mas NÃO registrado no banco: ${e.message.slice(0, 80)}. Parado.`); break; }
