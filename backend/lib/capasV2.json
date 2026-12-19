@@ -1,7 +1,7 @@
 {
   "versao": 2,
-  "lote": "1-4",
-  "data": "2026-12-15",
+  "lote": "1-9",
+  "data": "2026-12-18",
   "slugs": [
     "calor-extremo-trabalho-saude-mental",
     "depressao-infantil-sinais",
@@ -202,6 +202,16 @@
     "saude-mental-industria-chao-fabrica",
     "linguagem-inclusiva-saude-mental-empresa",
     "gestacao-maternidade-trabalho",
-    "diversidade-saude-mental-inclusao"
+    "diversidade-saude-mental-inclusao",
+    "burnout-na-gestao-fatores-de-risco",
+    "burnout-aps",
+    "tmc-aps",
+    "psicofarmacos-mitos-verdades",
+    "saude-mental-cuidador",
+    "afastamento-transtorno-mental",
+    "programa-saude-mental-ocupacional",
+    "realidade-saude-mental-aps",
+    "saude-mental-residencia",
+    "sobrecarga-cuidador-consulta"
   ]
 }
