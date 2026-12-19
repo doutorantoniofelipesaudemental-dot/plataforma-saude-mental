@@ -149,6 +149,17 @@ function privacidadeEsperada({ privacidade = 'public', publicarEm = null } = {})
   return publicarEm ? 'private' : privacidade;
 }
 
+// publishAt precisa estar no FUTURO no momento do envio. O publicador roda no horário do slot,
+// então um slot já vencido (caso do cap. 1, enviado às 22:17 BRT para slot 20:15 BRT) ficaria privado
+// para sempre. Nesse caso agenda para agora + margem (publica poucos minutos depois do envio).
+const MARGEM_PUBLICACAO_MS = 5 * 60e3;
+function publicarEmEfetivo(publicarEm, agoraMs = Date.now(), margemMs = MARGEM_PUBLICACAO_MS) {
+  if (!publicarEm) return null;
+  const alvo = Date.parse(publicarEm);
+  if (Number.isNaN(alvo)) throw new ErroYoutube('publicarEm inválido (use ISO 8601)', 'YOUTUBE_PUBLICARTEM_INVALIDO');
+  return new Date(alvo > agoraMs + margemMs ? alvo : agoraMs + margemMs).toISOString();
+}
+
 // Lê o estado de processamento de um vídeo (resposta de videos.list part=status,processingDetails).
 function interpretarProcessamento(json) {
   const it = (json && json.items || [])[0];
@@ -174,4 +185,4 @@ async function aguardarProcessamento({ videoId, token, limiteMs = 10 * 60 * 1000
   }
 }
 
-module.exports = { enviarVideo, enviarLegenda, montarStatus, montarCorpoLegenda, obterAccessToken, validarMetadados, credenciaisYoutube, ErroYoutube, privacidadeEsperada, interpretarProcessamento, aguardarProcessamento };
+module.exports = { enviarVideo, enviarLegenda, montarStatus, montarCorpoLegenda, obterAccessToken, validarMetadados, credenciaisYoutube, ErroYoutube, privacidadeEsperada, publicarEmEfetivo, interpretarProcessamento, aguardarProcessamento };
