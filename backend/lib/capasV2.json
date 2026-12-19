@@ -1,7 +1,7 @@
 {
   "versao": 2,
-  "lote": "1-5",
-  "data": "2026-12-15",
+  "lote": "1-21",
+  "data": "2026-12-18",
   "slugs": [
     "calor-extremo-trabalho-saude-mental",
     "depressao-infantil-sinais",
@@ -247,6 +247,16 @@
     "dependencia-quimica-rastreio-aps",
     "jogo-patologico-rastreio",
     "saude-mental-idoso-consulta",
-    "saude-mental-perinatal-consulta"
+    "saude-mental-perinatal-consulta",
+    "relato-enfermeira-plantao-exaustao",
+    "relato-empresario-burnout-negacao",
+    "relato-crianca-corpo-fala",
+    "relato-crianca-bullying-somatizacao",
+    "relato-crianca-ansiedade-separacao",
+    "relato-casal-terapia-conjunta-crise",
+    "relato-alta-precoce",
+    "relato-alta-hospitalar-susto",
+    "relato-adolescente-genero-identidade",
+    "relato-adolescente-escola"
   ]
 }
