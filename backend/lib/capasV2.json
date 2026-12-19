@@ -1,7 +1,7 @@
 {
   "versao": 2,
-  "lote": "1-5",
-  "data": "2026-12-15",
+  "lote": "1-18",
+  "data": "2026-12-18",
   "slugs": [
     "calor-extremo-trabalho-saude-mental",
     "depressao-infantil-sinais",
@@ -247,6 +247,16 @@
     "dependencia-quimica-rastreio-aps",
     "jogo-patologico-rastreio",
     "saude-mental-idoso-consulta",
-    "saude-mental-perinatal-consulta"
+    "saude-mental-perinatal-consulta",
+    "relato-paliativo-luto-depois",
+    "relato-quem-cuida-dona-marta",
+    "relato-paliativo-cuidadora",
+    "relato-segunda-feira-de-volta",
+    "relato-voce-nem-parece-indigena",
+    "relato-pai-descobriu-extrato",
+    "relato-avo-que-rezava-com-folhas",
+    "relato-cabelo-que-mandaram-prender",
+    "relato-carta-de-demissao-nunca-entregue",
+    "relato-so-conversava-com-aplicativo"
   ]
 }
