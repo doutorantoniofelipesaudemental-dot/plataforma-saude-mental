@@ -40,11 +40,17 @@ function Get-LimiteUso([string]$texto) {
 }
 
 # Roda uma rodada, grava a resposta INTEIRA no log e devolve código, saída e duração.
-function Invoke-Claude([string]$mensagem, [string]$rotulo) {
-    Write-Vigia "[$rotulo] chamando claude -c -p (modo auto)"
+function Invoke-Claude([string]$mensagem, [string]$rotulo, [bool]$continuar = $true) {
+    # continuar = $true usa a sessão anterior (-c); $false abre sessão nova (rodada de recuperação).
+    $modo = if ($continuar) { '-c' } else { 'sessao nova' }
+    Write-Vigia "[$rotulo] chamando claude $modo -p (modo auto)"
     Set-Location $raiz
     $inicio = Get-Date
-    $saida = & $ClaudeExe -c -p $mensagem --permission-mode auto 2>&1 | Out-String
+    if ($continuar) {
+        $saida = & $ClaudeExe -c -p $mensagem --permission-mode auto 2>&1 | Out-String
+    } else {
+        $saida = & $ClaudeExe -p $mensagem --permission-mode auto 2>&1 | Out-String
+    }
     $codigo = $LASTEXITCODE
     $duracao = ((Get-Date) - $inicio).TotalSeconds
     Add-Content -Path $log -Value "----- resposta [$rotulo] (código $codigo, $([int]$duracao) s) -----" -Encoding UTF8
@@ -55,6 +61,8 @@ function Invoke-Claude([string]$mensagem, [string]$rotulo) {
 
 # Pedido fixo de todas as rodadas (exigido pelo Dr.; não alterar sem ordem dele).
 $msg_fila = 'Leia relatorios/ORDENS-DO-DR.md e a fila da secao 9 do relatorios/PROMPT-MESTRE.md. Execute a proxima tarefa pendente ate o fim. Se nao houver tarefa, escreva o motivo em relatorios/HANDOFF-CHAT.md.'
+# Sessão nova (rodada de recuperação, ordem do Dr. 20/12 18:25/18:30): quando 2 rodadas seguidas duram menos de 20 s, a próxima roda sem -c.
+$msg_inicio_sessao = 'Sessão nova: o vigia reiniciou o contexto porque as rodadas anteriores encerraram cedo. Antes de tudo, leia relatorios/ORDENS-DO-DR.md inteiro e as últimas 60 linhas de relatorios/HANDOFF-CHAT.md. Depois siga o pedido abaixo.'
 $msg_parada = 'PARADA SEGURA: não comece nada novo. Atualize PAINEL-DIARIO.md, ESTADO-GERAL.md e HANDOFF-CHAT.md com o estado REAL (conferido nos arquivos e no banco), confirme que nenhum processo ficou rodando e termine. NUNCA crie relatorios/VIGIA-PARAR.txt: esse arquivo é só do Dr.'
 
 $agora = Get-Date
@@ -77,6 +85,8 @@ if ($MinutosTeste -gt 0) {
 
 $falhas_seguidas = 0
 $rodadas_vazias = 0
+$sessao_nova_tentada = $false
+$continuar_proxima = $true
 $rodada = 0
 $chamar_parada = $true
 # Exceção do Dr. (decisão de 28/11): o vigia é isento do teto de claude -p do CLAUDE.md e tem teto próprio de 16 rodadas por noite.
@@ -92,7 +102,8 @@ while ((Get-Date) -lt $limite) {
         break
     }
     $rodada++
-    $r = Invoke-Claude $msg_fila "rodada $rodada"
+    $pedido = if ($continuar_proxima) { $msg_fila } else { $msg_inicio_sessao + ' ' + $msg_fila }
+    $r = Invoke-Claude $pedido "rodada $rodada" $continuar_proxima
 
     $liberacao = Get-LimiteUso $r.Saida
     if ($liberacao) {
@@ -102,11 +113,25 @@ while ((Get-Date) -lt $limite) {
     }
 
     if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 }
-    if ($rodadas_vazias -ge 2) {
-        # Ordem do Dr. (13/12): em vez de encerrar, espera 30 min e tenta de novo até a hora de parada.
-        # Cada espera conta como uma rodada no teto da noite; o teto continua valendo.
-        Write-Handoff "2 rodadas seguidas abaixo de 20 s (última rodada $rodada, $([int]$r.Duracao) s). Aguardando 30 min e tentando de novo até $($limite.ToString('HH:mm'))."
+    if ($r.Duracao -ge 20) {
+        $sessao_nova_tentada = $false
+        $continuar_proxima = $true
+    }
+    if ($rodadas_vazias -ge 2 -and -not $sessao_nova_tentada) {
+        # Ordem do Dr. (20/12 18:25): a próxima rodada abre sessão nova (sem -c) antes de qualquer espera.
+        Write-Vigia "2 rodadas seguidas abaixo de 20 s (última rodada $rodada, $([int]$r.Duracao) s): próxima rodada em sessão nova."
+        $sessao_nova_tentada = $true
+        $continuar_proxima = $false
         $rodadas_vazias = 0
+        continue
+    }
+    if ($rodadas_vazias -ge 2) {
+        # Só depois da sessão nova também vazia: espera 30 min. Rodadas de espera não contam no teto de 16.
+        Write-Handoff "2 rodadas seguidas abaixo de 20 s, também em sessão nova (última rodada $rodada, $([int]$r.Duracao) s). Aguardando 30 min e tentando de novo até $($limite.ToString('HH:mm'))."
+        $rodadas_vazias = 0
+        $sessao_nova_tentada = $false
+        $continuar_proxima = $true
+        $rodada--
         Start-Sleep -Seconds 1800
         continue
     }
