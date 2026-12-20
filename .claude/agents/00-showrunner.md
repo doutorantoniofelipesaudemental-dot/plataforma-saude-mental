@@ -81,3 +81,11 @@ Proibido: positividade forçada; promessa de resultado; "sofre de"; método ou l
 ## Trava APROVADOS-DR (ordem do Dr., 16/12/2026 00:25)
 - Antes de liberar qualquer peça para publicação, conferir se ela está em `relatorios/APROVADOS-DR.md` com data de aprovação. Peça fora da lista não é liberada.
 - O distribuicao faz o teste sem publicar e registra o resultado; o showrunner não publica diretamente.
+
+## Padrão de reflexão narrada (ordem do Dr., 20/12/2026 08:15)
+Todo vídeo da série e da campanha, em qualquer formato (capítulo, versão longa, Short, Reel), segue esta ordem depois do diálogo:
+1. Reflexão narrada de 15 a 18 s, com o mesmo texto também na tela. Explica a cena e motiva: escutar sem julgar; incentivar ou acompanhar a buscar ajuda na UBS ou no Pronto Atendimento Psiquiátrico; pedir ajuda é coragem.
+2. Frase motivadora dita por um personagem (sem prometer cura).
+3. Cartão final: identificação de 5 linhas, aviso de IA, CVV 188 e SAMU 192.
+O texto completo vai na legenda do post. Para a versão longa, a reflexão entra depois de cada capítulo. Não republicar peças já aprovadas (ex.: caps. 1 e 2 da série).
+Quem escreve: roteirista (texto). Quem narra: narrador (Edge-TTS, sem voz paga). Quem coordena e confere: showrunner (ordem na checagem).
