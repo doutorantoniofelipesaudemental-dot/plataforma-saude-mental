@@ -79,7 +79,14 @@ function ajustarTitulo(quebrar, maxLinhas = 4) {
   return null;
 }
 
+// Categorias novas (ordem do Dr., 20/12/2026 12:05): rótulo curto e fundos NEUTROS do pool FUNDOS_NEUTROS.
+const ROTULOS_CATEGORIAS = {
+  "Empresas & RH": { rotulo: "EMPRESAS E RH", fundos: ["BR-trabalho-pausa-respirar-169", "BR-equilibrio-diario-escrita-169"] },
+  "Terceiro Setor & Causas Sociais": { rotulo: "TERCEIRO SETOR E CAUSAS SOCIAIS", fundos: ["BR-cozinha-vazia-manha-169", "BR-transicao-nublado-sol-169"] },
+};
+
 module.exports = {
+  ROTULOS_CATEGORIAS,
   FUNDOS_BANIDOS,
   FUNDOS_BANIDOS_SENSIVEIS,
   FUNDOS_NEUTROS,
