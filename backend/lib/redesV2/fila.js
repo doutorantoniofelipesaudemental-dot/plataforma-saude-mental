@@ -13,7 +13,7 @@ const { redesAtivas } = require('../freioRedes');
 const { checarTexto } = require('../auditoriaTexto');
 const { checarEticaCfm, checarImagemSemMarcaDagua } = require('../checagensAprovacao');
 const { rotaDaMidia } = require('./roteamento');
-const { problemasReel, montarEntradaReel, legendaDoPacote } = require('./reelEntrada');
+const { problemasReel, montarEntradaReel, partesDoPacote } = require('./reelEntrada');
 
 const RAIZ = path.resolve(__dirname, '../../..');
 const BASE_SITE = () => process.env.SITE_BASE_URL || 'https://www.drantoniofelipemedico.com.br';
@@ -36,7 +36,8 @@ async function enviarParaBanco(dirBase = path.join(RAIZ, 'conteudo/redes-v2')) {
     if (existente && existente.status === 'publicado') { r.ignorados += 1; continue; }
     if (meta.tipo === 'reel') {
       // Reel: sem imagens. Confere o sha256 do MP4 local (se informado) e grava a entrada.
-      const doc = montarEntradaReel(meta, legendaDoPacote(fs.readFileSync(path.join(dir, 'legenda.txt'), 'utf8')));
+      const partes = partesDoPacote(fs.readFileSync(path.join(dir, 'legenda.txt'), 'utf8'));
+      const doc = montarEntradaReel(meta, partes.legenda, partes.alt);
       if (meta.videoLocal && sha(fs.readFileSync(meta.videoLocal)) !== doc.checagem.videoSha256) { r.falhas.push(`${meta.id}: vídeo local diferente do checado`); continue; }
       await col('redes_v2').replaceOne({ _id: doc._id }, { ...doc, enviadoEm: new Date() }, { upsert: true });
       r.enviados += 1;
