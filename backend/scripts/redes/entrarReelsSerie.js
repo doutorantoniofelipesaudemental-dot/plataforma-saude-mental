@@ -10,7 +10,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const db = require('../../lib/db');
 const { enviarParaBanco } = require('../../lib/redesV2/fila');
-const { legendaDoPacote, montarEntradaReel, problemasReel } = require('../../lib/redesV2/reelEntrada');
+const { partesDoPacote, montarEntradaReel, problemasReel } = require('../../lib/redesV2/reelEntrada');
 
 // Backups e pacotes ficam na pasta principal (ignorados pelo Git), não na worktree.
 const RAIZ = process.env.DRS_RAIZ || 'C:/DRSAUDEMENTAL';
@@ -24,8 +24,8 @@ function pacotes() {
   return fs.readdirSync(pasta).map((n) => path.join(pasta, n)).filter((d) => fs.existsSync(path.join(d, 'meta.json')))
     .map((d) => {
       const meta = JSON.parse(fs.readFileSync(path.join(d, 'meta.json'), 'utf8'));
-      const legenda = legendaDoPacote(fs.readFileSync(path.join(d, 'legenda.txt'), 'utf8'));
-      return { dir: d, meta, doc: montarEntradaReel(meta, legenda) };
+      const partes = partesDoPacote(fs.readFileSync(path.join(d, 'legenda.txt'), 'utf8'));
+      return { dir: d, meta, doc: montarEntradaReel(meta, partes.legenda, partes.alt) };
     })
     .filter((x) => x.meta.tipo === 'reel');
 }
