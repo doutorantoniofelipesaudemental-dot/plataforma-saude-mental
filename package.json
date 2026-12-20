@@ -79,7 +79,8 @@
     "revisao:aprovar": "node scripts/revisao/revisao.js revisao:aprovar",
     "revisao:reprovar": "node scripts/revisao/revisao.js revisao:reprovar",
     "revisao:lote": "node scripts/revisao/revisao.js revisao:lote",
-    "aviso:paginas": "node scripts/revisao/paginasInstitucionais.js"
+    "aviso:paginas": "node scripts/revisao/paginasInstitucionais.js",
+    "capas:checar": "node scripts/capas/checarCapasV2.js"
   },
   "engines": {
     "node": ">=20"
