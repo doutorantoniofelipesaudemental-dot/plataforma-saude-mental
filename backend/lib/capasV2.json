@@ -1,7 +1,7 @@
 {
   "versao": 2,
-  "lote": "1-24",
-  "data": "2026-12-18",
+  "lote": "1-25",
+  "data": "2026-12-20",
   "slugs": [
     "calor-extremo-trabalho-saude-mental",
     "depressao-infantil-sinais",
@@ -574,6 +574,16 @@
     "relato-vinculo-perdido",
     "relato-familia-em-crise",
     "relato-crise-evitavel",
-    "relato-paciente-invisivel"
+    "relato-paciente-invisivel",
+    "relato-caderno-recados-creche",
+    "menopausa-no-trabalho",
+    "paliativos-papel-das-instituicoes",
+    "relato-violencia-dois-anos-depois",
+    "migracao-lingua-e-cuidado",
+    "lgpd-dados-saude-trabalhador",
+    "dividas-estresse-financeiro-saude-mental",
+    "relato-pilula-da-concentracao",
+    "insatisfacao-corporal-brasil-numeros",
+    "paliativos-pessoa-idosa-fragilidade"
   ]
 }
