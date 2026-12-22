@@ -58,7 +58,8 @@ function lerAprovado(md) {
   const rodapeFinal = rodapeUltimo === IDENTIFICACAO ? IDENTIFICACAO_3_LINHAS : rodapeUltimo;
   const legenda = citacao(secao(md, 'Legenda'));
   const linkedin = [...md.matchAll(/^## (LinkedIn \d+: .+)$/gm)].map((m) => ({ titulo: m[1], texto: citacao(secao(md, m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))) }));
-  return { tituloArtigo, slides, rodapeUltimo: rodapeFinal, legenda, linkedin };
+  const fonteGrande = /^Layout:\s*fonte grande\s*$/im.test(md);
+  return { tituloArtigo, slides, rodapeUltimo: rodapeFinal, legenda, linkedin, fonteGrande };
 }
 
 /**
@@ -86,13 +87,32 @@ function tamanhoPara(texto, faixas) {
   return faixas.find((f) => texto.length <= f.ate).tamanho;
 }
 
+/** Corpo dos slides que não são capa. "Layout: fonte grande" no .md aumenta o corpo (textos curtos não deixam metade da arte vazia). */
+function tamanhoCorpo(texto, fonteGrande = false) {
+  return fonteGrande
+    ? tamanhoPara(texto, [{ ate: 90, tamanho: 64 }, { ate: 150, tamanho: 54 }, { ate: Infinity, tamanho: 46 }])
+    : tamanhoPara(texto, [{ ate: 90, tamanho: 50 }, { ate: 150, tamanho: 44 }, { ate: Infinity, tamanho: 40 }]);
+}
+
 // Rodapé (identificação CRM/RQE do CFM no último slide, rodapé pequeno):
 // 26 px em 1080 ≈ 9,4 pt num celular de 390 pt — 22 px ficava perto de 8 pt,
 // o menor texto da arte justamente no dado obrigatório.
 const TAMANHO_RODAPE = 26;
 const ENTRELINHA_RODAPE = 34;
 
-function svgSlide(slide, indice, total, { rodapeUltimo }) {
+/**
+ * Linhas do rodapé do último slide. Cada linha é quebrada pela largura útil:
+ * antes, a linha "Atua em ... (APS)" saía pela margem direita e era cortada.
+ */
+function linhasRodapeUltimo(rodapeUltimo) {
+  const i = rodapeUltimo.indexOf(' · Medicina');
+  const partes = rodapeUltimo.includes('\n')
+    ? rodapeUltimo.split('\n')
+    : i > 0 ? [rodapeUltimo.slice(0, i), rodapeUltimo.slice(i + 3)] : [rodapeUltimo];
+  return partes.flatMap((p) => quebrarLinhas(FONTE_SANS, p, LARGURA_UTIL, TAMANHO_RODAPE, { maxLinhas: 3 }));
+}
+
+function svgSlide(slide, indice, total, { rodapeUltimo, fonteGrande = false }) {
   const capa = indice === 0;
   const ultimo = indice === total - 1;
   const escuro = capa || ultimo;
@@ -103,7 +123,7 @@ function svgSlide(slide, indice, total, { rodapeUltimo }) {
   const fonte = capa ? FONTE_SERIF : FONTE_SANS;
   const tamanho = capa
     ? tamanhoPara(slide.texto, [{ ate: 60, tamanho: 84 }, { ate: 110, tamanho: 70 }, { ate: Infinity, tamanho: 60 }])
-    : tamanhoPara(slide.texto, [{ ate: 90, tamanho: 50 }, { ate: 150, tamanho: 44 }, { ate: Infinity, tamanho: 40 }]);
+    : tamanhoCorpo(slide.texto, fonteGrande);
   const linhas = quebrarLinhas(fonte, slide.texto, LARGURA_UTIL, tamanho, { maxLinhas: 10 });
   const alturaLinha = tamanho * (capa ? 1.14 : 1.42);
   const topo = 200;
@@ -114,12 +134,7 @@ function svgSlide(slide, indice, total, { rodapeUltimo }) {
   if (slide.rodape) rodapes.push(slide.rodape);
   // Identificação sintética em 3 linhas fixas (CRM / especialidade + RQE / atuação): nunca separa "RQE" do número.
   // Rodapé personalizado no .md, de uma linha só, mantém a quebra automática.
-  if (ultimo) {
-    const i = rodapeUltimo.indexOf(' · Medicina');
-    rodapes.push(...(rodapeUltimo.includes('\n')
-      ? rodapeUltimo.split('\n')
-      : i > 0 ? [rodapeUltimo.slice(0, i), rodapeUltimo.slice(i + 3)] : quebrarLinhas(FONTE_SANS, rodapeUltimo, LARGURA_UTIL, TAMANHO_RODAPE, { maxLinhas: 3 })));
-  }
+  if (ultimo) rodapes.push(...linhasRodapeUltimo(rodapeUltimo));
   const yRodape = ALTURA - 150 - (rodapes.length - 1) * ENTRELINHA_RODAPE;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${LARGURA}" height="${ALTURA}" viewBox="0 0 ${LARGURA} ${ALTURA}">
@@ -144,4 +159,4 @@ async function renderizarSlides(aprovado) {
   );
 }
 
-module.exports = { lerAprovado, lerMetadadosVideo, renderizarSlides, celulas };
+module.exports = { lerAprovado, lerMetadadosVideo, renderizarSlides, celulas, tamanhoCorpo, linhasRodapeUltimo };
