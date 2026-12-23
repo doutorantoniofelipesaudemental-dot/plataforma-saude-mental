@@ -107,6 +107,8 @@ ${blocos || '  <p>Nenhum outro texto publicado neste eixo.</p>'}
   <p>Para casos individuais, procure a UBS, o CAPS ou um profissional de confiança. Mentorias e consultorias são educativas e institucionais: não substituem consulta nem tratamento.</p>
 </main>
 ${RODAPE}
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 `;
