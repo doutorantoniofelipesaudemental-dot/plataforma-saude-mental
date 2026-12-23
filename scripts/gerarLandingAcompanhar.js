@@ -99,8 +99,8 @@ ${eixos}
 </main>
 
 `;
-  // Página de autoavaliação: sem script de terceiros (o snippet do Vercel Analytics da origem não é copiado).
-  return (h + main + foot).replace(/<script>window\.va=[\s\S]*?<\/script>\s*<script defer src="\/_vercel\/insights\/script\.js"><\/script>\s*/, '');
+  // Ordem do Dr. (23/12/2026 00:10): Vercel Web Analytics em todas as páginas de public/. Único script permitido: o snippet do Analytics.
+  return h + main + foot;
 }
 
 if (require.main === module) {
