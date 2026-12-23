@@ -57,6 +57,8 @@ function estimarCustoPlano(plano) {
   return { motor: motor.id, custoUsd: custo, pendente: null };
 }
 
+const PROMPT_PADRAO_S2V = "Personagem fala com calma, expressao acolhedora, movimentos naturais de cabeca e rosto, camera parada.";
+
 function montarRequisicao(plano, { imagemUrl, audioUrl, prompt } = {}) {
   const chave = escolherMotor(plano);
   const motor = MOTORES[chave];
@@ -67,7 +69,8 @@ function montarRequisicao(plano, { imagemUrl, audioUrl, prompt } = {}) {
     audio_url: audioUrl,
     resolution: plano.resolucao || '720p',
   };
-  if (prompt) body.prompt = String(prompt);
+  // Campo obrigatorio no schema oficial do Wan 2.2 S2V (fal-ai/wan/v2.2-14b/speech-to-video).
+  body.prompt = String(prompt || PROMPT_PADRAO_S2V);
   return { endpoint: motor.endpoint, body };
 }
 

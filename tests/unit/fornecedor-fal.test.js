@@ -40,8 +40,9 @@ test('motor de movimento não tem custo nem endpoint confirmados', () => {
 
 test('requisição do dialogo tem endpoint oficial e só os campos esperados, sem chave', () => {
   const r = montarRequisicao(dialogo(6), { imagemUrl: 'https://x/ref.png', audioUrl: 'https://x/fala.mp3' });
+  assert.ok(typeof r.body.prompt === 'string' && r.body.prompt.length > 0, 'schema exige prompt');
   assert.equal(r.endpoint, 'fal-ai/wan/v2.2-14b/speech-to-video');
-  assert.deepEqual(Object.keys(r.body).sort(), ['audio_url', 'image_url', 'resolution']);
+  assert.deepEqual(Object.keys(r.body).sort(), ['audio_url', 'image_url', 'prompt', 'resolution']);
   assert.equal(r.body.resolution, '720p');
   assert.equal(JSON.stringify(r).toLowerCase().includes('key'), false);
 });
