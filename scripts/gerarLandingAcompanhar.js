@@ -99,6 +99,7 @@ ${eixos}
 </main>
 
 `;
+  // Ordem do Dr. (23/12/2026 00:10): Vercel Web Analytics em todas as páginas de public/. Único script permitido: o snippet do Analytics.
   return h + main + foot;
 }
 

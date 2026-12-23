@@ -19,7 +19,11 @@ test('identificação uma vez, CVV/SAMU, sem script de terceiros, mensageria ou 
   for (const t of ['CRM-BA 41322', 'RQE 26638', 'NÃO ESPECIALISTA']) assert.equal(html.split(t).length - 1, 1, t);
   assert.match(html, /CVV 188/);
   assert.match(html, /SAMU 192/);
-  assert.equal(/<script\b|<iframe\b|wa\.me|whatsapp|agende|agendar|consultório/i.test(html), false);
+  // Único script permitido: o snippet do Vercel Web Analytics (ordem do Dr. 23/12/2026 00:10).
+  const SNIPPET_VA = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>\n<script defer src="/_vercel/insights/script.js"></script>';
+  assert.equal(html.split(SNIPPET_VA).length - 1, 1);
+  const semAnalytics = html.split(SNIPPET_VA).join('');
+  assert.equal(/<script\b|<iframe\b|wa\.me|whatsapp|agende|agendar|consultório/i.test(semAnalytics), false);
 });
 
 test('canais: endereço vazio não aparece', () => {
