@@ -99,7 +99,8 @@ ${eixos}
 </main>
 
 `;
-  return h + main + foot;
+  // Página de autoavaliação: sem script de terceiros (o snippet do Vercel Analytics da origem não é copiado).
+  return (h + main + foot).replace(/<script>window\.va=[\s\S]*?<\/script>\s*<script defer src="\/_vercel\/insights\/script\.js"><\/script>\s*/, '');
 }
 
 if (require.main === module) {
