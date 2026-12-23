@@ -1,4 +1,11 @@
 {
   "_aviso": "Ordens escritas do Dr. Antônio para usar vozes PAGAS (ElevenLabs, OpenAI TTS). Sem entrada aqui, recusado (backend/lib/ordemPaga.js). Cada entrada: id, data, autorizadoPor, escopo.",
-  "ordens": []
+  "ordens": [
+    {
+      "id": "helena-elevenlabs-20261222",
+      "data": "2026-12-22",
+      "autorizadoPor": "Dr. Antônio Felipe (ordens de 22/12/2026 19:35 e 21:20, relatorios/ORDENS-DO-DR.md)",
+      "escopo": "Voz da narradora Helena via ElevenLabs API, plano gratuito: teste de amostra de 15 s, narracao da v6d da longa e Shorts da serie Inspiracao. Sem clonagem de pessoa real, sem Azure, sem outras vozes pagas."
+    }
+  ]
 }
