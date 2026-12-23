@@ -89,17 +89,28 @@ $sessao_nova_tentada = $false
 $continuar_proxima = $true
 $rodada = 0
 $chamar_parada = $true
-# Exceção do Dr. (decisão de 28/11): o vigia é isento do teto de claude -p do CLAUDE.md e tem teto próprio de 16 rodadas por noite.
-$teto_noite = 16
-if ($MaxRodadas -gt 0 -and $MaxRodadas -lt $teto_noite) { $teto_noite = $MaxRodadas }
+# Exceção do Dr. (decisão de 28/11): o vigia é isento do teto de claude -p do CLAUDE.md.
+# Ordem do Dr. (21/12 07:12): sem teto por noite; limite POR HORA de 8 rodadas com trabalho. Rodadas curtas (< 20 s) e esperas não contam.
+# Ao atingir o limite da hora, o vigia espera até a rodada mais antiga sair da janela de 1 h. Só encerra no horário -Ate ou com VIGIA-PARAR.txt.
+$limite_hora = 8
+$rodadas_com_trabalho = @()
 while ((Get-Date) -lt $limite) {
     if (Test-Path $arquivo_parar) {
         Write-Vigia 'Arquivo relatorios\VIGIA-PARAR.txt encontrado: parando novas rodadas.'
         break
     }
-    if ($rodada -ge $teto_noite) {
-        Write-Vigia "Teto do vigia atingido ($teto_noite rodadas): parando novas rodadas."
+    if ($MaxRodadas -gt 0 -and $rodada -ge $MaxRodadas) {
+        Write-Vigia "Limite de teste ($MaxRodadas rodadas) atingido: parando novas rodadas."
         break
+    }
+    $agora = Get-Date
+    $rodadas_com_trabalho = @($rodadas_com_trabalho | Where-Object { $_ -ge $agora.AddHours(-1) })
+    if ($rodadas_com_trabalho.Count -ge $limite_hora) {
+        $espera = [Math]::Ceiling(($rodadas_com_trabalho[0].AddHours(1) - $agora).TotalSeconds) + 5
+        $espera = [Math]::Min(1800, [Math]::Max(60, $espera))
+        Write-Vigia "Limite de $limite_hora rodadas por hora atingido: aguardando $espera s para a rodada mais antiga sair da janela."
+        Start-Sleep -Seconds $espera
+        continue
     }
     $rodada++
     $pedido = if ($continuar_proxima) { $msg_fila } else { $msg_inicio_sessao + ' ' + $msg_fila }
@@ -112,7 +123,7 @@ while ((Get-Date) -lt $limite) {
         break
     }
 
-    if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 }
+    if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0; $rodadas_com_trabalho += (Get-Date) }
     if ($r.Duracao -ge 20) {
         $sessao_nova_tentada = $false
         $continuar_proxima = $true
@@ -126,7 +137,7 @@ while ((Get-Date) -lt $limite) {
         continue
     }
     if ($rodadas_vazias -ge 2) {
-        # Só depois da sessão nova também vazia: espera 30 min. Rodadas de espera não contam no teto de 16.
+        # Só depois da sessão nova também vazia: espera 30 min. Rodadas de espera não contam no limite por hora.
         Write-Handoff "2 rodadas seguidas abaixo de 20 s, também em sessão nova (última rodada $rodada, $([int]$r.Duracao) s). Aguardando 30 min e tentando de novo até $($limite.ToString('HH:mm'))."
         $rodadas_vazias = 0
         $sessao_nova_tentada = $false
