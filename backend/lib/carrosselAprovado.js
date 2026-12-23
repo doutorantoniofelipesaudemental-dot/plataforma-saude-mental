@@ -116,9 +116,11 @@ function svgSlide(slide, indice, total, { rodapeUltimo, tamanhoCorpo }) {
   // Rodapé personalizado no .md, de uma linha só, mantém a quebra automática.
   if (ultimo) {
     const i = rodapeUltimo.indexOf(' · Medicina');
+    // Cada linha passa por quebrarLinhas: linha longa (ex.: "Terapia Cognitivo-Comportamental") não estoura a margem.
+    const porLinha = (texto) => quebrarLinhas(FONTE_SANS, texto, LARGURA_UTIL, TAMANHO_RODAPE, { maxLinhas: 3 });
     rodapes.push(...(rodapeUltimo.includes('\n')
-      ? rodapeUltimo.split('\n')
-      : i > 0 ? [rodapeUltimo.slice(0, i), rodapeUltimo.slice(i + 3)] : quebrarLinhas(FONTE_SANS, rodapeUltimo, LARGURA_UTIL, TAMANHO_RODAPE, { maxLinhas: 3 })));
+      ? rodapeUltimo.split('\n').flatMap(porLinha)
+      : i > 0 ? [rodapeUltimo.slice(0, i), rodapeUltimo.slice(i + 3)].flatMap(porLinha) : porLinha(rodapeUltimo)));
   }
   const yRodape = ALTURA - 150 - (rodapes.length - 1) * ENTRELINHA_RODAPE;
 
