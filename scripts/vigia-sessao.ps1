@@ -89,21 +89,30 @@ $sessao_nova_tentada = $false
 $continuar_proxima = $true
 $rodada = 0
 $chamar_parada = $true
-# Exceção do Dr. (decisão de 28/11): o vigia é isento do teto de claude -p do CLAUDE.md e tem teto próprio de 16 rodadas por noite.
-$teto_noite = 16
-if ($MaxRodadas -gt 0 -and $MaxRodadas -lt $teto_noite) { $teto_noite = $MaxRodadas }
+# Exceção do Dr. (decisão de 28/11): o vigia é isento do teto de claude -p do CLAUDE.md. Teto por hora (ordem de 21/12 07:12): 8 rodadas com trabalho por hora.
+$limite_hora = 8
+$rodadas_trabalho = @()
 while ((Get-Date) -lt $limite) {
     if (Test-Path $arquivo_parar) {
         Write-Vigia 'Arquivo relatorios\VIGIA-PARAR.txt encontrado: parando novas rodadas.'
         break
     }
-    if ($rodada -ge $teto_noite) {
-        Write-Vigia "Teto do vigia atingido ($teto_noite rodadas): parando novas rodadas."
-        break
+    # Ordem do Dr. (21/12 07:12): limite por hora, no maximo 8 rodadas COM trabalho por hora. Rodadas curtas e esperas nao contam.
+    # Ao atingir o limite, espera ate a rodada mais antiga sair da janela de 1 h; so encerra no horario -Ate ou com VIGIA-PARAR.txt.
+    $janela = @($rodadas_trabalho | Where-Object { $_ -gt (Get-Date).AddHours(-1) })
+    $rodadas_trabalho = $janela
+    if ($janela.Count -ge $limite_hora) {
+        $libera = ($janela | Sort-Object | Select-Object -First 1).AddHours(1)
+        if ($libera -gt $limite) { $libera = $limite }
+        Write-Vigia "Limite por hora atingido ($limite_hora rodadas com trabalho): aguardando ate $($libera.ToString('HH:mm:ss'))."
+        Start-Sleep -Seconds ([int][Math]::Max(1, ($libera - (Get-Date)).TotalSeconds))
+        continue
     }
+    if ($MaxRodadas -gt 0 -and $rodada -ge $MaxRodadas) { Write-Vigia "Teste: $MaxRodadas rodada(s) executada(s); parando."; break }
     $rodada++
     $pedido = if ($continuar_proxima) { $msg_fila } else { $msg_inicio_sessao + ' ' + $msg_fila }
     $r = Invoke-Claude $pedido "rodada $rodada" $continuar_proxima
+    if ($r.Duracao -ge 20) { $rodadas_trabalho += (Get-Date) }
 
     $liberacao = Get-LimiteUso $r.Saida
     if ($liberacao) {
