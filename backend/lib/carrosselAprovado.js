@@ -92,7 +92,7 @@ function tamanhoPara(texto, faixas) {
 const TAMANHO_RODAPE = 26;
 const ENTRELINHA_RODAPE = 34;
 
-function svgSlide(slide, indice, total, { rodapeUltimo }) {
+function svgSlide(slide, indice, total, { rodapeUltimo, tamanhoCorpo }) {
   const capa = indice === 0;
   const ultimo = indice === total - 1;
   const escuro = capa || ultimo;
@@ -103,7 +103,7 @@ function svgSlide(slide, indice, total, { rodapeUltimo }) {
   const fonte = capa ? FONTE_SERIF : FONTE_SANS;
   const tamanho = capa
     ? tamanhoPara(slide.texto, [{ ate: 60, tamanho: 84 }, { ate: 110, tamanho: 70 }, { ate: Infinity, tamanho: 60 }])
-    : tamanhoPara(slide.texto, [{ ate: 90, tamanho: 50 }, { ate: 150, tamanho: 44 }, { ate: Infinity, tamanho: 40 }]);
+    : tamanhoCorpo || tamanhoPara(slide.texto, [{ ate: 90, tamanho: 50 }, { ate: 150, tamanho: 44 }, { ate: Infinity, tamanho: 40 }]);
   const linhas = quebrarLinhas(fonte, slide.texto, LARGURA_UTIL, tamanho, { maxLinhas: 10 });
   const alturaLinha = tamanho * (capa ? 1.14 : 1.42);
   const topo = 200;
