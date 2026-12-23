@@ -24,7 +24,9 @@ test('cada página tem a identificação de 5 linhas exatamente uma vez', () => 
 test('sem script de terceiros nem mensageria', () => {
   for (const f of ARQUIVOS) {
     const html = fs.readFileSync(path.join(DIR, f), 'utf8');
-    assert.equal(/<script\b/i.test(html), false, `${f} tem script`);
+    // Único script permitido: o Vercel Web Analytics (mesmo domínio, sem terceiros), ordem do Dr. de 23/12 00:10.
+    const semAnalytics = html.split('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>').join('').split('<script defer src="/_vercel/insights/script.js"></script>').join('');
+    assert.equal(/<script\b/i.test(semAnalytics), false, `${f} tem script de terceiros`);
     assert.equal(/wa\.me|whatsapp|api\.whatsapp/i.test(html), false, `${f} tem mensageria`);
     assert.equal(/#psiquiatria/i.test(html), false, `${f} tem #psiquiatria`);
   }
