@@ -117,9 +117,26 @@ while ((Get-Date) -lt $limite) {
 
     $liberacao = Get-LimiteUso $r.Saida
     if ($liberacao) {
-        Write-Handoff "limite de uso detectado na rodada $rodada. Libera: $liberacao. Vigia parado; retomar após o horário."
-        $chamar_parada = $false
-        break
+        # Ordem do Dr. 23/12/2026 21:20 (cascata, item A): pausa, anota a hora de liberação e retoma sozinho.
+        # Sem horário legível na mensagem, espera 30 min. Após o limite, a próxima rodada abre sessão nova.
+        $rodada--
+        $agora_lim = Get-Date
+        $alvo = $null
+        if ($liberacao -match '(\d{1,2}):(\d{2})') {
+            $alvo = Get-Date -Hour ([int]$Matches[1]) -Minute ([int]$Matches[2]) -Second 0 -Millisecond 0
+            if ($alvo -le $agora_lim) { $alvo = $alvo.AddDays(1) }
+            $alvo = $alvo.AddMinutes(2)
+        } else {
+            $alvo = $agora_lim.AddMinutes(30)
+        }
+        Write-Handoff "limite de uso detectado na rodada $($rodada + 1). Libera: $liberacao. Vigia pausado até $($alvo.ToString('HH:mm')) e retoma sozinho (NIVEL DA CASCATA: limite do Claude)."
+        $continuar_proxima = $false
+        $rodadas_vazias = 0
+        $sessao_nova_tentada = $false
+        if ($alvo -gt $limite) { $alvo = $limite }
+        $espera_lim = [int]($alvo - $agora_lim).TotalSeconds
+        if ($espera_lim -gt 0) { Start-Sleep -Seconds $espera_lim }
+        continue
     }
 
     if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 ; $rodadas_com_trabalho += (Get-Date) }
