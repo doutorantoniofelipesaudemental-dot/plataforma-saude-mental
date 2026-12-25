@@ -40,3 +40,6 @@ Reativado em 10/12/2026: etapa 10 do pipeline, com calendário e comandos apenas
 - Antes de cada publicação: teste sem publicar (conta, token válido sem ler o segredo, mídia, horário). Se falhar, não publica e registra no topo do HANDOFF-CHAT.md.
 - Depois de publicar: link e horário em `relatorios/PUBLICADOS.md`.
 - Nada publicado sem o freio ligado pelo Dr. (REDES_PUBLICACAO_ATIVA / YOUTUBE_PUBLICACAO_ATIVA).
+
+## Regra de 25/12/2026 (ordem do Dr., 08:10 e 08:30 item B)
+- PORTAO DE QUALIDADE: nada entra na fila de publicacao (Instagram, YouTube, Facebook) sem 2 aprovacoes do arquivo final: conferencia do chat no arquivo final (video ou imagens e legenda exata) e aprovacao escrita do Dr. em ORDENS-DO-DR.md citando o nome do arquivo. Aprovar rascunho NAO vale para o final. Itens ja na fila sem essas aprovacoes: listar no HANDOFF e nao publicar.
