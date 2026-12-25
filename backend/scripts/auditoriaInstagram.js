@@ -83,8 +83,8 @@ function auditarTexto(md) {
   const t = String(md);
   if (!/CRM-BA 41322/.test(t)) falhas.push({ codigo: 'crm', mensagem: 'sem CRM-BA 41322' });
   if (!/RQE 26638/.test(t)) falhas.push({ codigo: 'rqe', mensagem: 'sem RQE 26638' });
-  if (!RE_ATUACAO.test(t)) falhas.push({ codigo: 'atuacao', mensagem: 'sem a atuação em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária (APS)' });
-  if (!falhas.length && !temIdentificacaoSocial(t)) falhas.push({ codigo: 'assinatura', mensagem: 'assinatura fora do padrão de 3 linhas das mídias sociais (Dr. Antônio Felipe · Médico · CRM-BA 41322 / Especialista em Medicina de Família e Comunidade · RQE 26638 / Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS))' });
+  if (!RE_ATUACAO.test(t)) falhas.push({ codigo: 'atuacao', mensagem: 'sem a atuação em Pronto Atendimento Psiquiátrico (PAP) e na Atenção Primária (APS)' });
+  if (!falhas.length && !temIdentificacaoSocial(t)) falhas.push({ codigo: 'assinatura', mensagem: 'assinatura fora do padrão de 3 linhas das mídias sociais (Dr. Antônio Felipe · Médico · CRM-BA 41322 / Especialista em Medicina de Família e Comunidade · RQE 26638 / Atua em Pronto Atendimento Psiquiátrico (PAP) e na Atenção Primária à Saúde (APS))' });
   for (const m of t.matchAll(RE_TRILHA_DB)) {
     const db = Math.abs(Number(m[1].replace(/\s/g, '').replace(',', '.')));
     if (db !== VOLUME_TRILHA) falhas.push({ codigo: 'trilha', mensagem: `trilha a ${m[1].replace(/\s/g, '')} dB (o padrão é -22 dB)` });
