@@ -101,10 +101,10 @@ test('corte 16:9 divide o vídeo (split) antes de usar o quadro duas vezes', () 
 });
 
 // --- Cartão final, textos de tela e narração dos clipes (ordem de 25/11, 06:00) ---
-const { errosCartao, quebrar, argsCartao, argsOverlay, argsNarracaoDeClipes, CREDITO_LINHA, CVV_LINHA, IA_LINHA } =
+const { errosCartao, quebrar, argsCartao, argsOverlay, argsNarracaoDeClipes, CREDITO_LINHA, CVV_LINHA, IA_LINHA, ENDERECO_LINHA } =
   require('../../producao-audiovisual/montador/montar');
 const { IDENTIFICACAO_COMPLETA } = require('../../backend/lib/identificacaoCfm');
-const CARTAO_OK = [...IDENTIFICACAO_COMPLETA.split('\n'), CREDITO_LINHA, CVV_LINHA, IA_LINHA, 'Fontes: Dawson D, Reid K. Nature 1997;388:235 (PMID 9230429).'];
+const CARTAO_OK = [...IDENTIFICACAO_COMPLETA.split('\n'), CREDITO_LINHA, CVV_LINHA, IA_LINHA, ENDERECO_LINHA, 'Fontes: Dawson D, Reid K. Nature 1997;388:235 (PMID 9230429).'];
 const fsFalso = { writeFileSync() {} };
 
 test('cartão com identificação de 5 linhas, crédito, CVV e aviso de IA passa', () => {
@@ -114,6 +114,16 @@ test('cartão com identificação de 5 linhas, crédito, CVV e aviso de IA passa
 test('cartão sem o crédito do Portal é recusado', () => {
   const sem = CARTAO_OK.filter((l) => l !== CREDITO_LINHA);
   assert.ok(errosCartao(sem).some((e) => /crédito/.test(e)));
+});
+
+test('cartão sem o endereço do Portal é recusado', () => {
+  const sem = CARTAO_OK.filter((l) => l !== ENDERECO_LINHA);
+  assert.ok(errosCartao(sem).some((e) => /endereço/.test(e)));
+});
+
+test('fala que diz "SAMU 192" é recusada (pronúncia: samu cento e noventa e dois)', () => {
+  const r = validarRoteiro({ ...ROTEIRO, cenas: [{ ...CENA, fala: 'Ligue para o CVV 188 ou para o SAMU 192.' }] });
+  assert.ok(r.erros.some((e) => /samu cento e noventa e dois/.test(e)));
 });
 
 test('cartão com "TCC" abreviado (fora da assinatura de 5 linhas) é recusado', () => {
