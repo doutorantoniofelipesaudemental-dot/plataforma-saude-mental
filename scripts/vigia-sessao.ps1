@@ -32,9 +32,12 @@ function Write-Handoff([string]$texto) {
 }
 
 # Devolve a linha que informa o horário de liberação do limite, ou $null se não houver limite.
+# Só a mensagem oficial de limite (linha que começa com ela, ou erro rate_limit_error). Texto livre
+# com "reinicia", "limite" ou "resets" (ex.: o HANDOFF ou uma resposta comum) NÃO conta (ordem 27/12/2026).
+$padrao_limite = '(?im)^\W*(claude\s+)?((5-hour|weekly|usage)\s+)?limit reached|^\W*usage limit reached|your limit will reset|"type"\s*:\s*"rate_limit_error"'
 function Get-LimiteUso([string]$texto) {
-    if ($texto -notmatch '(?i)limite de uso|usage limit|limit reached|rate limit|reinicia|resets? (at|em)') { return $null }
-    $linha = ($texto -split "`r?`n" | Where-Object { $_ -match '(?i)limite|usage limit|limit|reinicia|resets?' } | Select-Object -First 1)
+    if (-not $texto -or $texto -notmatch $padrao_limite) { return $null }
+    $linha = ($texto -split "`r?`n" | Where-Object { $_ -match $padrao_limite } | Select-Object -First 1)
     if (-not $linha) { $linha = 'horário não informado na saída' }
     return $linha.Trim()
 }
