@@ -150,6 +150,10 @@
       "dest": "/public/onde-me-acompanhar.html"
     },
     {
+      "src": "/bem-estar-who5/?",
+      "dest": "/public/bem-estar-who5.html"
+    },
+    {
       "src": "/youtube/?",
       "dest": "/public/youtube.html"
     },
