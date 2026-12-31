@@ -7,6 +7,128 @@
 // contra produção não polui as métricas do /admin.
 const { test, expect } = require('@playwright/test');
 
+/* Bloco da ferramenta de estresse migratório, com o script dela (fixture mínima do teste "fallback sem SSR"; texto igual ao publicado). */
+const BLOCO_FERRAMENTA_ESTRESSE = `<div class="ferramenta-embutida" id="ferramenta-estresse-migratorio">
+  <h3>Termômetro de Estresse Migratório</h3>
+  <p class="ferramenta-embutida__intro">Seis afirmações sobre o processo de adaptação a um novo país ou cultura, escala de 1 (nunca) a 5 (quase sempre).</p>
+  
+      <fieldset class="campo">
+        <legend>Sinto saudade intensa que interfere no meu dia a dia</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="em2-saudade" value="1"><span>1</span></label>
+          <label class="opcao"><input type="radio" name="em2-saudade" value="2"><span>2</span></label>
+          <label class="opcao"><input type="radio" name="em2-saudade" value="3"><span>3</span></label>
+          <label class="opcao"><input type="radio" name="em2-saudade" value="4"><span>4</span></label>
+          <label class="opcao"><input type="radio" name="em2-saudade" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend>Tenho dificuldade de me sentir "em casa" no lugar onde estou agora</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="em2-pertencimento" value="1"><span>1</span></label>
+          <label class="opcao"><input type="radio" name="em2-pertencimento" value="2"><span>2</span></label>
+          <label class="opcao"><input type="radio" name="em2-pertencimento" value="3"><span>3</span></label>
+          <label class="opcao"><input type="radio" name="em2-pertencimento" value="4"><span>4</span></label>
+          <label class="opcao"><input type="radio" name="em2-pertencimento" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend>Sinto que preciso provar meu valor constantemente no novo ambiente</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="em2-provar-valor" value="1"><span>1</span></label>
+          <label class="opcao"><input type="radio" name="em2-provar-valor" value="2"><span>2</span></label>
+          <label class="opcao"><input type="radio" name="em2-provar-valor" value="3"><span>3</span></label>
+          <label class="opcao"><input type="radio" name="em2-provar-valor" value="4"><span>4</span></label>
+          <label class="opcao"><input type="radio" name="em2-provar-valor" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend>A barreira de idioma ou cultural me deixa exausto(a) socialmente</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="em2-barreira" value="1"><span>1</span></label>
+          <label class="opcao"><input type="radio" name="em2-barreira" value="2"><span>2</span></label>
+          <label class="opcao"><input type="radio" name="em2-barreira" value="3"><span>3</span></label>
+          <label class="opcao"><input type="radio" name="em2-barreira" value="4"><span>4</span></label>
+          <label class="opcao"><input type="radio" name="em2-barreira" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend>Sinto que perdi parte da minha identidade ao migrar</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="em2-identidade" value="1"><span>1</span></label>
+          <label class="opcao"><input type="radio" name="em2-identidade" value="2"><span>2</span></label>
+          <label class="opcao"><input type="radio" name="em2-identidade" value="3"><span>3</span></label>
+          <label class="opcao"><input type="radio" name="em2-identidade" value="4"><span>4</span></label>
+          <label class="opcao"><input type="radio" name="em2-identidade" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend>Tenho dificuldade de acessar apoio social como tinha antes</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="em2-apoio-social" value="1"><span>1</span></label>
+          <label class="opcao"><input type="radio" name="em2-apoio-social" value="2"><span>2</span></label>
+          <label class="opcao"><input type="radio" name="em2-apoio-social" value="3"><span>3</span></label>
+          <label class="opcao"><input type="radio" name="em2-apoio-social" value="4"><span>4</span></label>
+          <label class="opcao"><input type="radio" name="em2-apoio-social" value="5"><span>5</span></label>
+        </div>
+      </fieldset>
+
+  <p class="erro" id="em2-erro" role="alert"></p>
+  <button type="button" class="botao botao--primario" id="em2-calcular">Calcular meu nível de estresse migratório</button>
+
+  <div class="ferramenta-embutida__resultado" id="em2-resultado" hidden>
+    <h4 id="em2-resultado-titulo"></h4>
+    <p id="em2-resultado-texto"></p>
+    <p class="ferramenta-embutida__aviso">Ferramenta educativa de autoavaliação. Não substitui consulta, diagnóstico ou acompanhamento por profissional habilitado.</p>
+    <div class="ferramenta-embutida__acao">
+      <a class="botao botao--vazado" href="/?tipo=particular#contato-servicos">Falar sobre mentoria individual</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var fatores = ['saudade', 'pertencimento', 'provar-valor', 'barreira', 'identidade', 'apoio-social'];
+  var botao = document.getElementById('em2-calcular');
+  if (!botao) return;
+  botao.addEventListener('click', function () {
+    var erro = document.getElementById('em2-erro');
+    var soma = 0, faltando = false;
+    for (var i = 0; i < fatores.length; i++) {
+      var m = document.querySelector('input[name="em2-' + fatores[i] + '"]:checked');
+      if (!m) { faltando = true; break; }
+      soma += parseInt(m.value, 10);
+    }
+    if (faltando) { erro.textContent = 'Responda os 6 itens para calcular o resultado.'; return; }
+    erro.textContent = '';
+    var resultado = document.getElementById('em2-resultado');
+    var titulo = document.getElementById('em2-resultado-titulo');
+    var texto = document.getElementById('em2-resultado-texto');
+    resultado.classList.remove('nivel-alto', 'nivel-atencao');
+    if (soma <= 12) {
+      titulo.textContent = 'Adaptação em curso estável (pontuação ' + soma + ' de 30)';
+      texto.textContent = 'Os sinais avaliados indicam um processo de adaptação relativamente estável hoje. É normal que esses sinais oscilem em datas simbólicas ou períodos de mudança adicional.';
+    } else if (soma <= 21) {
+      resultado.classList.add('nivel-atencao');
+      titulo.textContent = 'Sinais de estresse migratório (pontuação ' + soma + ' de 30)';
+      texto.textContent = 'Existem sinais de desgaste ligados à adaptação que merecem atenção — reconstruir rede de apoio social no novo ambiente costuma ser o fator com mais impacto.';
+    } else {
+      resultado.classList.add('nivel-alto');
+      titulo.textContent = 'Estresse migratório relevante (pontuação ' + soma + ' de 30)';
+      texto.textContent = 'A pontuação indica sinais acumulados de estresse ligado ao processo migratório. Este resultado é educativo, não um diagnóstico — migrar é uma das experiências mais desafiadoras que existem, e buscar apoio não é sinal de que a adaptação "deveria" ter sido mais fácil.';
+    }
+    resultado.hidden = false;
+    resultado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    fetch('/api/artigos/estresse-migratorio-adaptacao-cultural/ferramenta-uso', { method: 'POST' }).catch(function () {});
+  });
+})();
+</script>`;
+
+
 const LOTES_ARTIGOS = 6;
 const LOTES_FERRAMENTAS = 3;
 const CLS_MAXIMO = 0.1;
@@ -259,6 +381,18 @@ test.describe('Miniaplicativos — cálculo, salvaguardas e CTA', () => {
     // (Slug inexistente agora devolve 404 de verdade; o shell vem direto do arquivo estático.)
     const shell = await (await page.request.get('/artigo.html')).text();
     await page.route(new RegExp(`/artigo/${slug}$`), (r) => r.fulfill({ contentType: 'text/html', body: shell }));
+    // Ordem do Dr. (31/12, decisão 38): mockar a rota da API do artigo neste teste, sem mexer no produto.
+    // Fixture = resposta pública de /api/artigos/<slug> copiada uma vez (texto publicado, sem alteração).
+    const fixture = {
+      artigo: {
+        slug, titulo: 'Estresse migratório', resumo: 'Fixture mínima do teste de fallback sem SSR.',
+        conteudo: `<div class="artigo-corpo">${BLOCO_FERRAMENTA_ESTRESSE}</div>`,
+        categoria: 'Migrantes & Expatriados', tags: [], publicado: true, status: 'publicado',
+        tempoLeitura: 5, narracaoEstado: 'pendente', autor: { nome: 'Dr. Antônio Felipe' },
+      },
+      relacionados: [],
+    };
+    await page.route(`**/api/artigos/${slug}`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
     const usos = [];
     await page.route('**/ferramenta-uso', (r) => { usos.push(1); r.fulfill({ status: 200, body: '{"ok":true}' }); });
     await page.goto(`/artigo/${slug}`);
