@@ -150,6 +150,10 @@
       "dest": "/public/onde-me-acompanhar.html"
     },
     {
+      "src": "/aterramento-5-4-3-2-1/?",
+      "dest": "/public/aterramento-5-4-3-2-1.html"
+    },
+    {
       "src": "/youtube/?",
       "dest": "/public/youtube.html"
     },
