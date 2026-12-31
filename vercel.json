@@ -150,6 +150,10 @@
       "dest": "/public/onde-me-acompanhar.html"
     },
     {
+      "src": "/diario-do-sono-7-dias/?",
+      "dest": "/public/diario-do-sono-7-dias.html"
+    },
+    {
       "src": "/youtube/?",
       "dest": "/public/youtube.html"
     },
