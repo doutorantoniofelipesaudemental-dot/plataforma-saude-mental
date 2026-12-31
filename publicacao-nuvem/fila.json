@@ -1,0 +1,5 @@
+{
+  "versao": 1,
+  "regra": "Sem dados pessoais. Só sobe item com status aprovado, 3 aprovacoes (conferidor, chat, dr) e hash igual ao aprovado. Freios lidos do ambiente do workflow.",
+  "itens": []
+}

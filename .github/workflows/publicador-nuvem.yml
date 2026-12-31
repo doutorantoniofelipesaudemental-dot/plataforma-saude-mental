@@ -1,0 +1,17 @@
+# PUBLICADOR NA NUVEM — PR 1: só simulação, disparo manual. Sem cron (nada agenda).
+# Não usa segredos. A subida real entra em PR próprio, depois do R2 pronto e de ordem do Dr.
+name: publicador-nuvem (simulação)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/nuvem/simularPublicadorNuvem.js
