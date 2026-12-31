@@ -258,10 +258,10 @@
   {
    "id": "longo-serie-longa-v6g-20261230",
    "tipo": "longo",
-   "slug": "serie-longa-v6g-20261230",
+   "slug": "como-apoiar-alguem-deprimido",
    "titulo": "Saúde Mental com Clareza · Versão longa",
    "tituloYoutube": "Saúde Mental com Clareza · Versão longa",
-   "slot": "2026-12-30T23:15:00.000Z",
+   "slot": "2026-12-31T15:15:00.000Z",
    "playlist": "Saúde Mental com Clareza",
    "pasta": ".tmp/estreia-serie/longa-v6g-pacote",
    "tags": [
@@ -279,8 +279,11 @@
      "hash video-16x9-1920x1080.mp4 = 9fa69755e881"
     ]
    },
-   "status": "aprovado-checagem",
-   "aprovadoPor": "Dr. Antônio Felipe (entrada via entrarNaFila.js)"
+   "status": "publicado",
+   "aprovadoPor": "Dr. Antônio Felipe (entrada via entrarNaFila.js)",
+   "youtubeId": "KFpAxrEiIks",
+   "publicadoEm": "2026-12-31T03:04:58.830Z",
+   "privacidadeAplicada": "private"
   }
  ]
 }
