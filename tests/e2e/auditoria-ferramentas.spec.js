@@ -259,6 +259,10 @@ test.describe('Miniaplicativos — cálculo, salvaguardas e CTA', () => {
     // (Slug inexistente agora devolve 404 de verdade; o shell vem direto do arquivo estático.)
     const shell = await (await page.request.get('/artigo.html')).text();
     await page.route(new RegExp(`/artigo/${slug}$`), (r) => r.fulfill({ contentType: 'text/html', body: shell }));
+    // Ordem do Dr. (31/12, decisão 38): mockar a rota da API do artigo neste teste, sem mexer no produto.
+    // Fixture = resposta pública de /api/artigos/<slug> copiada uma vez (texto publicado, sem alteração).
+    const fixture = require('./fixtures/artigo-estresse-migratorio.json');
+    await page.route(`**/api/artigos/${slug}`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
     const usos = [];
     await page.route('**/ferramenta-uso', (r) => { usos.push(1); r.fulfill({ status: 200, body: '{"ok":true}' }); });
     await page.goto(`/artigo/${slug}`);
