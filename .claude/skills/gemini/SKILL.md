@@ -32,7 +32,7 @@ while (info.state === 'PROCESSING') {
 if (info.state === 'FAILED') throw new Error('Processamento do vídeo falhou');
 
 const resposta = await ai.models.generateContent({
-  model: 'gemini-2.5-flash',
+  model: 'gemini-3.5-flash-lite',
   contents: createUserContent([createPartFromUri(info.uri, info.mimeType), promptDoComando]),
 });
 console.log(resposta.text);
