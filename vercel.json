@@ -154,6 +154,10 @@
       "dest": "/public/bem-estar-who5.html"
     },
     {
+      "src": "/onde-buscar-ajuda/?",
+      "dest": "/public/onde-buscar-ajuda.html"
+    },
+    {
       "src": "/youtube/?",
       "dest": "/public/youtube.html"
     },
