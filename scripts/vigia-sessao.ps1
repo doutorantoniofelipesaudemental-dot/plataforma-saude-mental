@@ -87,6 +87,18 @@ if ($MinutosTeste -gt 0) {
 }
 
 $falhas_seguidas = 0
+$sem_tarefa_seguidas = 0
+# Estado das ordens: muda quando ORDENS-DO-DR.md ou qualquer arquivo de PARA-O-DR/ é alterado.
+$arquivo_ordens = Join-Path $raiz 'relatorios\ORDENS-DO-DR.md'
+$pasta_para_dr = Join-Path $raiz 'PARA-O-DR'
+function Get-EstadoOrdens {
+    $ult_para = $null
+    if (Test-Path $pasta_para_dr) {
+        $ult_para = (Get-ChildItem -Path $pasta_para_dr -Recurse -File -ErrorAction SilentlyContinue | Measure-Object -Property LastWriteTimeUtc -Maximum).Maximum
+    }
+    $ult_ordens = if (Test-Path $arquivo_ordens) { (Get-Item $arquivo_ordens).LastWriteTimeUtc } else { $null }
+    return "$ult_ordens|$ult_para"
+}
 $rodadas_vazias = 0
 $sessao_nova_tentada = $false
 $continuar_proxima = $true
@@ -142,6 +154,20 @@ while ((Get-Date) -lt $limite) {
         continue
     }
 
+    # Ordem do Dr. (31/12/2026, ordem 35A): 2 rodadas seguidas "SEM TAREFA EXECUTAVEL" = pausa de 120 min
+    # ou até ORDENS-DO-DR.md / PARA-O-DR/ mudarem (o que vier antes). Não grava no HANDOFF (evita repetição).
+    if ($r.Saida -match '(?i)SEM TAREFA EXECUTAVEL') { $sem_tarefa_seguidas++ } else { $sem_tarefa_seguidas = 0 }
+    if ($sem_tarefa_seguidas -ge 2) {
+        $estado_ordens = Get-EstadoOrdens
+        $fim_pausa = (Get-Date).AddMinutes(120)
+        if ($fim_pausa -gt $limite) { $fim_pausa = $limite }
+        Write-Vigia "2 rodadas seguidas sem tarefa: pausa até $($fim_pausa.ToString('HH:mm')) ou até ORDENS/PARA-O-DR mudarem."
+        while ((Get-Date) -lt $fim_pausa -and -not (Test-Path $arquivo_parar) -and (Get-EstadoOrdens) -eq $estado_ordens) {
+            Start-Sleep -Seconds 60
+        }
+        $sem_tarefa_seguidas = 0
+        continue
+    }
     if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 ; $rodadas_com_trabalho += (Get-Date) }
     if ($r.Duracao -ge 20) {
         $sessao_nova_tentada = $false
