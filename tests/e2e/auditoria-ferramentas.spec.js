@@ -380,7 +380,9 @@ test.describe('Miniaplicativos — cálculo, salvaguardas e CTA', () => {
     // Shell estático cru, sem data-ssr — o mesmo HTML servido quando o SSR não consegue consultar o banco.
     // (Slug inexistente agora devolve 404 de verdade; o shell vem direto do arquivo estático.)
     const shell = await (await page.request.get('/artigo.html')).text();
-    await page.route(new RegExp(`/artigo/${slug}$`), (r) => r.fulfill({ contentType: 'text/html', body: shell }));
+    // O shell estático não busca o artigo por API: o bloco da ferramenta entra no próprio HTML servido (fixture do teste).
+    const shellComBloco = shell.replace('</body>', `<div class="artigo-corpo">${BLOCO_FERRAMENTA_ESTRESSE}</div></body>`);
+    await page.route(new RegExp(`/artigo/${slug}$`), (r) => r.fulfill({ contentType: 'text/html', body: shellComBloco }));
     // Ordem do Dr. (31/12, decisão 38): mockar a rota da API do artigo neste teste, sem mexer no produto.
     // Fixture = resposta pública de /api/artigos/<slug> copiada uma vez (texto publicado, sem alteração).
     const fixture = {
