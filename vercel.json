@@ -154,6 +154,10 @@
       "dest": "/public/aterramento-5-4-3-2-1.html"
     },
     {
+      "src": "/onde-buscar-ajuda/?",
+      "dest": "/public/onde-buscar-ajuda.html"
+    },
+    {
       "src": "/youtube/?",
       "dest": "/public/youtube.html"
     },
