@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índice de bem-estar (WHO-5): autoavaliação · Dr. Antônio Felipe</title>
+<meta name="description" content="Questionário de cinco perguntas sobre bem-estar nas últimas duas semanas (WHO-5, versão de 1998, em português). Roda no aparelho; não é diagnóstico.">
+<link rel="canonical" href="https://www.drantoniofelipemedico.com.br/bem-estar-who5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Índice de bem-estar (WHO-5): autoavaliação">
+<meta property="og:description" content="Questionário de cinco perguntas sobre bem-estar nas últimas duas semanas (WHO-5, versão de 1998, em português). Roda no aparelho; não é diagnóstico.">
+<meta property="og:url" content="https://www.drantoniofelipemedico.com.br/bem-estar-who5">
+<meta property="og:image" content="https://www.drantoniofelipemedico.com.br/assets/img/og-cover.png">
+<meta property="og:site_name" content="Portal de Saúde Mental Doutor Antônio Felipe Garabito">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.drantoniofelipemedico.com.br/assets/img/og-cover.png">
+<style>
+  :root { --verde-escuro:#112233; --verde:#223344; --areia:#faf7f2; --tinta:#17211f; --tinta-media:#45564f; --dourado:#c9a227; --linha:rgba(69,86,79,.25); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--areia); color:var(--tinta); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; font-size:1rem; }
+  .pular { position:absolute; left:-999px; top:0; background:#fff; color:var(--verde-escuro); padding:.75rem 1rem; z-index:10; }
+  .pular:focus { left:1rem; top:1rem; outline:3px solid var(--dourado); }
+  .container { max-width:46rem; margin:0 auto; padding:0 1rem; }
+  header.topo { background:var(--verde-escuro); color:#fff; }
+  header.topo .container { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:3.5rem; flex-wrap:wrap; padding-top:.5rem; padding-bottom:.5rem; }
+  header.topo a { color:#fff; text-decoration:none; font-weight:600; min-height:44px; display:inline-flex; align-items:center; }
+  header.topo nav { display:flex; gap:1.25rem; flex-wrap:wrap; }
+  h1, h2, h3 { font-family:Georgia,"Times New Roman",serif; color:var(--verde-escuro); line-height:1.25; margin:0; }
+  h1 { font-size:1.9rem; }
+  h2 { font-size:1.5rem; margin-bottom:1rem; }
+  h3 { font-size:1.15rem; margin-bottom:.5rem; }
+  p { margin:0 0 1rem; }
+  section { padding:2.5rem 0; }
+  .etiqueta { margin:0 0 .5rem; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--verde); }
+  .apoio { color:var(--tinta-media); }
+  .grade { display:grid; gap:1rem; grid-template-columns:1fr; }
+  .cartao { background:#fff; border:1px solid var(--linha); border-radius:1rem; padding:1.25rem; }
+  .cartao ul { margin:.75rem 0 1.25rem; padding-left:1.1rem; }
+  .cartao li { margin-bottom:.35rem; }
+  .faixa { background:#fff; border-top:1px solid var(--linha); border-bottom:1px solid var(--linha); }
+  a.botao { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.75rem 1.4rem; border-radius:.9rem; font-weight:600; text-decoration:none; background:var(--verde-escuro); color:#fff; border:2px solid var(--verde-escuro); }
+  a.botao:hover { background:var(--verde); border-color:var(--verde); }
+  a.botao--vazado { background:transparent; color:var(--verde-escuro); }
+  a.botao--vazado:hover { background:var(--verde-escuro); color:#fff; }
+  a:focus-visible, summary:focus-visible { outline:3px solid var(--dourado); outline-offset:2px; }
+  main a:not(.botao) { color:var(--verde); text-decoration:underline; text-underline-offset:2px; }
+  .acoes { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+  .artigos { list-style:none; margin:0 0 1.25rem; padding:0; display:grid; gap:.5rem; }
+  .artigos a { display:block; padding:.75rem 1rem; background:#fff; border:1px solid var(--linha); border-radius:.8rem; text-decoration:none !important; color:var(--verde-escuro) !important; min-height:44px; }
+  .artigos a:hover { border-color:var(--verde); }
+  .subtitulo-lista { font-family:Georgia,"Times New Roman",serif; color:var(--verde-escuro); font-size:1.15rem; margin:1.25rem 0 .5rem; }
+  .aviso-saude { background:#fff; border-left:4px solid var(--dourado); border-radius:.5rem; padding:.9rem 1.1rem; margin:1.25rem 0 0; }
+  .emergencia { background:#fff; border:2px solid var(--verde-escuro); border-radius:1rem; padding:1rem 1.25rem; margin:0; }
+  .cta { background:var(--verde-escuro); color:#fff; }
+  .cta h2 { color:#fff; }
+  .cta a.botao { background:var(--dourado); color:var(--tinta); border-color:var(--dourado); }
+  .cta a.botao:hover { background:#fff; border-color:#fff; }
+  .cta a:not(.botao) { color:#fff; }
+  footer.rodape { background:var(--verde-escuro); color:#fff; padding:2.5rem 0 2rem; font-size:.92rem; }
+  footer.rodape a { color:#fff; }
+  footer.rodape a:focus-visible { outline-color:var(--dourado); }
+  footer.rodape p { margin:0 0 1rem; }
+  .legal { color:#e3ece9; font-size:.85rem; }
+  @media (min-width:720px) { h1 { font-size:2.4rem; } .grade--2 { grid-template-columns:1fr 1fr; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .so-leitor { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .eixo { padding:0; overflow:hidden; }
+  .eixo img { display:block; width:100%; height:auto; }
+  .eixo h3 { margin:0; font-size:1.05rem; }
+  .eixo h3 a { display:flex; align-items:center; min-height:44px; padding:.75rem 1.25rem; }
+  .escolhas { display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+  .resultado { margin-top:1.25rem; }
+  .resultado[hidden] { display:none; }
+  .faixa fieldset { border:1px solid var(--linha); border-radius:1rem; padding:1rem 1.25rem; background:#fff; margin:0 0 1rem; }
+  .faixa legend { font-weight:700; padding:0 .4rem; color:var(--verde-escuro); }
+  .faixa label { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; cursor:pointer; }
+  .faixa button.botao { min-height:44px; padding:.75rem 1.4rem; border-radius:.9rem; font:inherit; font-weight:600; cursor:pointer; border:2px solid var(--verde-escuro); background:var(--verde-escuro); color:#fff; }
+</style>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="container">
+    <a href="/">Portal de Saúde Mental · Dr. Antônio Felipe</a>
+    <nav aria-label="Principal">
+      <a href="/blog">Artigos</a>
+      <a href="/mentoria">Mentoria e consultoria</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section>
+    <div class="container">
+      <p class="etiqueta">Autoavaliação · conteúdo educativo</p>
+      <h1>Índice de bem-estar (WHO-5)</h1>
+      <p class="apoio" style="margin-top:1rem;">Responda pensando nas <strong>últimas duas semanas</strong>, escolhendo em cada frase a opção que mais se aproxima de como você se sentiu. Nada é guardado nem enviado.</p>
+      <p class="aviso-saude" role="note"><strong>Não é diagnóstico.</strong> Esta escala mostra como você tem se sentido. Ela não diagnostica depressão nem substitui consulta.</p>
+      <p class="emergencia" role="note" style="margin-top:1rem;"><strong>Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiatrico (onde houver)</strong></p>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="container">
+      <form id="who5-form" novalidate>
+          <fieldset>
+            <legend>1. Senti-me alegre e bem disposto/a</legend>
+            <div class="escolhas">
+              <label><input type="radio" name="item1" value="5"> Todo o tempo</label>
+              <label><input type="radio" name="item1" value="4"> A maior parte do tempo</label>
+              <label><input type="radio" name="item1" value="3"> Mais de metade do tempo</label>
+              <label><input type="radio" name="item1" value="2"> Menos de metade do tempo</label>
+              <label><input type="radio" name="item1" value="1"> Alguma vezes</label>
+              <label><input type="radio" name="item1" value="0" required> Nunca</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Senti-me calmo/a e tranquilo/a</legend>
+            <div class="escolhas">
+              <label><input type="radio" name="item2" value="5"> Todo o tempo</label>
+              <label><input type="radio" name="item2" value="4"> A maior parte do tempo</label>
+              <label><input type="radio" name="item2" value="3"> Mais de metade do tempo</label>
+              <label><input type="radio" name="item2" value="2"> Menos de metade do tempo</label>
+              <label><input type="radio" name="item2" value="1"> Alguma vezes</label>
+              <label><input type="radio" name="item2" value="0" required> Nunca</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. Senti-me activo/a e enérgico/a</legend>
+            <div class="escolhas">
+              <label><input type="radio" name="item3" value="5"> Todo o tempo</label>
+              <label><input type="radio" name="item3" value="4"> A maior parte do tempo</label>
+              <label><input type="radio" name="item3" value="3"> Mais de metade do tempo</label>
+              <label><input type="radio" name="item3" value="2"> Menos de metade do tempo</label>
+              <label><input type="radio" name="item3" value="1"> Alguma vezes</label>
+              <label><input type="radio" name="item3" value="0" required> Nunca</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>4. Acordei a sentir-me fresco/a e repousado/a</legend>
+            <div class="escolhas">
+              <label><input type="radio" name="item4" value="5"> Todo o tempo</label>
+              <label><input type="radio" name="item4" value="4"> A maior parte do tempo</label>
+              <label><input type="radio" name="item4" value="3"> Mais de metade do tempo</label>
+              <label><input type="radio" name="item4" value="2"> Menos de metade do tempo</label>
+              <label><input type="radio" name="item4" value="1"> Alguma vezes</label>
+              <label><input type="radio" name="item4" value="0" required> Nunca</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>5. O meu dia-a-dia tem sido preenchido com coisas que me interessam</legend>
+            <div class="escolhas">
+              <label><input type="radio" name="item5" value="5"> Todo o tempo</label>
+              <label><input type="radio" name="item5" value="4"> A maior parte do tempo</label>
+              <label><input type="radio" name="item5" value="3"> Mais de metade do tempo</label>
+              <label><input type="radio" name="item5" value="2"> Menos de metade do tempo</label>
+              <label><input type="radio" name="item5" value="1"> Alguma vezes</label>
+              <label><input type="radio" name="item5" value="0" required> Nunca</label>
+            </div>
+          </fieldset>
+        <button type="submit" class="botao">Ver meu resultado</button>
+      </form>
+      <div id="who5-resultado" class="resultado" role="alert" tabindex="-1" hidden></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Como ler o resultado</h2>
+      <p class="apoio">A pontuação bruta é a soma das cinco respostas, de 0 a 25. Para a porcentagem, multiplica-se por 4, de 0 a 100. Refazer o teste depois de algumas semanas ajuda a acompanhar mudanças: uma variação de 10% indica alteração significativa.</p>
+      <p class="apoio">Se a pontuação bruta for menor que 13, ou se você marcou "Nunca" ou "Alguma vezes" em algum item, vale conversar com a UBS da sua região. Quando houver crise, não espere: ligue CVV 188 ou SAMU 192.</p>
+      <p class="legal" style="font-size:.85rem;">Fonte: Índice de bem-estar OMS (cinco) (WHO-5), versão de 1998, em português. ©Psychiatric Research Unit, Mental Health Centre North Zealand, DK-3400 Hillerød, Dinamarca. Referência de variação: John Ware, 1995.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p>
+      Dr. Antônio Felipe — Médico — CRM-BA 41322<br>
+      Especialista em Medicina de Família e Comunidade — RQE 26638<br>
+      Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)<br>
+      Pós-graduação em Psiquiatria, Saúde Mental, Atenção Psicossocial, Terapia Cognitivo-Comportamental, Neuropsicologia e Medicina do Trabalho<br>
+      NÃO ESPECIALISTA
+    </p>
+    <p class="legal">
+      O conteúdo deste site tem caráter informativo e educativo e não substitui consulta, diagnóstico ou tratamento realizados por profissional de saúde habilitado.
+      Este site não realiza atendimento de urgência ou emergência. Não há promessa de resultado.
+    </p>
+    <p class="legal">
+      Conteúdo educativo produzido com apoio de inteligência artificial, com checagem automatizada e aprovado para publicação pelo Dr. Antônio Felipe, responsável pelo conteúdo (Resolução CFM 2.454/2026).
+    </p>
+    <p class="legal">&copy; 2026 Portal de Saúde Mental Doutor Antônio Felipe Garabito.</p>
+    <p class="legal"><a href="/">Início</a> · <a href="/blog">Artigos</a> · <a href="/mentoria">Mentoria e consultoria</a> · <a href="/youtube">YouTube</a> · <a href="/instagram">Do Instagram</a> · <a href="/links">Links</a> · <a href="/privacidade">Privacidade</a> · <a href="https://instagram.com/doutor.antoniofelipe.smental" target="_blank" rel="noopener noreferrer">Instagram</a><a hidden data-spotify-show target="_blank" rel="noopener noreferrer" aria-label="Ouça no Spotify, abre em nova aba"><span aria-hidden="true"> · </span>Ouça no Spotify</a></p>
+  </div>
+</footer>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/bem-estar-who5.js"></script>
+</body>
+</html>

@@ -154,6 +154,10 @@
       "dest": "/public/diario-do-sono-7-dias.html"
     },
     {
+      "src": "/bem-estar-who5/?",
+      "dest": "/public/bem-estar-who5.html"
+    },
+    {
       "src": "/onde-buscar-ajuda/?",
       "dest": "/public/onde-buscar-ajuda.html"
     },
