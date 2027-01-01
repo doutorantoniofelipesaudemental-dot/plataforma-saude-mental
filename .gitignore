@@ -157,3 +157,6 @@ relatorios/voz-amostras/*.ogg
 saida_pronta/
 fila_producao/concluidos/
 fila_producao/teste-*.md
+
+# Fila do YouTube: fora do Git desde 31/12/2026 (ordem 33 do Dr.); a nuvem tera a propria copia
+relatorios/youtube/fila.json
