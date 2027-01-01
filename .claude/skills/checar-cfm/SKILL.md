@@ -7,7 +7,7 @@ Antes de checar, leia `relatorios/PADRAO-CANAL.md` por inteiro.
 1. Leia o arquivo indicado (ou o texto colado). Não leia o `.env` nem segredos.
 2. Rode a checagem determinística primeiro, para não gastar leitura: `node -e` com `backend/lib/conformidadeCfm.js` (`faltasConformidade`) sobre o texto. Registre o resultado.
 3. Confira manualmente o que o código não cobre:
-   - linha de crise exata (seção 2), com "Pronto Atendimento Psiquiatrico (onde houver)";
+   - linha de crise exata (seção 2), com "Pronto Atendimento Psiquiátrico (onde houver)";
    - identificação de 5 linhas (seção 1), sem "na" no texto de crise;
    - aviso de IA exato (seção 3) e aviso educativo (seção 4);
    - "Antônio" com acento; nenhuma oferta de consulta; nenhum "psiquiatra" como título; sem #psiquiatria;

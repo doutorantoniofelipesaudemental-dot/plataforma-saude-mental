@@ -11,7 +11,7 @@ const js = ler('public/onde-buscar-ajuda.js');
 const vercel = JSON.parse(ler('vercel.json'));
 
 test('linha de crise exatamente como no padrão do canal', () => {
-  assert.ok(html.includes('Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiatrico (onde houver)'));
+  assert.ok(html.includes('Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiátrico (onde houver)'));
 });
 
 test('aviso de não diagnóstico e identificação uma vez por página', () => {
