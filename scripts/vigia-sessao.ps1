@@ -49,17 +49,41 @@ function Invoke-Claude([string]$mensagem, [string]$rotulo, [bool]$continuar = $t
     Write-Vigia "[$rotulo] chamando claude $modo -p (modo auto)"
     Set-Location $raiz
     $inicio = Get-Date
+    # Ordem 43F: saída em JSON para medir tokens e custo; a saída bruta continua sendo usada na detecção de limite.
     if ($continuar) {
-        $saida = & $ClaudeExe -c -p $mensagem --permission-mode auto 2>&1 | Out-String
+        $saida = & $ClaudeExe -c -p $mensagem --output-format json --permission-mode auto 2>&1 | Out-String
     } else {
-        $saida = & $ClaudeExe -p $mensagem --permission-mode auto 2>&1 | Out-String
+        $saida = & $ClaudeExe -p $mensagem --output-format json --permission-mode auto 2>&1 | Out-String
     }
     $codigo = $LASTEXITCODE
     $duracao = ((Get-Date) - $inicio).TotalSeconds
+    $texto = Grava-Consumo $rotulo $saida $duracao $codigo
     Add-Content -Path $log -Value "----- resposta [$rotulo] (código $codigo, $([int]$duracao) s) -----" -Encoding UTF8
-    Add-Content -Path $log -Value $saida.TrimEnd() -Encoding UTF8
+    Add-Content -Path $log -Value $texto.TrimEnd() -Encoding UTF8
     Write-Vigia "[$rotulo] saída de código $codigo em $([int]$duracao) s"
     return [pscustomobject]@{ Codigo = $codigo; Saida = $saida; Duracao = $duracao }
+}
+
+# Medição (ordem 43F): uma linha por rodada em relatorios/logs/consumo-AAAAMMDD.csv, com tokens e custo informados pelo próprio claude.
+# Devolve o texto da resposta (campo result) para o log; se o JSON não vier, devolve a saída bruta.
+function Grava-Consumo([string]$rotulo, [string]$bruta, [double]$duracao, [int]$codigo) {
+    $texto = $bruta
+    $tokensEntrada = ''; $tokensSaida = ''; $custo = ''
+    try {
+        $json = $bruta | ConvertFrom-Json -ErrorAction Stop
+        if ($null -ne $json.result) { $texto = [string]$json.result }
+        if ($null -ne $json.usage) { $tokensEntrada = [string]$json.usage.input_tokens; $tokensSaida = [string]$json.usage.output_tokens }
+        if ($null -ne $json.total_cost_usd) { $custo = [string]$json.total_cost_usd }
+    } catch {
+        $custo = 'json-indisponivel'
+    }
+    $csv = Join-Path $raiz ("relatorios/logs/consumo-" + (Get-Date -Format 'yyyyMMdd') + ".csv")
+    New-Item -ItemType Directory -Force -Path (Split-Path $csv) | Out-Null
+    if (-not (Test-Path $csv)) {
+        Add-Content -Path $csv -Value 'data_hora,rotulo,codigo,duracao_s,tokens_entrada,tokens_saida,custo_usd' -Encoding UTF8
+    }
+    Add-Content -Path $csv -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ",$rotulo,$codigo,$([int]$duracao),$tokensEntrada,$tokensSaida,$custo") -Encoding UTF8
+    return $texto
 }
 
 # Pedido fixo de todas as rodadas (exigido pelo Dr.; não alterar sem ordem dele).
