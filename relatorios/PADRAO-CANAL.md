@@ -13,7 +13,7 @@ NÃO ESPECIALISTA
 Fonte de código: `backend/lib/identificacaoCfm.js` (`IDENTIFICACAO_COMPLETA`). Se divergir, este bloco segue o código.
 
 ## 2. Linha de crise (obrigatória em legenda, descrição e cartão final)
-- `Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiatrico (onde houver)`
+- `Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiátrico (onde houver)`
 - Sinais físicos (dor forte no peito, falta de ar intensa, desmaio, sintoma novo que não passa): **SAMU 192 ou pronto atendimento, agora**.
 - Crises que se repetem: UBS ou CAPS.
 
