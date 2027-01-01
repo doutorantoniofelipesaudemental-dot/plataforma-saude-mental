@@ -49,17 +49,41 @@ function Invoke-Claude([string]$mensagem, [string]$rotulo, [bool]$continuar = $t
     Write-Vigia "[$rotulo] chamando claude $modo -p (modo auto)"
     Set-Location $raiz
     $inicio = Get-Date
+    # Ordem 43F: saída em JSON para medir tokens e custo; a saída bruta continua sendo usada na detecção de limite.
     if ($continuar) {
-        $saida = & $ClaudeExe -c -p $mensagem --permission-mode auto 2>&1 | Out-String
+        $saida = & $ClaudeExe -c -p $mensagem --output-format json --permission-mode auto 2>&1 | Out-String
     } else {
-        $saida = & $ClaudeExe -p $mensagem --permission-mode auto 2>&1 | Out-String
+        $saida = & $ClaudeExe -p $mensagem --output-format json --permission-mode auto 2>&1 | Out-String
     }
     $codigo = $LASTEXITCODE
     $duracao = ((Get-Date) - $inicio).TotalSeconds
+    $texto = Grava-Consumo $rotulo $saida $duracao $codigo
     Add-Content -Path $log -Value "----- resposta [$rotulo] (código $codigo, $([int]$duracao) s) -----" -Encoding UTF8
-    Add-Content -Path $log -Value $saida.TrimEnd() -Encoding UTF8
+    Add-Content -Path $log -Value $texto.TrimEnd() -Encoding UTF8
     Write-Vigia "[$rotulo] saída de código $codigo em $([int]$duracao) s"
     return [pscustomobject]@{ Codigo = $codigo; Saida = $saida; Duracao = $duracao }
+}
+
+# Medição (ordem 43F): uma linha por rodada em relatorios/logs/consumo-AAAAMMDD.csv, com tokens e custo informados pelo próprio claude.
+# Devolve o texto da resposta (campo result) para o log; se o JSON não vier, devolve a saída bruta.
+function Grava-Consumo([string]$rotulo, [string]$bruta, [double]$duracao, [int]$codigo) {
+    $texto = $bruta
+    $tokensEntrada = ''; $tokensSaida = ''; $custo = ''
+    try {
+        $json = $bruta | ConvertFrom-Json -ErrorAction Stop
+        if ($null -ne $json.result) { $texto = [string]$json.result }
+        if ($null -ne $json.usage) { $tokensEntrada = [string]$json.usage.input_tokens; $tokensSaida = [string]$json.usage.output_tokens }
+        if ($null -ne $json.total_cost_usd) { $custo = [string]$json.total_cost_usd }
+    } catch {
+        $custo = 'json-indisponivel'
+    }
+    $csv = Join-Path $raiz ("relatorios/logs/consumo-" + (Get-Date -Format 'yyyyMMdd') + ".csv")
+    New-Item -ItemType Directory -Force -Path (Split-Path $csv) | Out-Null
+    if (-not (Test-Path $csv)) {
+        Add-Content -Path $csv -Value 'data_hora,rotulo,codigo,duracao_s,tokens_entrada,tokens_saida,custo_usd' -Encoding UTF8
+    }
+    Add-Content -Path $csv -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ",$rotulo,$codigo,$([int]$duracao),$tokensEntrada,$tokensSaida,$custo") -Encoding UTF8
+    return $texto
 }
 
 # Pedido fixo de todas as rodadas (exigido pelo Dr.; não alterar sem ordem dele).
@@ -128,6 +152,7 @@ while ((Get-Date) -lt $limite) {
     }
     $rodada++
     $pedido = if ($continuar_proxima) { $msg_fila } else { $msg_inicio_sessao + ' ' + $msg_fila }
+    $tam_handoff_antes = if (Test-Path $handoff) { (Get-Item $handoff).Length } else { 0 }
     $r = Invoke-Claude $pedido "rodada $rodada" $continuar_proxima
 
     $liberacao = Get-LimiteUso $r.Saida
@@ -154,6 +179,24 @@ while ((Get-Date) -lt $limite) {
         continue
     }
 
+    # Ordem do Dr. (01/01/2027, ordem 43A): sessão limpa por tarefa. Tarefa concluída ("FIM DE TAREFA" na
+    # resposta ou no HANDOFF gravado nesta rodada) ou rodada "SEM TAREFA EXECUTAVEL" = próxima rodada em sessão
+    # nova (sem -c). -c fica só para continuar a mesma tarefa.
+    $handoff_novo = ''
+    if (Test-Path $handoff) {
+        $fs_h = [System.IO.File]::Open($handoff, 'Open', 'Read', 'ReadWrite')
+        try {
+            [void]$fs_h.Seek($tam_handoff_antes, 'Begin')
+            $sr_h = New-Object System.IO.StreamReader($fs_h, [System.Text.Encoding]::UTF8)
+            $handoff_novo = $sr_h.ReadToEnd()
+        } finally { $fs_h.Close() }
+    }
+    $nova_sessao = [bool](($r.Saida + $handoff_novo) -match '(?i)FIM DE TAREFA|SEM TAREFA EXECUTAVEL')
+    if ($nova_sessao) {
+        Write-Vigia 'Tarefa encerrada ou sem tarefa nesta rodada: próxima rodada em sessão nova (43A).'
+        $continuar_proxima = $false
+    }
+
     # Ordem do Dr. (31/12/2026, ordem 35A): 2 rodadas seguidas "SEM TAREFA EXECUTAVEL" = pausa de 120 min
     # ou até ORDENS-DO-DR.md / PARA-O-DR/ mudarem (o que vier antes). Não grava no HANDOFF (evita repetição).
     if ($r.Saida -match '(?i)SEM TAREFA EXECUTAVEL') { $sem_tarefa_seguidas++ } else { $sem_tarefa_seguidas = 0 }
@@ -169,7 +212,7 @@ while ((Get-Date) -lt $limite) {
         continue
     }
     if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 ; $rodadas_com_trabalho += (Get-Date) }
-    if ($r.Duracao -ge 20) {
+    if ($r.Duracao -ge 20 -and -not $nova_sessao) {
         $sessao_nova_tentada = $false
         $continuar_proxima = $true
     }
