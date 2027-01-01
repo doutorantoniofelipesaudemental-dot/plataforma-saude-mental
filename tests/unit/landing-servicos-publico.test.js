@@ -43,7 +43,7 @@ test('artigo sem links para a agenda removida', () => {
 
 test('PHQ-9: aviso de crise com o texto exigido, também antes do envio', () => {
   const js = ler('assets/js/extras.js');
-  const texto = 'Se você tem pensado em se ferir ou em morrer, procure ajuda agora: <a href="tel:188">CVV 188</a> (24 h, gratuito), <a href="tel:192">SAMU 192</a> ou o pronto-socorro mais próximo.';
+  const texto = 'Se você tem pensado em se ferir ou em morrer, procure ajuda agora: <a href="tel:188">CVV 188</a> (24 h, gratuito), <a href="tel:192">SAMU 192</a>, Pronto Atendimento Psiquiatrico (onde houver) ou o pronto-socorro mais próximo.';
   assert.ok(js.includes(texto));
   assert.ok(js.includes('plano-alerta-9'), 'alerta imediato ao marcar o item 9');
 });
