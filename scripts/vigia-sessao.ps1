@@ -128,6 +128,7 @@ while ((Get-Date) -lt $limite) {
     }
     $rodada++
     $pedido = if ($continuar_proxima) { $msg_fila } else { $msg_inicio_sessao + ' ' + $msg_fila }
+    $tam_handoff_antes = if (Test-Path $handoff) { (Get-Item $handoff).Length } else { 0 }
     $r = Invoke-Claude $pedido "rodada $rodada" $continuar_proxima
 
     $liberacao = Get-LimiteUso $r.Saida
@@ -154,6 +155,24 @@ while ((Get-Date) -lt $limite) {
         continue
     }
 
+    # Ordem do Dr. (01/01/2027, ordem 43A): sessão limpa por tarefa. Tarefa concluída ("FIM DE TAREFA" na
+    # resposta ou no HANDOFF gravado nesta rodada) ou rodada "SEM TAREFA EXECUTAVEL" = próxima rodada em sessão
+    # nova (sem -c). -c fica só para continuar a mesma tarefa.
+    $handoff_novo = ''
+    if (Test-Path $handoff) {
+        $fs_h = [System.IO.File]::Open($handoff, 'Open', 'Read', 'ReadWrite')
+        try {
+            [void]$fs_h.Seek($tam_handoff_antes, 'Begin')
+            $sr_h = New-Object System.IO.StreamReader($fs_h, [System.Text.Encoding]::UTF8)
+            $handoff_novo = $sr_h.ReadToEnd()
+        } finally { $fs_h.Close() }
+    }
+    $nova_sessao = [bool](($r.Saida + $handoff_novo) -match '(?i)FIM DE TAREFA|SEM TAREFA EXECUTAVEL')
+    if ($nova_sessao) {
+        Write-Vigia 'Tarefa encerrada ou sem tarefa nesta rodada: próxima rodada em sessão nova (43A).'
+        $continuar_proxima = $false
+    }
+
     # Ordem do Dr. (31/12/2026, ordem 35A): 2 rodadas seguidas "SEM TAREFA EXECUTAVEL" = pausa de 120 min
     # ou até ORDENS-DO-DR.md / PARA-O-DR/ mudarem (o que vier antes). Não grava no HANDOFF (evita repetição).
     if ($r.Saida -match '(?i)SEM TAREFA EXECUTAVEL') { $sem_tarefa_seguidas++ } else { $sem_tarefa_seguidas = 0 }
@@ -169,7 +188,7 @@ while ((Get-Date) -lt $limite) {
         continue
     }
     if ($r.Duracao -lt 20) { $rodadas_vazias++ } else { $rodadas_vazias = 0 ; $rodadas_com_trabalho += (Get-Date) }
-    if ($r.Duracao -ge 20) {
+    if ($r.Duracao -ge 20 -and -not $nova_sessao) {
         $sessao_nova_tentada = $false
         $continuar_proxima = $true
     }
