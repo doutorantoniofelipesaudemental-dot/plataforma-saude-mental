@@ -8,6 +8,32 @@
 
   const BASE_URL = 'https://www.drantoniofelipemedico.com.br';
 
+  // Índice "Neste artigo": uma entrada por seção (h2), só com 3 ou mais seções.
+  // Gera id para o h2 quando ele não tem, sem repetir ids já existentes.
+  function montarIndiceArtigo(corpo) {
+    const titulos = Array.from(corpo.querySelectorAll('h2'));
+    if (titulos.length < 3) return;
+    const usados = new Set(Array.from(corpo.querySelectorAll('[id]')).map((el) => el.id));
+    const itens = titulos.map((h, i) => {
+      const texto = h.textContent.trim();
+      if (!h.id) {
+        const base = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'secao-' + (i + 1);
+        let id = base;
+        let n = 2;
+        while (usados.has(id)) id = base + '-' + n++;
+        h.id = id;
+      }
+      usados.add(h.id);
+      return '<li><a href="#' + h.id + '">' + esc(texto) + '</a></li>';
+    });
+    const nav = document.createElement('nav');
+    nav.className = 'artigo-indice';
+    nav.setAttribute('aria-labelledby', 'artigo-indice-titulo');
+    nav.innerHTML = '<p class="artigo-indice__titulo" id="artigo-indice-titulo">Neste artigo</p><ol>' + itens.join('') + '</ol>';
+    corpo.insertAdjacentElement('beforebegin', nav);
+  }
+
   const cabecalho = document.getElementById('artigo-cabecalho');
   const conteudo = document.getElementById('artigo-conteudo');
   const secaoRelacionados = document.getElementById('secao-relacionados');
@@ -199,6 +225,7 @@
       const bloco = artigo.relatoHtml;
       if (bloco) conteudo.insertAdjacentHTML('beforebegin', bloco.nota);
       conteudo.innerHTML = artigo.conteudo;
+      montarIndiceArtigo(conteudo);
       if (bloco) conteudo.insertAdjacentHTML('afterend', bloco.paraEntender + bloco.apoio);
       // Caixa de canais de apoio nos textos de violência (mesma regra de backend/lib/caixaViolencia.js; fora do texto narrado)
       const textoPuro = String(artigo.conteudo).replace(/<[^>]+>/g, ' ');
