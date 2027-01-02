@@ -6,14 +6,22 @@
 //   node scripts/youtube/entrarNaFila.js --pacote=<pasta> --conferir      -> confere o item gravado com o pacote (não grava)
 // Opções: --slot=<ISO> (padrão: 2026-11-24T12:00:00Z), --tipo=longo|short (padrão: longo).
 // A fila e o backup ficam na pasta PRINCIPAL do projeto (DRS_RAIZ, padrão C:/DRSAUDEMENTAL), pois são ignorados pelo Git.
+// ENTRADA = MESMAS CHECAGENS DO PUBLICADOR (ordem 55B, 01/01/2027): texto (checarTexto), metadados do YouTube,
+// playlist com ID em playlists.json e artigo publicado no banco. Se algo falhar, o item não entra na fila.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const mongoose = require('mongoose');
 const { execFileSync } = require('child_process');
 const { checarSlot } = require('./travaSlot');
 
 const RAIZ_PRINCIPAL = process.env.DRS_RAIZ || 'C:/DRSAUDEMENTAL';
+require('../carregarEnv').carregarEnv(path.join(RAIZ_PRINCIPAL, '.env')); // .env da pasta principal (a worktree não tem .env)
+const L = require('./lib');
+const yt = require('../../backend/lib/youtube');
+
 const FILA = path.join(RAIZ_PRINCIPAL, 'relatorios/youtube/fila.json');
+const PLAYLISTS = path.join(RAIZ_PRINCIPAL, 'relatorios/youtube/playlists.json');
 const BKP = path.join(RAIZ_PRINCIPAL, 'backups/youtube-fila');
 const SLOT_PADRAO = '2026-11-24T12:00:00.000Z'; // terça 09:00 BRT; o envio roda às 20:15 (PC ligado)
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -59,6 +67,39 @@ function checarPacote(pacote, meta) {
   return p;
 }
 
+// Artigo publicado no banco (mesma consulta do publicador). null = não foi possível conferir (falha de conexão).
+async function artigoPublicado(slug) {
+  if (!slug) return false;
+  let conectou = false;
+  try {
+    for (let t = 1; t <= 2 && !conectou; t++) {
+      try {
+        await mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.MONGODB_DB || 'drsaudemental', serverSelectionTimeoutMS: 10000 });
+        conectou = true;
+      } catch (e) { if (t === 2) throw e; }
+    }
+    const doc = await mongoose.connection.db.collection('artigos').findOne({ slug }, { projection: { publicado: 1 } });
+    return !!doc && doc.publicado === true;
+  } catch {
+    return null; // sem detalhe da conexão na saída (não imprime URI nem credenciais)
+  } finally {
+    await mongoose.disconnect().catch(() => {});
+  }
+}
+
+// Checagens completas da ENTRADA: pacote + as mesmas do publicador (publicarYoutube.js).
+async function checarEntrada(pacote, meta) {
+  const p = checarPacote(pacote, meta);
+  p.push(...L.checarTexto(meta), ...yt.validarMetadados({ titulo: meta.titulo, descricao: meta.descricao, tags: meta.tags }));
+  let mapa = {};
+  try { mapa = JSON.parse(fs.readFileSync(PLAYLISTS, 'utf8')); } catch { /* sem arquivo = sem ID */ }
+  if (meta.playlist && !mapa[meta.playlist]) p.push(`playlist "${meta.playlist}" sem ID em relatorios/youtube/playlists.json (rode criarPlaylists.js)`);
+  const publicado = await artigoPublicado(meta.slug);
+  if (publicado === null) p.push('não foi possível conferir o artigo no banco (falha de conexão); nada gravado, tente de novo');
+  else if (publicado === false) p.push(`texto "${meta.slug}" não está publicado no site (o publicador aguardaria; o item não entra na fila)`);
+  return p;
+}
+
 function montarItem(pacote, meta, tipo, slot) {
   const hashVideo = sha(path.join(pacote, meta.arquivos.video));
   const id = `${tipo}-${meta.slug}`;
@@ -73,7 +114,7 @@ function montarItem(pacote, meta, tipo, slot) {
 
 function lerFila() { return JSON.parse(fs.readFileSync(FILA, 'utf8')); }
 
-function main() {
+async function main() {
   const pacoteArg = opt('pacote', null);
   if (!pacoteArg) { console.log('uso: --pacote=<pasta> [--backup|--aplicar|--conferir] [--slot=ISO] [--tipo=longo|short]'); return 2; }
   const pacote = path.resolve(pacoteArg);
@@ -91,7 +132,7 @@ function main() {
   trava.avisos.forEach((a) => console.log('AVISO (trava de slot): ' + a));
 
   if (modo === 'backup') {
-    const problemas = checarPacote(pacote, meta);
+    const problemas = await checarEntrada(pacote, meta);
     if (problemas.length) { console.log('BLOQUEADO antes do backup:\n - ' + problemas.join('\n - ')); return 1; }
     fs.mkdirSync(BKP, { recursive: true });
     const destino = path.join(BKP, `fila-${hojeISO()}-${new Date().toISOString().slice(11, 19).replace(/:/g, '')}.json`);
@@ -111,7 +152,7 @@ function main() {
     return ok ? 0 : 1;
   }
 
-  const problemas = checarPacote(pacote, meta);
+  const problemas = await checarEntrada(pacote, meta);
   if (fila.itens.some((i) => i.id === item.id)) problemas.push('item já existe na fila (não duplica)');
   console.log(JSON.stringify(item, null, 2).slice(0, 1500));
   if (problemas.length) { console.log('\nBLOQUEADO:\n - ' + problemas.join('\n - ')); return 1; }
@@ -127,4 +168,4 @@ function main() {
   return 0;
 }
 
-try { process.exitCode = main(); } catch (e) { console.log('ERRO: ' + e.message); process.exitCode = 1; }
+main().then((c) => { process.exitCode = c; }, (e) => { console.log('ERRO: ' + e.message); process.exitCode = 1; });
