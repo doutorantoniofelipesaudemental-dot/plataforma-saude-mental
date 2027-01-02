@@ -77,7 +77,13 @@ body, .secao, .cartao { transition: background-color 300ms ease, color 300ms eas
 .respiracao[data-fase="segure"] .respiracao__esfera { transform: scale(1); }
 .respiracao[data-fase="expire"] .respiracao__esfera { transform: scale(0.72); transition-duration: 6s; }
 .respiracao__estado { min-height: 1.6em; }
+
+/* Entrada suave do cabeçalho do artigo (só transform: não altera layout nem atrasa o LCP). */
+.artigo-topo { animation: artigo-topo-entra 450ms ease-out both; }
+@keyframes artigo-topo-entra { from { transform: translateY(6px); } to { transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .artigo-topo { animation: none; }
   .respiracao__esfera { transition: none; }
   .ajuda-rapida__painel { animation: none; }
   body, .secao, .cartao { transition: none; }
