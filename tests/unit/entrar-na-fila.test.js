@@ -96,3 +96,15 @@ test('publicador encerra a conexão com o banco quando nada está devido', () =>
   const trecho = src.slice(i - 80, i + 80);
   assert.match(trecho, /mongoose\.disconnect\(\)/);
 });
+
+// Ordem 55A (02/01/2027): o slug é o do artigo; o id é único por vídeo. Dois vídeos do mesmo artigo não colidem.
+test('dois pacotes com o mesmo slug de artigo geram ids diferentes (id por vídeo, não por artigo)', () => {
+  const { raiz, pacote } = montar();
+  const pacote2 = path.join(path.dirname(pacote), 'teste-pacote-2');
+  fs.cpSync(pacote, pacote2, { recursive: true });
+  const id1 = (rodar(raiz, pacote).stdout.match(/"id": "([^"]+)"/) || [])[1];
+  const id2 = (rodar(raiz, pacote2).stdout.match(/"id": "([^"]+)"/) || [])[1];
+  assert.equal(id1, 'longo-teste-pacote');
+  assert.equal(id2, 'longo-teste-pacote-2');
+  assert.notEqual(id1, id2);
+});

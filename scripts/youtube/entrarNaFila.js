@@ -61,6 +61,7 @@ function checarPacote(pacote, meta) {
   if (meta.privacidadeInicial !== 'private') p.push('privacidadeInicial deve ser "private"');
   if (!meta.publicarEm) p.push('publicarEm ausente');
   if (!meta.playlist) p.push('playlist ausente');
+  if (!meta.slug) p.push('slug do artigo publicado ausente (ordem 55A)');
   if (meta.conteudoSintetico) p.push('conteúdo sintético marcado (decisão 15/11: não marcar)');
   p.push(...checarDescricao(meta));
   if (!String(meta.descricao || '').includes(FRASE_IA)) p.push('frase de aviso de IA ausente na descrição ("' + FRASE_IA + '")');
@@ -100,9 +101,15 @@ async function checarEntrada(pacote, meta) {
   return p;
 }
 
+// Ordem 55A: o slug é SEMPRE o do artigo publicado; o id é único por vídeo (pasta ou meta.videoId).
+function chaveDoVideo(pacote, meta) {
+  const base = String(meta.videoId || path.basename(pacote));
+  return base.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function montarItem(pacote, meta, tipo, slot) {
   const hashVideo = sha(path.join(pacote, meta.arquivos.video));
-  const id = `${tipo}-${meta.slug}`;
+  const id = `${tipo}-${chaveDoVideo(pacote, meta)}`;
   return {
     id, tipo, slug: meta.slug, titulo: meta.titulo, tituloYoutube: meta.titulo, slot,
     playlist: meta.playlist, pasta: path.relative(RAIZ_PRINCIPAL, pacote).split(path.sep).join('/'),
