@@ -40,3 +40,8 @@ Reativado em 10/12/2026: etapa 10 do pipeline, com calendário e comandos apenas
 - Antes de cada publicação: teste sem publicar (conta, token válido sem ler o segredo, mídia, horário). Se falhar, não publica e registra no topo do HANDOFF-CHAT.md.
 - Depois de publicar: link e horário em `relatorios/PUBLICADOS.md`.
 - Nada publicado sem o freio ligado pelo Dr. (REDES_PUBLICACAO_ATIVA / YOUTUBE_PUBLICACAO_ATIVA).
+
+## Engajamento da série (ordem do Dr., 21/12/2026 07:40)
+- Modelo de legenda da série (posts NOVOS; os caps. 1 a 3 já no ar não mudam): antes da identificação de 5 linhas, a linha "Siga o perfil para não perder o próximo capítulo." e, logo depois, "Se esta cena lembrou alguém, envie para essa pessoa.".
+- Carrossel de salvar: 1 por semana, resumo prático do tema do capítulo (sinais de alerta, como ajudar, onde buscar ajuda), com fonte PMID ou DOI verificada e "Em crise: CVV 188 · SAMU 192". Entregue em `PARA-O-DR` para aprovação do Dr.; não publicar sem `APROVADOS-DR.md`.
+- Stories diários (trecho do capítulo e enquete): também só para aprovação do Dr.
