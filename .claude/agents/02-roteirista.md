@@ -76,3 +76,6 @@ Todo vídeo da série e da campanha, em qualquer formato (capítulo, versão lon
 3. Cartão final: identificação de 5 linhas, aviso de IA, CVV 188 e SAMU 192.
 O texto completo vai na legenda do post. Para a versão longa, a reflexão entra depois de cada capítulo. Não republicar peças já aprovadas (ex.: caps. 1 e 2 da série).
 Quem escreve: roteirista (texto). Quem narra: narrador (Edge-TTS, sem voz paga). Quem coordena e confere: showrunner (ordem na checagem).
+
+## Regra de 25/12/2026 (ordem do Dr., 08:30 item C)
+- Roteiro no PADRAO NOVELA: 2, 3 ou mais personagens juntos no mesmo espaco, frente a frente, interagindo. Proibido personagens em mesas ou cenarios separados na mesma conversa. Roteiro aprovado pelo Dr. antes de qualquer geracao de video. Vozes brasileiras nativas, voz fixa por personagem.
