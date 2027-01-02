@@ -191,7 +191,7 @@ while ((Get-Date) -lt $limite) {
             $handoff_novo = $sr_h.ReadToEnd()
         } finally { $fs_h.Close() }
     }
-    $nova_sessao = [bool](($r.Saida + $handoff_novo) -match '(?i)FIM DE TAREFA|SEM TAREFA EXECUTAVEL')
+    $nova_sessao = [bool](($r.Saida + $handoff_novo) -match '(?i)FIM DE TAREFA|SEM TAREFA EXECUT(?:A|\u00C1)VEL')
     if ($nova_sessao) {
         Write-Vigia 'Tarefa encerrada ou sem tarefa nesta rodada: próxima rodada em sessão nova (43A).'
         $continuar_proxima = $false
@@ -199,7 +199,7 @@ while ((Get-Date) -lt $limite) {
 
     # Ordem do Dr. (31/12/2026, ordem 35A): 2 rodadas seguidas "SEM TAREFA EXECUTAVEL" = pausa de 120 min
     # ou até ORDENS-DO-DR.md / PARA-O-DR/ mudarem (o que vier antes). Não grava no HANDOFF (evita repetição).
-    if ($r.Saida -match '(?i)SEM TAREFA EXECUTAVEL') { $sem_tarefa_seguidas++ } else { $sem_tarefa_seguidas = 0 }
+    if ($r.Saida -match '(?i)SEM TAREFA EXECUT(?:A|\u00C1)VEL') { $sem_tarefa_seguidas++ } else { $sem_tarefa_seguidas = 0 }
     if ($sem_tarefa_seguidas -ge 2) {
         $estado_ordens = Get-EstadoOrdens
         $fim_pausa = (Get-Date).AddMinutes(120)
