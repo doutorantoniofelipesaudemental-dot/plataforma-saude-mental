@@ -150,13 +150,12 @@
       "dest": "/public/onde-me-acompanhar.html"
     },
     {
-<<<<<<< HEAD
       "src": "/aterramento-5-4-3-2-1/?",
       "dest": "/public/aterramento-5-4-3-2-1.html"
-=======
+    },
+    {
       "src": "/diario-do-sono-7-dias/?",
       "dest": "/public/diario-do-sono-7-dias.html"
->>>>>>> origin/main
     },
     {
       "src": "/bem-estar-who5/?",
