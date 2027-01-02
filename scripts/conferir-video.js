@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Conferidor de video (ORDENS-DO-DR secao 1 e 10; padrao em relatorios/PADRAO-QUALIDADE.md).
-// Uso: node scripts/conferir-video.js <video.mp4> --srt <legenda-ou-transcricao.srt> --faixa <min>-<max> [--relatorio <arquivo.md>] [--folha <png> [--original <mp4>]]
+// Uso: node scripts/conferir-video.js <video.mp4> --srt <legenda-ou-transcricao.srt> --faixa <min>-<max> [--endereco-na-tela] [--relatorio <arquivo.md>] [--folha <png> [--original <mp4>]]
 // Sai com codigo 1 se houver reprovacao. Nao altera nenhum arquivo, exceto o relatorio pedido.
 // Sem dependencias: usa ffprobe e ffmpeg (ebur128) por spawn com argumentos em lista, sem shell.
 
@@ -137,7 +137,11 @@ function main() {
       const m = f.re.exec(texto);
       if (m) falhas.push(`frase proibida: ${f.motivo} ("${m[0]}")`);
     }
-    if (!texto.includes(URL_PORTAL)) falhas.push(`card sem ${URL_PORTAL} na legenda/fala`);
+    // Ordem 53A (01/01/2027): o endereco e exigido na TELA (cartao final), nao na legenda/fala.
+    if (process.argv.includes('--endereco-na-tela')) {
+      if (texto.includes(URL_PORTAL)) falhas.push(`endereco ${URL_PORTAL} falado na legenda (deve ficar so na tela)`);
+      else ok.push('endereco fora da legenda (conferir na tela: quadro do cartao)');
+    } else if (!texto.includes(URL_PORTAL)) falhas.push(`card sem ${URL_PORTAL} na legenda/fala`);
     else ok.push('endereco do Portal presente na legenda/fala');
     // Ordem 52 (01/01/2027): a fala termina antes do fim do video; corte = reprovar (vale para todos os videos).
     const fimFala = lerFimSrt(srt);
