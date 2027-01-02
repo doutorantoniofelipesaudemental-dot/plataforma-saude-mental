@@ -14,6 +14,7 @@ const FONTE_TEXTO = process.env.FONTE_TEXTO || 'C:/Windows/Fonts/arialbd.ttf';
 const FONTE_ESC = FONTE_TEXTO.replace(/:/g, '\\:');
 const CVV_LINHA = 'Em crise: CVV 188 · SAMU 192';
 const IA_LINHA = 'Imagens e voz criadas com IA. Personagens ilustrativos.';
+const ENDERECO_LINHA = 'www.drantoniofelipemedico.com.br';
 const CREDITO_LINHA = 'Conteúdo do Portal de Saúde Mental Doutor Antônio Felipe Garabito';
 const PMID_RE = /^[0-9]+$/;
 const FORMATOS = { 'animacao-9x16': { w: 1080, h: 1920 }, 'infografico-16x9': { w: 1920, h: 1080 }, 'carrossel-4x5': { w: 1080, h: 1350 } };
@@ -41,6 +42,7 @@ function validarRoteiro(r) {
     if (c.tipo && !TIPOS.includes(c.tipo)) erros.push(`${p}: tipo inválido`);
     if (typeof c.duracao_s === 'number' && c.duracao_s < 0.5) erros.push(`${p}: duração abaixo de 0,5 s`);
     if (c.fonte_pmid !== null && c.fonte_pmid !== undefined && !PMID_RE.test(String(c.fonte_pmid))) erros.push(`${p}: PMID inválido`);
+    if (typeof c.fala === 'string' && /SAMU\s*192/i.test(c.fala)) erros.push(`${p}: na fala, dizer 'samu cento e noventa e dois' (não 'SAMU 192')`);
     if (typeof c.texto_tela === 'string' && c.texto_tela.length > DUR_MAX_TEXTO_TELA) erros.push(`${p}: texto_tela acima de 200`);
     if (c.cartao !== undefined) erros.push(...errosCartao(c.cartao).map((e) => `${p}: ${e}`));
     else if (!c.clip && c.tipo === 'cartela') erros.push(`${p}: cartela sem cartao nem clip`);
@@ -85,6 +87,7 @@ function errosCartao(cartao) {
   if (!textos.includes(CREDITO_LINHA)) erros.push('cartão sem o crédito do Portal');
   if (!textos.includes(CVV_LINHA)) erros.push('cartão sem CVV 188 · SAMU 192');
   if (!textos.includes(IA_LINHA)) erros.push('cartão sem o aviso de IA');
+  if (!textos.includes(ENDERECO_LINHA)) erros.push('cartão sem o endereço do Portal');
   return erros;
 }
 
@@ -257,4 +260,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { validarRoteiro, planoTempos, duracaoTotal, filtroVideo, filtroAudio, argsFfmpeg, loudnormArgs, argsCorte16x9, argsCartao, argsOverlay, argsNarracaoDeClipes, errosCartao, quebrar, FORMATOS, CREDITO_LINHA, CVV_LINHA, IA_LINHA };
+module.exports = { validarRoteiro, planoTempos, duracaoTotal, filtroVideo, filtroAudio, argsFfmpeg, loudnormArgs, argsCorte16x9, argsCartao, argsOverlay, argsNarracaoDeClipes, errosCartao, quebrar, FORMATOS, CREDITO_LINHA, CVV_LINHA, IA_LINHA, ENDERECO_LINHA };
