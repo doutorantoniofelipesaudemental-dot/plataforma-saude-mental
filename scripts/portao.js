@@ -71,6 +71,22 @@ function comando(nome, cmd, cmdArgs) {
   if (!ok) encerrar(false);
 }
 
+/** Espera síncrona (o portão é síncrono; setTimeout não bloquearia). */
+function aguardarSync(ms) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
+
+/**
+ * Confere se o MongoDB responde antes do E2E (ordem 53G, 01/01/2027). Não imprime a string de conexão.
+ * Sem MONGODB_URI configurada, não bloqueia (o próprio E2E acusa a falta).
+ */
+function mongoAlcancavel() {
+  const code = "try{process.loadEnvFile('.env')}catch(e){};const db=require('./backend/lib/db.js');if(!db.isConfigured()){console.log('MONGO_SEM_CONFIG');process.exit(0)}db.connect().then(()=>db.mongoose.disconnect()).then(()=>{console.log('MONGO_OK');process.exit(0)}).catch((e)=>{console.log('MONGO_FALHA '+(e&&e.name?e.name:'erro'));process.exit(1)})";
+  const r = spawnSync(process.execPath, ['-e', code], { cwd: RAIZ, encoding: 'utf8', timeout: 60000 });
+  const saida = `${r.stdout || ''}`.trim();
+  if (/MONGO_SEM_CONFIG/.test(saida) || r.status === 0) return true;
+  console.log(`  MongoDB indisponível: ${saida.slice(-200) || 'sem resposta (timeout)'}`);
+  return false;
+}
+
 /** Itens alterados: commits da branch em relação à base + árvore de trabalho + arquivos novos não ignorados. */
 function itensAlterados() {
   const lista = new Set();
@@ -174,7 +190,31 @@ async function triplaChecagem() {
       etapas.push({ nome: '5. E2E completo', ok: false, detalhe: 'porta 3000 ocupada antes do E2E e não encerrada pelo portão (ver processos na porta)' });
       encerrar(false);
     }
-    comando('5. E2E completo', NPM, ['run', 'test:e2e']);
+    // Ordem 53G (01/01/2027): antes do E2E, testa o MongoDB. Se cair, aguarda 60 s e repete 1 vez.
+    // Se continuar fora, o portão para com o aviso de falha de internet, não de defeito do PR.
+    const FALHA_REDE = 'FALHA DE INTERNET, NAO DO PR (MongoDB inacessível; nova tentativa feita)';
+    if (!mongoAlcancavel()) {
+      console.log('  Aguardando 60 s e repetindo o teste do MongoDB (1 vez).');
+      aguardarSync(60000);
+      if (!mongoAlcancavel()) {
+        etapas.push({ nome: '5a. MongoDB antes do E2E', ok: false, detalhe: FALHA_REDE });
+        encerrar(false);
+      }
+    }
+    // E2E: se falhar e o MongoDB estiver fora de novo, repete 1 vez (ordem 51D/53G).
+    const e2eTentativa = () => spawnSync(NPM, ['run', 'test:e2e'], { cwd: RAIZ, stdio: 'inherit', shell: process.platform === 'win32' });
+    let e2e = e2eTentativa();
+    if (e2e.status !== 0 && !mongoAlcancavel()) {
+      console.log('  E2E falhou com o MongoDB fora. Aguardando 60 s e repetindo o E2E (1 vez).');
+      aguardarSync(60000);
+      if (mongoAlcancavel()) e2e = e2eTentativa();
+      else {
+        etapas.push({ nome: '5. E2E completo', ok: false, detalhe: FALHA_REDE });
+        encerrar(false);
+      }
+    }
+    etapas.push({ nome: '5. E2E completo', ok: e2e.status === 0, detalhe: e2e.status === 0 ? 'ok' : `código de saída ${e2e.status}` });
+    if (e2e.status !== 0) encerrar(false);
   }
   encerrar(true);
 })().catch((e) => { etapas.push({ nome: 'erro interno do portão', ok: false, detalhe: e.message }); encerrar(false); });
