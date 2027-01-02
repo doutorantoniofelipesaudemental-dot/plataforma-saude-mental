@@ -20,7 +20,7 @@ const PALETA = A.fundos;
 const CORPO_COR = A.corpo;
 // Aviso aprovado pelo Dr. Antônio (ordem de 08/11/2026, 00:50). "revisado" só com selo (ver checagemArte.avisoValido).
 const AVISO_CURTO = 'Conteúdo educativo com apoio de IA, aprovado pelo Dr. Antônio Felipe (CFM 2.454/2026).';
-const RODAPE_3 = ['Dr. Antônio Felipe · Médico · CRM-BA 41322', 'Especialista em Medicina de Família e Comunidade · RQE 26638', 'Atua em Pronto Atendimento Psiquiátrico (PAP) e Atenção Primária à Saúde (APS)'];
+const RODAPE_3 = ['Dr. Antônio Felipe · Médico · CRM-BA 41322', 'Especialista em Medicina de Família e Comunidade · RQE 26638', 'Atua em Pronto Atendimento Psiquiátrico (PAP) e na Atenção Primária à Saúde (APS)'];
 const RODAPE_5 = IDENTIFICACAO_COMPLETA.split('\n');
 // Banco de ícones 3D CC0 (pacote realvjy/3dicons, pasta static/). Cada ícone tem a licença registrada aqui e no LICENCAS.md.
 // Regra (ordem de 08/11, item 5): nenhum ícone repetido na mesma semana. Polegar (hand.png) e livro preto proibidos para estes temas.
