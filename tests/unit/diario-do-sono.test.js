@@ -35,7 +35,7 @@ test('sem envio, armazenamento, mensageria ou oferta de consulta', () => {
 
 test('aviso de não diagnóstico, linha de crise e identificação uma vez', () => {
   assert.ok(html.includes('Não é diagnóstico.'));
-  assert.ok(html.includes('Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiatrico (onde houver)'));
+  assert.ok(html.includes('Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiátrico (onde houver)'));
   for (const t of ['CRM-BA 41322', 'RQE 26638', 'NÃO ESPECIALISTA']) assert.equal(html.split(t).length - 1, 1, t);
 });
 
