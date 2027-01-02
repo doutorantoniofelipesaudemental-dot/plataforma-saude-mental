@@ -14,6 +14,9 @@ const FONTE_TEXTO = process.env.FONTE_TEXTO || 'C:/Windows/Fonts/arialbd.ttf';
 const FONTE_ESC = FONTE_TEXTO.replace(/:/g, '\\:');
 const CVV_LINHA = 'Em crise: CVV 188 · SAMU 192';
 const IA_LINHA = 'Imagens e voz criadas com IA. Personagens ilustrativos.';
+// Peças NOVAS (ordem do Dr. 25/12 17:30): o cartão final traz o endereço do Portal. Opt-in por roteiro
+// (exigeEnderecoPortal: true), para não mudar o gate de peças já aprovadas.
+const ENDERECO_PORTAL = "drantoniofelipemedico.com.br";
 const CREDITO_LINHA = 'Conteúdo do Portal de Saúde Mental Doutor Antônio Felipe Garabito';
 const PMID_RE = /^[0-9]+$/;
 const FORMATOS = { 'animacao-9x16': { w: 1080, h: 1920 }, 'infografico-16x9': { w: 1920, h: 1080 }, 'carrossel-4x5': { w: 1080, h: 1350 } };
@@ -42,7 +45,7 @@ function validarRoteiro(r) {
     if (typeof c.duracao_s === 'number' && c.duracao_s < 0.5) erros.push(`${p}: duração abaixo de 0,5 s`);
     if (c.fonte_pmid !== null && c.fonte_pmid !== undefined && !PMID_RE.test(String(c.fonte_pmid))) erros.push(`${p}: PMID inválido`);
     if (typeof c.texto_tela === 'string' && c.texto_tela.length > DUR_MAX_TEXTO_TELA) erros.push(`${p}: texto_tela acima de 200`);
-    if (c.cartao !== undefined) erros.push(...errosCartao(c.cartao).map((e) => `${p}: ${e}`));
+    if (c.cartao !== undefined) erros.push(...errosCartao(c.cartao, r.exigeEnderecoPortal === true).map((e) => `${p}: ${e}`));
     else if (!c.clip && c.tipo === 'cartela') erros.push(`${p}: cartela sem cartao nem clip`);
   });
   return { ok: erros.length === 0, erros };
@@ -76,7 +79,7 @@ function filtroAudio(indiceNarr, indiceTril, dur) {
 
 // Cartão final: a identificação oficial de 5 linhas, o crédito de marca, CVV 188 · SAMU 192 e o aviso de IA
 // são obrigatórios. Sem qualquer um deles, o cartão é recusado.
-function errosCartao(cartao) {
+function errosCartao(cartao, exigirEndereco = false) {
   if (!Array.isArray(cartao) || cartao.length === 0) return ['cartao precisa ser lista de linhas'];
   const textos = cartao.map((l) => (typeof l === 'string' ? l : l.texto));
   const erros = [];
@@ -85,7 +88,13 @@ function errosCartao(cartao) {
   if (!textos.includes(CREDITO_LINHA)) erros.push('cartão sem o crédito do Portal');
   if (!textos.includes(CVV_LINHA)) erros.push('cartão sem CVV 188 · SAMU 192');
   if (!textos.includes(IA_LINHA)) erros.push('cartão sem o aviso de IA');
+  if (exigirEndereco && !textos.some((t) => t.includes(ENDERECO_PORTAL))) erros.push('cartão sem o endereço do Portal');
   return erros;
+}
+
+// Pronúncia para o TTS (ordem do Dr. 25/12 17:30): SAMU 192 é dito por extenso. Não altera o texto da tela.
+function pronunciaTts(texto) {
+  return String(texto).replace(/\bSAMU 192\b/g, 'SAMU cento e noventa e dois');
 }
 
 // Quebra por largura aproximada (caracteres por linha) para o texto caber no quadro.
@@ -257,4 +266,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { validarRoteiro, planoTempos, duracaoTotal, filtroVideo, filtroAudio, argsFfmpeg, loudnormArgs, argsCorte16x9, argsCartao, argsOverlay, argsNarracaoDeClipes, errosCartao, quebrar, FORMATOS, CREDITO_LINHA, CVV_LINHA, IA_LINHA };
+module.exports = { validarRoteiro, planoTempos, duracaoTotal, filtroVideo, filtroAudio, argsFfmpeg, loudnormArgs, argsCorte16x9, argsCartao, argsOverlay, argsNarracaoDeClipes, errosCartao, pronunciaTts, ENDERECO_PORTAL, quebrar, FORMATOS, CREDITO_LINHA, CVV_LINHA, IA_LINHA };
