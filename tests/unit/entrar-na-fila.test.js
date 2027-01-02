@@ -36,18 +36,21 @@ function montar({ capitulos } = {}) {
 
 function rodar(raiz, pacote, extra = []) {
   // upload fixado numa segunda: a trava de slot usa o dia atual (quinta bloqueia), o que tornava o teste dependente da data
+  // MONGODB_URI vazio: o teste não acessa o banco (a checagem de artigo publicado bloqueia com "falha de conexão")
   return spawnSync(process.execPath, [SCRIPT, `--pacote=${pacote}`, '--upload=2026-12-07T10:00:00-03:00', ...extra], {
-    env: { ...process.env, DRS_RAIZ: raiz }, encoding: 'utf8', timeout: 20000,
+    env: { ...process.env, DRS_RAIZ: raiz, MONGODB_URI: '' }, encoding: 'utf8', timeout: 20000,
   });
 }
 const lerFila = (raiz) => JSON.parse(fs.readFileSync(path.join(raiz, 'relatorios/youtube/fila.json'), 'utf8'));
 
-test('dry-run não grava e sai com 0 quando o pacote está completo', () => {
+// Ordem 55B (01/01/2027): a entrada usa as mesmas checagens do publicador. Sem texto publicado no banco, nada entra na fila.
+// Sem banco no teste, o pacote completo é bloqueado (falha de conexão) e nada é gravado.
+test('dry-run bloqueia pacote sem texto publicado no banco e não grava', () => {
   const { raiz, pacote } = montar();
   const r = rodar(raiz, pacote);
-  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /não foi possível conferir o artigo no banco/);
   assert.equal(lerFila(raiz).itens.length, 0);
-  assert.match(r.stdout, /DRY-RUN: nada gravado/);
 });
 
 test('bloqueia pacote sem a frase de aviso de IA na descrição', () => {
@@ -68,28 +71,22 @@ test('bloqueia capítulos com menos de 10 s e não começa em 0:00', () => {
   assert.match(r.stdout, /menos de 10 s/);
 });
 
-test('--aplicar sem backup de hoje é bloqueado e a fila fica igual', () => {
+test('--aplicar é bloqueado sem texto publicado e a fila fica igual', () => {
   const { raiz, pacote } = montar();
   const r = rodar(raiz, pacote, ['--aplicar']);
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /sem backup de hoje/);
+  assert.match(r.stdout, /BLOQUEADO/);
   assert.equal(lerFila(raiz).itens.length, 0);
 });
 
-test('backup, aplicar e conferir: item entra uma única vez com o hash do vídeo', () => {
+// O caminho feliz (backup, aplicar, conferir, não duplicar) exige artigo publicado no banco: não roda offline.
+// Ele foi conferido em execução real com um slug publicado (ver PR); aqui só se prova que o bloqueio não grava nada.
+test('backup e aplicar sem texto publicado não gravam na fila nem criam backup', () => {
   const { raiz, pacote } = montar();
-  assert.equal(rodar(raiz, pacote, ['--backup']).status, 0);
-  const a = rodar(raiz, pacote, ['--aplicar']);
-  assert.equal(a.status, 0, a.stdout + a.stderr);
-  const fila = lerFila(raiz);
-  assert.equal(fila.itens.length, 1);
-  assert.equal(fila.itens[0].slot, '2026-11-24T12:00:00.000Z');
-  assert.equal(fila.itens[0].status, 'aprovado-checagem');
-  assert.equal(rodar(raiz, pacote, ['--conferir']).status, 0);
-  // segunda tentativa não duplica
-  const dup = rodar(raiz, pacote, ['--aplicar']);
-  assert.equal(dup.status, 1);
-  assert.match(dup.stdout, /já existe na fila/);
+  assert.equal(rodar(raiz, pacote, ['--backup']).status, 1);
+  assert.equal(rodar(raiz, pacote, ['--aplicar']).status, 1);
+  assert.equal(lerFila(raiz).itens.length, 0);
+  assert.equal(fs.existsSync(path.join(raiz, 'backups/youtube-fila')), false);
 });
 
 test('publicador encerra a conexão com o banco quando nada está devido', () => {
