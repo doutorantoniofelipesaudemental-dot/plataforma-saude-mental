@@ -115,6 +115,16 @@ body, .secao, .cartao { transition: background-color 300ms ease, color 300ms eas
   body { padding-bottom: 5rem; }
 }
 
+/* Player de narração fixo (ordem 35D, fatia 3): barra no rodapé quando o bloco original sai da tela.
+   Fica acima dos botões fixos (tema e ajuda rápida, 1 rem + 44 px). Sem JS, o player segue no lugar. */
+.artigo-narracao--fixa {
+  position: fixed; left: 1rem; right: 1rem; bottom: 4.5rem; z-index: 65;
+  margin: 0; padding: 0.6rem 1rem;
+  background: var(--papel); border: 1px solid var(--linha); box-shadow: var(--sombra-m);
+}
+.artigo-narracao--fixa .artigo-narracao__rotulo { margin: 0 0 0.35rem; font-size: 0.8rem; }
+.artigo-narracao--fixa .artigo-narracao__aviso { display: none; }
+body.tem-player-fixo { padding-bottom: 9rem; }
 /* Índice "Neste artigo" (ordem 35D, fatia 2): só aparece com 3 ou mais seções (h2), gerado em artigo.js. */
 .artigo-indice {
   margin: 1.5rem 0 2rem;

@@ -122,6 +122,32 @@
     });
   }
 
+  // Player de narração fixo (ordem 35D, fatia 3): quando o bloco original
+  // sai da tela, ele vira uma barra fixa no rodapé; uma sentinela no lugar
+  // dele mantém o layout. Só melhora a página: sem JS, o player segue no lugar.
+  function ativarPlayerFixo() {
+    const bloco = document.querySelector('.artigo-narracao:not(.artigo-narracao--indisponivel)');
+    if (!bloco || !bloco.querySelector('audio')) return;
+    const sentinela = document.createElement('div');
+    sentinela.setAttribute('aria-hidden', 'true');
+    bloco.before(sentinela);
+    let pendente = false;
+    const atualizar = () => {
+      pendente = false;
+      const passou = sentinela.getBoundingClientRect().top < 0;
+      if (passou === bloco.classList.contains('artigo-narracao--fixa')) return;
+      bloco.classList.toggle('artigo-narracao--fixa', passou);
+      document.body.classList.toggle('tem-player-fixo', passou);
+      sentinela.style.height = passou ? `${bloco.offsetHeight}px` : '0px';
+    };
+    const agendar = () => {
+      if (!pendente) { pendente = true; requestAnimationFrame(atualizar); }
+    };
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar, { passive: true });
+    atualizar();
+  }
+
   function exibirRelacionados(relacionados) {
     if (relacionados && relacionados.length > 0) {
       listaRelacionados.innerHTML = relacionados.map(cartaoArtigo).join('');
@@ -217,6 +243,7 @@
         }
         ${capaHtml}
         ${narracaoHtml}`;
+      ativarPlayerFixo();
 
       conteudo.setAttribute('aria-busy', 'false');
       // O conteúdo é HTML escrito pela clínica pelas rotas administrativas
