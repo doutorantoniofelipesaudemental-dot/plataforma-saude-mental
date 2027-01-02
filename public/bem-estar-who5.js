@@ -22,7 +22,7 @@
       ? '<p><strong>Seu resultado sugere que vale conversar com a UBS da sua região</strong> sobre como você tem se sentido. Esta escala não diagnostica nada: é uma pergunta para começar a conversa.</p>'
       : '<p>Nesta escala, o bem-estar recente não aparece como baixo. Ela mostra só as últimas duas semanas. Se algo pesar, fale com alguém de confiança.</p>';
     saida.innerHTML = '<p>Pontuação bruta: <strong>' + soma + ' de 25</strong>. Em porcentagem: <strong>' + pct + '%</strong>.</p>' + msg +
-      '<p class="apoio" style="font-size:.9rem;">Não é diagnóstico. Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiatrico (onde houver).</p>';
+      '<p class="apoio" style="font-size:.9rem;">Não é diagnóstico. Em crise: CVV 188 · SAMU 192 · Pronto Atendimento Psiquiátrico (onde houver).</p>';
     saida.hidden = false; saida.focus();
   });
 })();

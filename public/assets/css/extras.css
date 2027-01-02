@@ -125,3 +125,22 @@ body, .secao, .cartao { transition: background-color 300ms ease, color 300ms eas
 .artigo-narracao--fixa .artigo-narracao__rotulo { margin: 0 0 0.35rem; font-size: 0.8rem; }
 .artigo-narracao--fixa .artigo-narracao__aviso { display: none; }
 body.tem-player-fixo { padding-bottom: 9rem; }
+/* Índice "Neste artigo" (ordem 35D, fatia 2): só aparece com 3 ou mais seções (h2), gerado em artigo.js. */
+.artigo-indice {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linha, rgba(17, 34, 51, 0.12));
+  border-radius: 8px;
+  background: var(--linha-suave, rgba(17, 34, 51, 0.04));
+}
+.artigo-indice__titulo { margin: 0 0 .25rem; font-weight: 600; }
+.artigo-indice ol { margin: 0; padding-left: 1.25rem; }
+.artigo-indice li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.artigo-indice a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.conteudo-artigo h2[id] { scroll-margin-top: 5rem; }
